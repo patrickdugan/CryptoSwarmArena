@@ -19,7 +19,11 @@ A fictional steward grants or revokes rights on a logical clock. Missing or late
 
 The 24-family run evaluated 48 development worlds per family and three repetitions of 128 confirmatory worlds per family. It verified **171,164 receipts in 41,472 histories**. All 10,368 world roots were distinct. Denied referee reads and public-channel checks produced zero observed unauthorized disclosures. The run used 68.0 MiB peak simulator RSS and took 20.91 seconds. The aggregate fields include edge classification errors and denominators, containment costs, exact accuracy, Brier, log loss, evidence cost, coverage, and token counts. The adversarial checks cover these application interfaces. The chain assumes a trusted custodian for the recorded head.
 
-The 22 secondary task views retain the shared latent generator. The two primary environments have an additional graph experiment with delegation reachability and shared-root/direct-parent reconstruction. It uses independently frozen train, development and confirmatory topologies, shared sensor noise and missing edges. A second path traversal checks every finite graph state. At two reads per arm its confirmatory Brier difference was −0.01834 [−0.02540, −0.01137]. This second study uses its own evidence-read evaluator. [Graph experiment](structural24.py) · [Graph results](results/24c/topology/metrics.json)
+The baseline-comparable seat run and the five-arm model matrix retain the shared latent generator for the 22 secondary views. The two primary environments also have a graph experiment with delegation reachability and shared-root/direct-parent reconstruction. It uses independently frozen train, development and confirmatory topologies, shared sensor noise and missing edges. A second path traversal checks every finite graph state. At two reads per arm its confirmatory Brier difference was −0.01834 [−0.02540, −0.01137]. [Primary graph experiment](structural24.py) · [Primary graph results](results/24c/topology/metrics.json)
+
+A separate CPU experiment instantiates a causal graph for **each of the 24 task families**. The collection contains 72 distinct ordered gate schedules across the three splits. Every declared input changes at least one target in an enumerated world. The development graphs require a relay. The confirmatory graphs have an alternate relay, a different sensor reliability and independently generated worlds. Each read passes through the mandate, and the custodian replays every receipt against the original sensor tape. A first attempt exposed an origin-name collision between an ecosystem relay and the added split relay. The verifier stopped the run, and the corrected study used distinct origin IDs before confirmatory scoring. [Family definitions](family_graphs24.py) · [Original freeze](results/24c/families/first-freeze.json) · [Corrected freeze](results/24c/families/freeze.json)
+
+Across the 9,216 confirmatory family-graph worlds, two adaptive reads reduced Brier from **0.1761 to 0.1582**, a paired difference of −0.01783 [−0.02008, −0.01554]. Exact case accuracy went from 58.34% to 63.55%, and the error rate on the seven relation edges per case went from 31.78% to 31.09%. Train, development and confirmatory evaluation together covered 11,520 roots and 69,120 receipts, took 13.06 seconds and peaked at 54.1 MiB. These are secondary, simulator-aware comparisons. [All family metrics](results/24c/families/metrics.json)
 
 ### Shifted false-positive operating point
 
@@ -42,6 +46,8 @@ All measured generations used the operator's loopback llama.cpp build 12686, com
 The chat protocol returned 21 invalid outputs at the cap before a timeout interrupted the run. Their measured totals were 3,535 input and 2,688 output tokens. The native text channel constrained responses to probability deciles. It returned **24/24 valid predictions**, with mean case Brier 0.2130, 4,032 input tokens and 427 output tokens. The smoke cases are public pilot development examples and serve as transport checks. [Interrupted run](results/24c/inkling-chat-smoke-interrupted.jsonl) · [Native smoke measurements](results/24c/inkling-native-smoke.jsonl)
 
 The journal schedules 5,760 development and 46,080 confirmatory case-arm episodes in counterbalanced order. A frozen interim development snapshot contains 682 episodes and 413,424 measured tokens. The five arms use initial evidence, fixed reads, model-selected reads, a two-observation memory window and uncertainty-triggered revision. The last two are application-level ablations. The model Brier gate and Inkling teacher eligibility remain open. [Interim development aggregates](results/24c/inkling-development-interim.json) · [Resumable evaluation](matrix24.py)
+
+The interim custody audit independently recovered each read sequence from its stored chain head and private world. All 682 heads identified exactly one authorized history. The audit verified 2,419 receipts and recomputed the prediction and containment metrics. Token counts come from the local inference journal. [Interim model replay](results/24c/inkling-development-replay.json)
 
 The native LBF-20N boundary solver received the fixed two-read histories for all 10,368 worlds. It retained the true target in 19,440 of 19,440 checks. Both possibilities remained feasible in every check because the noisy sensors assign positive probability to every observed value. Assigning 0.5 to ambiguous labels gave mean Brier 0.25. The CPU solver took 2.83 seconds and used 35.5 MiB peak RSS. Its public input admits a 36-bit encoding of origin values. The supplemental Inkling study predicts from these values and the solver's feasible domains on the two primary families. [Native LBF results](results/24c/lbf-native.json) · [Frozen solver](results/24c/lbf-freeze.json) · [Local model readout](lbf_inkling24.py)
 
@@ -74,6 +80,7 @@ python qualify_24b.py --n 220000 --seed 241202 --out ci_results/replay24b
 python campaign24.py --private ci_results/steward.json --out ci_results/replay24c
 python rare24c.py --private ci_results/steward.json --freeze24b ci_results/replay24b/freeze.json --out ci_results/replay-rare
 python structural24.py --private ci_results/steward.json --out ci_results/replay-graph
+python family_study24.py --private ci_results/steward.json --out ci_results/replay-families
 python export24.py --private ci_results/steward.json --cpu ci_results/replay24c --out ci_results/replay-export
 ```
 
@@ -91,6 +98,12 @@ The local supplement uses the LBF pilot source identified in its freeze and the 
 .\controllers24.ps1 -SelfModels ci_results/selfmodels-causal -LbfSource "$env:USERPROFILE\Downloads\lbf20mn-handoff\lbf20n-pilot\lbf20n_boundary_gym.py" -RunDirectory ci_results
 python finalize24.py --private ci_results/steward.json --db ci_results/matrix.sqlite --out ci_results/model-qualification.json
 python gdk24.py --datagoblin ci_results/DataGoblin --out ci_results/gdk-replay
+```
+
+To continue the full existing run through final scoring, use the batch command below. It waits for any active journal writer, resumes interrupted inference, scores the held-out native controller routes, and runs GDK curation. If the model teacher passes development, it checks 24 real train candidates against independent posterior replay. Any admitted model row replaces its matching Bayesian training root, keeping the final bundle at 24,576 rows. [GDK adapter replay receipt](results/24c/gdk-replay.json)
+
+```powershell
+.\complete_local24.ps1 -Server "$env:USERPROFILE/tools/llama-b12686/bin/llama-server.exe" -Checkpoint "$env:USERPROFILE/models/inkling-2-mini/Inkling-2-Mini-UD-Q4_K_M.gguf" -RunDirectory ci_results -SelfModels ci_results/selfmodels-causal -LbfSource "$env:USERPROFILE/Downloads/lbf20mn-handoff/lbf20n-pilot/lbf20n_boundary_gym.py" -DataGoblin ci_results/DataGoblin
 ```
 
 The original-weight probe uses the locally stored INK-ROUTE-01 packed-expert loader. The wrapper waits for the GGUF embedding process to release its mapped checkpoint. Each completed example is journaled.

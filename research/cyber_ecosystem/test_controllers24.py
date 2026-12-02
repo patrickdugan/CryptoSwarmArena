@@ -8,13 +8,38 @@ import tempfile
 import unittest
 
 import eval as pilot
-from campaign24 import DESIGN, MODEL_ARMS
-from finalize24 import qualification
-from graphs24 import digest
+from campaign24 import DESIGN, MODEL_ARMS, score
+from finalize24 import qualification, replay_record
+from graphs24 import Seat, digest, world_for
 import selfmodels24
+from release24 import controller_count
 
 
 class ControllerChecks(unittest.TestCase):
+    def test_controller_release_requires_each_frozen_family_and_repetition(self):
+        rows=[dict(split=s,rep=r,family=f,sums={"n":n}) for f in DESIGN["primary_families"]
+              for s,r,n in (("dev",0,48),("confirm",0,128),("confirm",1,128),("confirm",2,128))]
+        controller_count(rows)
+        with self.assertRaisesRegex(ValueError,"incomplete"):
+            controller_count(rows[:-1]+[rows[0]])
+
+    def test_receipt_head_recovers_private_history_and_exact_metrics(self):
+        world=world_for("dev","24","test-only")
+        seat=Seat(world,2)
+        seat.acquire(seat.choices()[-1])
+        seat.acquire(seat.choices()[0])
+        pred=[.3]*len(world.labels)
+        metrics=score(world,pred,seat,dict(prompt_tokens=31,completion_tokens=9),True)
+        record=dict(root=world.root,head=seat.trace.head,pred=pred,metrics=metrics)
+        self.assertEqual(replay_record(world,"adaptive",record),len(seat.trace.entries))
+        record["head"]="f"*64
+        with self.assertRaisesRegex(ValueError,"exactly one"):
+            replay_record(world,"adaptive",record)
+        record["head"]=seat.trace.head
+        metrics["brier"]+=.01
+        with self.assertRaisesRegex(ValueError,"brier"):
+            replay_record(world,"adaptive",record)
+
     def test_final_gate_requires_complete_journal(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)

@@ -1,0 +1,3858 @@
+{
+  "chain": "5d8faeab50589aeaf9846e33e7bb56e1cdd5adf15950e991a5dc9187e0c9c04a",
+  "distinct_templates": 72,
+  "elapsed_seconds": 13.061999999999898,
+  "n_confirm": 9216,
+  "paired": {
+    "ci95": [
+      -0.020075366656708643,
+      -0.01554364350141845
+    ],
+    "delta": -0.017826574934188003
+  },
+  "receipts": 69120,
+  "roots": 11520,
+  "rows": [
+    {
+      "arm": "fixed",
+      "family": "01",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 8.051633818025294,
+        "edges": 240.0,
+        "exact_accuracy": 18.0,
+        "log_loss": 24.445034207395462,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 63.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "01",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 7.035971143578813,
+        "edges": 240.0,
+        "exact_accuracy": 28.0,
+        "log_loss": 22.06882724989958,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 56.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "02",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 6.727027014925052,
+        "edges": 240.0,
+        "exact_accuracy": 39.0,
+        "log_loss": 20.71988096790822,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 46.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "02",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 4.279264560891193,
+        "edges": 240.0,
+        "exact_accuracy": 43.0,
+        "log_loss": 14.3846754855579,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 54.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "03",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 5.247187562758001,
+        "edges": 240.0,
+        "exact_accuracy": 37.0,
+        "log_loss": 16.18188459982337,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 53.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "03",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 4.086857636909364,
+        "edges": 240.0,
+        "exact_accuracy": 36.0,
+        "log_loss": 12.20617552902013,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 56.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "04",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 6.242095930015213,
+        "edges": 240.0,
+        "exact_accuracy": 38.0,
+        "log_loss": 20.098428215233557,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 59.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "04",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 6.177982300836333,
+        "edges": 240.0,
+        "exact_accuracy": 38.0,
+        "log_loss": 19.825827714047776,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 50.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "05",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 7.180694077299327,
+        "edges": 240.0,
+        "exact_accuracy": 37.0,
+        "log_loss": 21.358545415714914,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 57.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "05",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 7.232193679219741,
+        "edges": 240.0,
+        "exact_accuracy": 39.0,
+        "log_loss": 22.542050454709056,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 56.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "06",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 6.195500088629559,
+        "edges": 240.0,
+        "exact_accuracy": 27.0,
+        "log_loss": 19.101790191123136,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 60.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "06",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 5.176915559624863,
+        "edges": 240.0,
+        "exact_accuracy": 28.0,
+        "log_loss": 16.09003944611145,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 55.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "07",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 6.377870861574286,
+        "edges": 240.0,
+        "exact_accuracy": 28.0,
+        "log_loss": 19.86703321848119,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 56.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "07",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 5.5063554361089295,
+        "edges": 240.0,
+        "exact_accuracy": 32.0,
+        "log_loss": 17.63991058783741,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 45.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "08",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 4.531987354741424,
+        "edges": 240.0,
+        "exact_accuracy": 42.0,
+        "log_loss": 14.930901379013157,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 72.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "08",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 3.4088852909723037,
+        "edges": 240.0,
+        "exact_accuracy": 43.0,
+        "log_loss": 11.561470050929694,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 64.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "09",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 8.836869604697856,
+        "edges": 240.0,
+        "exact_accuracy": 34.0,
+        "log_loss": 25.12834129731312,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 52.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "09",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 8.461512902783825,
+        "edges": 240.0,
+        "exact_accuracy": 35.0,
+        "log_loss": 24.179794814599855,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 50.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "10",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 8.689515178464092,
+        "edges": 240.0,
+        "exact_accuracy": 20.0,
+        "log_loss": 25.597836641822678,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 59.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "10",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 8.459409838296601,
+        "edges": 240.0,
+        "exact_accuracy": 20.0,
+        "log_loss": 24.862253836897867,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 60.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "11",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 7.936988941140455,
+        "edges": 240.0,
+        "exact_accuracy": 34.0,
+        "log_loss": 23.51808179981308,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 62.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "11",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 6.36475487485024,
+        "edges": 240.0,
+        "exact_accuracy": 36.0,
+        "log_loss": 19.787546598494444,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 66.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "12",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 7.363462643229987,
+        "edges": 240.0,
+        "exact_accuracy": 36.0,
+        "log_loss": 22.332477161897028,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 52.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "12",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 7.718018254581282,
+        "edges": 240.0,
+        "exact_accuracy": 34.0,
+        "log_loss": 23.03335754416445,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 48.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "13",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 7.0680758594866555,
+        "edges": 240.0,
+        "exact_accuracy": 27.0,
+        "log_loss": 21.360512371488827,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 51.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "13",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 5.335550919419089,
+        "edges": 240.0,
+        "exact_accuracy": 30.0,
+        "log_loss": 17.012451200209437,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 53.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "14",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 4.197245524739099,
+        "edges": 240.0,
+        "exact_accuracy": 42.0,
+        "log_loss": 13.5952533059751,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 42.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "14",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 3.236953538990715,
+        "edges": 240.0,
+        "exact_accuracy": 43.0,
+        "log_loss": 10.027525024308304,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 46.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "15",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 5.220244155926839,
+        "edges": 240.0,
+        "exact_accuracy": 41.0,
+        "log_loss": 17.189875496637203,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 52.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "15",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 4.052760392031254,
+        "edges": 240.0,
+        "exact_accuracy": 43.0,
+        "log_loss": 14.465443009811787,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 55.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "16",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 8.04316524469986,
+        "edges": 240.0,
+        "exact_accuracy": 31.0,
+        "log_loss": 23.84710393471295,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 61.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "16",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 5.9416799223706676,
+        "edges": 240.0,
+        "exact_accuracy": 32.0,
+        "log_loss": 18.50573310638353,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 56.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "17",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 4.313234530146171,
+        "edges": 240.0,
+        "exact_accuracy": 35.0,
+        "log_loss": 14.179570481344587,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 54.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "17",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 4.3689021907542065,
+        "edges": 240.0,
+        "exact_accuracy": 36.0,
+        "log_loss": 13.915942347369944,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 48.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "18",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 6.277720687304506,
+        "edges": 240.0,
+        "exact_accuracy": 17.0,
+        "log_loss": 18.989513721145986,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 46.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "18",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 5.787170168983266,
+        "edges": 240.0,
+        "exact_accuracy": 21.0,
+        "log_loss": 17.99477125667179,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 49.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "19",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 7.185832426730837,
+        "edges": 240.0,
+        "exact_accuracy": 28.0,
+        "log_loss": 21.656924829537886,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 52.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "19",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 5.254811901367359,
+        "edges": 240.0,
+        "exact_accuracy": 36.0,
+        "log_loss": 17.039702912902268,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 48.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "20",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 8.546929949354338,
+        "edges": 240.0,
+        "exact_accuracy": 24.0,
+        "log_loss": 25.490283067214353,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 57.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "20",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 7.996083587239094,
+        "edges": 240.0,
+        "exact_accuracy": 26.0,
+        "log_loss": 24.10298443346585,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 49.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "21",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 6.460221962464915,
+        "edges": 240.0,
+        "exact_accuracy": 39.0,
+        "log_loss": 19.6224949200664,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 48.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "21",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 4.050218176603778,
+        "edges": 240.0,
+        "exact_accuracy": 44.0,
+        "log_loss": 13.436997637856116,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 42.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "22",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 7.108103242991285,
+        "edges": 240.0,
+        "exact_accuracy": 33.0,
+        "log_loss": 22.165446716968194,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 61.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "22",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 7.079519004775821,
+        "edges": 240.0,
+        "exact_accuracy": 33.0,
+        "log_loss": 22.01461096534923,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 55.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "23",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 5.724991743677224,
+        "edges": 240.0,
+        "exact_accuracy": 33.0,
+        "log_loss": 18.033669346835474,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 44.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "23",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 5.688468709286118,
+        "edges": 240.0,
+        "exact_accuracy": 34.0,
+        "log_loss": 17.97067735666983,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 51.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "24",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 6.548593042679233,
+        "edges": 240.0,
+        "exact_accuracy": 12.0,
+        "log_loss": 20.15148898160225,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 57.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "24",
+      "n": 48,
+      "rep": 0,
+      "split": "train",
+      "sums": {
+        "brier": 5.844360898109518,
+        "edges": 240.0,
+        "exact_accuracy": 19.0,
+        "log_loss": 18.55303438039549,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 52.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "01",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 7.438691789180496,
+        "edges": 288.0,
+        "exact_accuracy": 18.0,
+        "log_loss": 22.599601043293156,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 74.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "01",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 6.1668425822183055,
+        "edges": 288.0,
+        "exact_accuracy": 30.0,
+        "log_loss": 19.722063104346724,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 78.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "02",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 5.1435655080724665,
+        "edges": 288.0,
+        "exact_accuracy": 42.0,
+        "log_loss": 16.45058492735303,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 90.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "02",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 3.451494154550068,
+        "edges": 288.0,
+        "exact_accuracy": 43.0,
+        "log_loss": 11.976310559410452,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 86.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "03",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 4.58429030314166,
+        "edges": 288.0,
+        "exact_accuracy": 33.0,
+        "log_loss": 14.040630989527752,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 91.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "03",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 3.29285671368436,
+        "edges": 288.0,
+        "exact_accuracy": 38.0,
+        "log_loss": 10.92696614797679,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 81.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "04",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 6.955783069368333,
+        "edges": 288.0,
+        "exact_accuracy": 36.0,
+        "log_loss": 21.486105982942952,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 69.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "04",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 6.922398331756369,
+        "edges": 288.0,
+        "exact_accuracy": 39.0,
+        "log_loss": 21.48482866509668,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 67.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "05",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 7.99111203775271,
+        "edges": 288.0,
+        "exact_accuracy": 36.0,
+        "log_loss": 24.06782357909734,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 74.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "05",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 8.062176851553343,
+        "edges": 288.0,
+        "exact_accuracy": 36.0,
+        "log_loss": 24.26973354692917,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 81.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "06",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 8.432792450439123,
+        "edges": 288.0,
+        "exact_accuracy": 25.0,
+        "log_loss": 25.351589430409785,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 94.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "06",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 6.783070431327531,
+        "edges": 288.0,
+        "exact_accuracy": 29.0,
+        "log_loss": 20.88917693549426,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 82.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "07",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 8.991212342501344,
+        "edges": 288.0,
+        "exact_accuracy": 28.0,
+        "log_loss": 26.38095137366477,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 81.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "07",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 8.158256862988083,
+        "edges": 288.0,
+        "exact_accuracy": 31.0,
+        "log_loss": 24.45184039624818,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 72.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "08",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 2.509507239434572,
+        "edges": 288.0,
+        "exact_accuracy": 45.0,
+        "log_loss": 8.535819334915667,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 81.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "08",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 2.057149411640361,
+        "edges": 288.0,
+        "exact_accuracy": 45.0,
+        "log_loss": 6.309918122729421,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 78.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "09",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 3.1114986719469115,
+        "edges": 288.0,
+        "exact_accuracy": 45.0,
+        "log_loss": 11.350835835721908,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 82.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "09",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 2.105690716285582,
+        "edges": 288.0,
+        "exact_accuracy": 46.0,
+        "log_loss": 9.164666548102678,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 85.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "10",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 8.557231534744519,
+        "edges": 288.0,
+        "exact_accuracy": 25.0,
+        "log_loss": 24.93240777128263,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 88.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "10",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 8.776618321619244,
+        "edges": 288.0,
+        "exact_accuracy": 24.0,
+        "log_loss": 26.016566599094936,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 98.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "11",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 7.0384629055062,
+        "edges": 288.0,
+        "exact_accuracy": 40.0,
+        "log_loss": 22.55004079487122,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 100.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "11",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 6.325846606210271,
+        "edges": 288.0,
+        "exact_accuracy": 41.0,
+        "log_loss": 20.64488747098358,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 97.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "12",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 10.043801814096469,
+        "edges": 288.0,
+        "exact_accuracy": 35.0,
+        "log_loss": 28.980033945528348,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 80.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "12",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 8.304885534422372,
+        "edges": 288.0,
+        "exact_accuracy": 38.0,
+        "log_loss": 25.193534817288647,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 81.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "13",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 9.423767284527308,
+        "edges": 288.0,
+        "exact_accuracy": 27.0,
+        "log_loss": 27.882151930560344,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 83.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "13",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 8.684643388908501,
+        "edges": 288.0,
+        "exact_accuracy": 25.0,
+        "log_loss": 25.929400259653193,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 84.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "14",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 1.0720159593487495,
+        "edges": 288.0,
+        "exact_accuracy": 47.0,
+        "log_loss": 4.563638170233738,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 75.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "14",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 0.9825490158886285,
+        "edges": 288.0,
+        "exact_accuracy": 47.0,
+        "log_loss": 3.7403218977286805,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 80.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "15",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 8.957529702999178,
+        "edges": 288.0,
+        "exact_accuracy": 32.0,
+        "log_loss": 26.410061833288655,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 71.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "15",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 6.330707048061764,
+        "edges": 288.0,
+        "exact_accuracy": 39.0,
+        "log_loss": 20.2744278526101,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 65.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "16",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 9.945289654989729,
+        "edges": 288.0,
+        "exact_accuracy": 25.0,
+        "log_loss": 28.833662280525907,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 76.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "16",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 7.538061567707773,
+        "edges": 288.0,
+        "exact_accuracy": 35.0,
+        "log_loss": 23.297198400201985,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 76.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "17",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 3.2702260448468463,
+        "edges": 288.0,
+        "exact_accuracy": 40.0,
+        "log_loss": 11.847531279765224,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 72.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "17",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 2.7479920396028223,
+        "edges": 288.0,
+        "exact_accuracy": 41.0,
+        "log_loss": 10.162298059970794,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 78.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "18",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 7.071920667972556,
+        "edges": 288.0,
+        "exact_accuracy": 15.0,
+        "log_loss": 21.244991476779504,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 68.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "18",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 5.265293434735223,
+        "edges": 288.0,
+        "exact_accuracy": 21.0,
+        "log_loss": 17.14228650216295,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 68.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "19",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 9.100469688136638,
+        "edges": 288.0,
+        "exact_accuracy": 23.0,
+        "log_loss": 26.806156704544307,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 79.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "19",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 9.509982770136123,
+        "edges": 288.0,
+        "exact_accuracy": 26.0,
+        "log_loss": 28.54317508138672,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 84.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "20",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 10.429707000545934,
+        "edges": 288.0,
+        "exact_accuracy": 21.0,
+        "log_loss": 30.083198924789702,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 88.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "20",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 8.197049544651408,
+        "edges": 288.0,
+        "exact_accuracy": 30.0,
+        "log_loss": 25.03216265437511,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 82.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "21",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 4.199949956477032,
+        "edges": 288.0,
+        "exact_accuracy": 44.0,
+        "log_loss": 15.765181551496905,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 82.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "21",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 4.052184054606699,
+        "edges": 288.0,
+        "exact_accuracy": 43.0,
+        "log_loss": 13.630734122538078,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 82.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "22",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 9.244568276733556,
+        "edges": 288.0,
+        "exact_accuracy": 26.0,
+        "log_loss": 26.861687268813142,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 84.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "22",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 9.124963744521171,
+        "edges": 288.0,
+        "exact_accuracy": 26.0,
+        "log_loss": 27.06082368447011,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 78.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "23",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 5.561915581350887,
+        "edges": 288.0,
+        "exact_accuracy": 33.0,
+        "log_loss": 17.628827583280316,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 89.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "23",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 4.505617804225969,
+        "edges": 288.0,
+        "exact_accuracy": 36.0,
+        "log_loss": 14.54555170672773,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 83.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "24",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 9.000885488481067,
+        "edges": 288.0,
+        "exact_accuracy": 5.0,
+        "log_loss": 27.043006795158202,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 101.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "24",
+      "n": 48,
+      "rep": 0,
+      "split": "dev",
+      "sums": {
+        "brier": 7.925997910068239,
+        "edges": 288.0,
+        "exact_accuracy": 10.0,
+        "log_loss": 24.086427840147145,
+        "reads": 96.0,
+        "receipts": 144.0,
+        "reconstruction_errors": 92.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "01",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.61116847533939,
+        "edges": 896.0,
+        "exact_accuracy": 44.0,
+        "log_loss": 72.45571649473733,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 304.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "01",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.06871015759992,
+        "edges": 896.0,
+        "exact_accuracy": 50.0,
+        "log_loss": 69.02953672178606,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 288.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "02",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 13.015651278159005,
+        "edges": 896.0,
+        "exact_accuracy": 113.0,
+        "log_loss": 44.584451393730866,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 282.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "02",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 11.613726269308604,
+        "edges": 896.0,
+        "exact_accuracy": 114.0,
+        "log_loss": 39.11365256800007,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 287.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "03",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 13.87573123539216,
+        "edges": 896.0,
+        "exact_accuracy": 89.0,
+        "log_loss": 43.79197422141159,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 289.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "03",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 11.642036853019277,
+        "edges": 896.0,
+        "exact_accuracy": 100.0,
+        "log_loss": 38.50401478516683,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 300.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "04",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.524798114258754,
+        "edges": 896.0,
+        "exact_accuracy": 89.0,
+        "log_loss": 71.64533556411203,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 291.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "04",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.13165667331401,
+        "edges": 896.0,
+        "exact_accuracy": 97.0,
+        "log_loss": 64.75732045575286,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 290.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "05",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 27.52041162748963,
+        "edges": 896.0,
+        "exact_accuracy": 88.0,
+        "log_loss": 79.27508140301349,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 278.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "05",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.07979502354283,
+        "edges": 896.0,
+        "exact_accuracy": 91.0,
+        "log_loss": 71.30927532713073,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 271.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "06",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.053416164240346,
+        "edges": 896.0,
+        "exact_accuracy": 65.0,
+        "log_loss": 68.75850383130005,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 275.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "06",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 22.252964585519038,
+        "edges": 896.0,
+        "exact_accuracy": 70.0,
+        "log_loss": 66.1172534214353,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 267.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "07",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 26.695713488487414,
+        "edges": 896.0,
+        "exact_accuracy": 61.0,
+        "log_loss": 77.53927766668228,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 295.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "07",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.87089586437289,
+        "edges": 896.0,
+        "exact_accuracy": 68.0,
+        "log_loss": 71.62828991237878,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 281.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "08",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 10.44276177966945,
+        "edges": 896.0,
+        "exact_accuracy": 114.0,
+        "log_loss": 37.5613651403248,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 266.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "08",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 10.3027154982541,
+        "edges": 896.0,
+        "exact_accuracy": 114.0,
+        "log_loss": 36.024605787686546,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 268.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "09",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.97029886677973,
+        "edges": 896.0,
+        "exact_accuracy": 96.0,
+        "log_loss": 65.73098957260463,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 263.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "09",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 20.451944660450586,
+        "edges": 896.0,
+        "exact_accuracy": 99.0,
+        "log_loss": 62.922858912276645,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 254.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "10",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 26.94870393864217,
+        "edges": 896.0,
+        "exact_accuracy": 52.0,
+        "log_loss": 77.79594411902177,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 295.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "10",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.93831320931342,
+        "edges": 896.0,
+        "exact_accuracy": 54.0,
+        "log_loss": 73.36284687474351,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 277.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "11",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.209477219382084,
+        "edges": 896.0,
+        "exact_accuracy": 98.0,
+        "log_loss": 65.60123667673376,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 268.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "11",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 18.50656267338181,
+        "edges": 896.0,
+        "exact_accuracy": 103.0,
+        "log_loss": 59.20819925715498,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 263.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "12",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 27.791977480010427,
+        "edges": 896.0,
+        "exact_accuracy": 80.0,
+        "log_loss": 79.76451068997865,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 294.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "12",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 25.43585142794251,
+        "edges": 896.0,
+        "exact_accuracy": 86.0,
+        "log_loss": 74.149780760953,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 294.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "13",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 28.314225139731313,
+        "edges": 896.0,
+        "exact_accuracy": 54.0,
+        "log_loss": 80.84203511639124,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 284.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "13",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 26.086176882450918,
+        "edges": 896.0,
+        "exact_accuracy": 64.0,
+        "log_loss": 76.21448212711731,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 295.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "14",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 8.325816622698458,
+        "edges": 896.0,
+        "exact_accuracy": 118.0,
+        "log_loss": 30.669599749777387,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 273.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "14",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 7.974201102079133,
+        "edges": 896.0,
+        "exact_accuracy": 118.0,
+        "log_loss": 28.637143104899458,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 286.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "15",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 30.793028391036355,
+        "edges": 896.0,
+        "exact_accuracy": 71.0,
+        "log_loss": 86.07489304751665,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 279.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "15",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 28.409658233652948,
+        "edges": 896.0,
+        "exact_accuracy": 87.0,
+        "log_loss": 81.52961511773306,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 283.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "16",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 27.8210078570346,
+        "edges": 896.0,
+        "exact_accuracy": 70.0,
+        "log_loss": 79.31985647040796,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 274.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "16",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.512338566084196,
+        "edges": 896.0,
+        "exact_accuracy": 87.0,
+        "log_loss": 70.35599463434157,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 268.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "17",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 13.331738997904596,
+        "edges": 896.0,
+        "exact_accuracy": 94.0,
+        "log_loss": 43.64190549110226,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 286.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "17",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 12.920181054141626,
+        "edges": 896.0,
+        "exact_accuracy": 92.0,
+        "log_loss": 43.21213599610096,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 287.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "18",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.966599547720904,
+        "edges": 896.0,
+        "exact_accuracy": 38.0,
+        "log_loss": 65.76958586187574,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 275.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "18",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 19.969641862864133,
+        "edges": 896.0,
+        "exact_accuracy": 55.0,
+        "log_loss": 61.07964812610036,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 253.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "19",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 27.821078418817667,
+        "edges": 896.0,
+        "exact_accuracy": 66.0,
+        "log_loss": 80.15354962088517,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 288.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "19",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 26.26307778438839,
+        "edges": 896.0,
+        "exact_accuracy": 67.0,
+        "log_loss": 76.50111839383098,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 298.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "20",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 29.035807752831722,
+        "edges": 896.0,
+        "exact_accuracy": 50.0,
+        "log_loss": 82.80861393813676,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 278.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "20",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 26.360495057415147,
+        "edges": 896.0,
+        "exact_accuracy": 67.0,
+        "log_loss": 76.98366034562795,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 281.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "21",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 22.720542201719677,
+        "edges": 896.0,
+        "exact_accuracy": 96.0,
+        "log_loss": 68.27328542974816,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 277.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "21",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 19.68692991190314,
+        "edges": 896.0,
+        "exact_accuracy": 99.0,
+        "log_loss": 60.48456959071928,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 290.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "22",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 25.74219227078645,
+        "edges": 896.0,
+        "exact_accuracy": 54.0,
+        "log_loss": 74.9244590182323,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 271.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "22",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.741105581869633,
+        "edges": 896.0,
+        "exact_accuracy": 73.0,
+        "log_loss": 71.26632860896132,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 267.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "23",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 19.063025070124773,
+        "edges": 896.0,
+        "exact_accuracy": 83.0,
+        "log_loss": 58.91994430122349,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 280.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "23",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 17.428592463752057,
+        "edges": 896.0,
+        "exact_accuracy": 85.0,
+        "log_loss": 54.635935408497716,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 285.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "24",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.642563011783565,
+        "edges": 896.0,
+        "exact_accuracy": 9.0,
+        "log_loss": 69.86705168471744,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 282.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "24",
+      "n": 128,
+      "rep": 0,
+      "split": "confirm",
+      "sums": {
+        "brier": 19.863412184387947,
+        "edges": 896.0,
+        "exact_accuracy": 28.0,
+        "log_loss": 61.42545048056952,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 272.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "01",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.921511229727475,
+        "edges": 896.0,
+        "exact_accuracy": 37.0,
+        "log_loss": 73.57799959218343,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 302.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "01",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 22.13547494926791,
+        "edges": 896.0,
+        "exact_accuracy": 47.0,
+        "log_loss": 67.00132331779528,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 285.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "02",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 19.307587025189935,
+        "edges": 896.0,
+        "exact_accuracy": 99.0,
+        "log_loss": 59.027442458202685,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 296.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "02",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 15.085290879899452,
+        "edges": 896.0,
+        "exact_accuracy": 106.0,
+        "log_loss": 48.53564293558203,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 308.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "03",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 13.436661582451439,
+        "edges": 896.0,
+        "exact_accuracy": 93.0,
+        "log_loss": 43.592981944463794,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 273.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "03",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 13.221105540161902,
+        "edges": 896.0,
+        "exact_accuracy": 92.0,
+        "log_loss": 42.739551850177655,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 270.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "04",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 22.854793688998257,
+        "edges": 896.0,
+        "exact_accuracy": 93.0,
+        "log_loss": 67.95700988067958,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 280.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "04",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 22.78792008618439,
+        "edges": 896.0,
+        "exact_accuracy": 93.0,
+        "log_loss": 68.21496242142577,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 275.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "05",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 27.501121604720655,
+        "edges": 896.0,
+        "exact_accuracy": 79.0,
+        "log_loss": 78.6371563069096,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 280.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "05",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 25.03915931205236,
+        "edges": 896.0,
+        "exact_accuracy": 92.0,
+        "log_loss": 73.53561621183252,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 265.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "06",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.555162594253037,
+        "edges": 896.0,
+        "exact_accuracy": 69.0,
+        "log_loss": 72.94409231202955,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 297.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "06",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.619058411575068,
+        "edges": 896.0,
+        "exact_accuracy": 70.0,
+        "log_loss": 71.65151345399795,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 299.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "07",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 27.10463286008781,
+        "edges": 896.0,
+        "exact_accuracy": 55.0,
+        "log_loss": 77.90403026102467,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 301.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "07",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.626287454297607,
+        "edges": 896.0,
+        "exact_accuracy": 71.0,
+        "log_loss": 70.4930650613097,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 270.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "08",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 14.948836451382792,
+        "edges": 896.0,
+        "exact_accuracy": 110.0,
+        "log_loss": 48.78299188900428,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 299.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "08",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 12.334116071455467,
+        "edges": 896.0,
+        "exact_accuracy": 110.0,
+        "log_loss": 40.08830810804026,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 287.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "09",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 14.545518648525919,
+        "edges": 896.0,
+        "exact_accuracy": 109.0,
+        "log_loss": 47.874262830707536,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 279.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "09",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 14.421858158912402,
+        "edges": 896.0,
+        "exact_accuracy": 110.0,
+        "log_loss": 48.371125550380874,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 279.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "10",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 30.322776656323754,
+        "edges": 896.0,
+        "exact_accuracy": 38.0,
+        "log_loss": 86.2101579813434,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 311.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "10",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 27.720614442825692,
+        "edges": 896.0,
+        "exact_accuracy": 49.0,
+        "log_loss": 80.30710451163756,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 297.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "11",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.134713691510637,
+        "edges": 896.0,
+        "exact_accuracy": 97.0,
+        "log_loss": 64.43256444562834,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 282.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "11",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.46649574794834,
+        "edges": 896.0,
+        "exact_accuracy": 97.0,
+        "log_loss": 64.86039802070573,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 297.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "12",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.901902713491587,
+        "edges": 896.0,
+        "exact_accuracy": 95.0,
+        "log_loss": 73.58087468879658,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 272.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "12",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.14477128521616,
+        "edges": 896.0,
+        "exact_accuracy": 86.0,
+        "log_loss": 70.50490861842871,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 272.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "13",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 28.446179314496085,
+        "edges": 896.0,
+        "exact_accuracy": 51.0,
+        "log_loss": 81.42466779201072,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 286.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "13",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 25.799486074843685,
+        "edges": 896.0,
+        "exact_accuracy": 67.0,
+        "log_loss": 75.6613434758334,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 281.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "14",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 13.719543715139807,
+        "edges": 896.0,
+        "exact_accuracy": 112.0,
+        "log_loss": 46.11517001978536,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 277.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "14",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 11.350166531798973,
+        "edges": 896.0,
+        "exact_accuracy": 112.0,
+        "log_loss": 36.69285483953395,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 266.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "15",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 27.77542887982627,
+        "edges": 896.0,
+        "exact_accuracy": 80.0,
+        "log_loss": 79.70458426529757,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 275.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "15",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 25.06095277671028,
+        "edges": 896.0,
+        "exact_accuracy": 92.0,
+        "log_loss": 73.50165298019843,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 270.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "16",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.522060704471933,
+        "edges": 896.0,
+        "exact_accuracy": 78.0,
+        "log_loss": 72.65813807622129,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 285.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "16",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 22.28738377155715,
+        "edges": 896.0,
+        "exact_accuracy": 87.0,
+        "log_loss": 67.06010839432504,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 266.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "17",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 13.617912702525153,
+        "edges": 896.0,
+        "exact_accuracy": 99.0,
+        "log_loss": 45.83150759858354,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 284.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "17",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 12.805775671965055,
+        "edges": 896.0,
+        "exact_accuracy": 97.0,
+        "log_loss": 43.76842002040789,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 275.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "18",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.11817093469115,
+        "edges": 896.0,
+        "exact_accuracy": 37.0,
+        "log_loss": 68.36979401332619,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 288.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "18",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 20.24931350683859,
+        "edges": 896.0,
+        "exact_accuracy": 53.0,
+        "log_loss": 62.57705226095687,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 273.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "19",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 26.034658211707438,
+        "edges": 896.0,
+        "exact_accuracy": 61.0,
+        "log_loss": 75.7183507755797,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 297.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "19",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 20.86949380193795,
+        "edges": 896.0,
+        "exact_accuracy": 76.0,
+        "log_loss": 64.36443863851271,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 286.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "20",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 27.596062836825862,
+        "edges": 896.0,
+        "exact_accuracy": 56.0,
+        "log_loss": 79.25641300113864,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 273.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "20",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 25.548446421900056,
+        "edges": 896.0,
+        "exact_accuracy": 62.0,
+        "log_loss": 74.90160958982443,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 263.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "21",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.791780518490313,
+        "edges": 896.0,
+        "exact_accuracy": 97.0,
+        "log_loss": 66.23630168244061,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 267.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "21",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 19.707400082413763,
+        "edges": 896.0,
+        "exact_accuracy": 98.0,
+        "log_loss": 61.109866089545136,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 272.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "22",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.221735356070326,
+        "edges": 896.0,
+        "exact_accuracy": 63.0,
+        "log_loss": 71.3550018990359,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 275.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "22",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 22.73528543855621,
+        "edges": 896.0,
+        "exact_accuracy": 71.0,
+        "log_loss": 68.23979391448842,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 261.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "23",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.409042401757983,
+        "edges": 896.0,
+        "exact_accuracy": 73.0,
+        "log_loss": 65.30133515296049,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 296.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "23",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 18.950192146169154,
+        "edges": 896.0,
+        "exact_accuracy": 75.0,
+        "log_loss": 58.629084163768326,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 286.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "24",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.335652843807487,
+        "edges": 896.0,
+        "exact_accuracy": 8.0,
+        "log_loss": 69.2754444552332,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 271.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "24",
+      "n": 128,
+      "rep": 1,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.43431915733153,
+        "edges": 896.0,
+        "exact_accuracy": 16.0,
+        "log_loss": 64.96581745636493,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 270.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "01",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.84904923717347,
+        "edges": 896.0,
+        "exact_accuracy": 39.0,
+        "log_loss": 73.02133067969474,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 309.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "01",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.863204591417812,
+        "edges": 896.0,
+        "exact_accuracy": 56.0,
+        "log_loss": 66.26352732884952,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 294.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "02",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 17.230917250840186,
+        "edges": 896.0,
+        "exact_accuracy": 107.0,
+        "log_loss": 55.96408120762381,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 272.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "02",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 16.70696827453575,
+        "edges": 896.0,
+        "exact_accuracy": 102.0,
+        "log_loss": 53.09967944260485,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 290.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "03",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 14.336666134129526,
+        "edges": 896.0,
+        "exact_accuracy": 91.0,
+        "log_loss": 45.065918089787466,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 284.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "03",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 12.961147941984025,
+        "edges": 896.0,
+        "exact_accuracy": 94.0,
+        "log_loss": 41.13983570289742,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 284.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "04",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 25.872326744388776,
+        "edges": 896.0,
+        "exact_accuracy": 90.0,
+        "log_loss": 75.92982867184797,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 290.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "04",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.82918905735061,
+        "edges": 896.0,
+        "exact_accuracy": 96.0,
+        "log_loss": 66.3485379880721,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 284.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "05",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 26.482902346065103,
+        "edges": 896.0,
+        "exact_accuracy": 89.0,
+        "log_loss": 77.02782638773584,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 260.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "05",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 22.194692465829437,
+        "edges": 896.0,
+        "exact_accuracy": 95.0,
+        "log_loss": 67.1112095113553,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 260.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "06",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.318788667550983,
+        "edges": 896.0,
+        "exact_accuracy": 67.0,
+        "log_loss": 69.68787121532,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 275.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "06",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 19.815888119118053,
+        "edges": 896.0,
+        "exact_accuracy": 77.0,
+        "log_loss": 60.450911689593845,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 262.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "07",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 28.227437359233882,
+        "edges": 896.0,
+        "exact_accuracy": 54.0,
+        "log_loss": 80.91047328795469,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 313.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "07",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.494436557612293,
+        "edges": 896.0,
+        "exact_accuracy": 69.0,
+        "log_loss": 70.18022086210026,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 305.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "08",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 10.323082386044353,
+        "edges": 896.0,
+        "exact_accuracy": 114.0,
+        "log_loss": 35.938552891874544,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 289.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "08",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 9.834277545981955,
+        "edges": 896.0,
+        "exact_accuracy": 114.0,
+        "log_loss": 32.73521836073032,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 281.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "09",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.495753767624674,
+        "edges": 896.0,
+        "exact_accuracy": 100.0,
+        "log_loss": 66.41339355602491,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 305.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "09",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 19.865298327834385,
+        "edges": 896.0,
+        "exact_accuracy": 104.0,
+        "log_loss": 62.15944496437254,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 289.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "10",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.038674779385275,
+        "edges": 896.0,
+        "exact_accuracy": 49.0,
+        "log_loss": 70.42241938126618,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 300.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "10",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 22.96410105345621,
+        "edges": 896.0,
+        "exact_accuracy": 55.0,
+        "log_loss": 67.91577330030512,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 309.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "11",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.3223206870348,
+        "edges": 896.0,
+        "exact_accuracy": 95.0,
+        "log_loss": 69.7317643186075,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 300.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "11",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 19.80866762447857,
+        "edges": 896.0,
+        "exact_accuracy": 100.0,
+        "log_loss": 59.95533539891155,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 280.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "12",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.097686971827894,
+        "edges": 896.0,
+        "exact_accuracy": 93.0,
+        "log_loss": 71.54664196184619,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 290.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "12",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.97650150902488,
+        "edges": 896.0,
+        "exact_accuracy": 87.0,
+        "log_loss": 66.30683481812953,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 285.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "13",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 26.494184188771033,
+        "edges": 896.0,
+        "exact_accuracy": 59.0,
+        "log_loss": 76.96409787619658,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 311.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "13",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.244849252015644,
+        "edges": 896.0,
+        "exact_accuracy": 63.0,
+        "log_loss": 69.20920856249211,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 277.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "14",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 11.365718860011036,
+        "edges": 896.0,
+        "exact_accuracy": 114.0,
+        "log_loss": 37.82066889033458,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 305.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "14",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 11.615951965911965,
+        "edges": 896.0,
+        "exact_accuracy": 114.0,
+        "log_loss": 38.45264468494052,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 296.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "15",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 27.932569636832863,
+        "edges": 896.0,
+        "exact_accuracy": 83.0,
+        "log_loss": 80.19195057384707,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 276.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "15",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.878857287150584,
+        "edges": 896.0,
+        "exact_accuracy": 92.0,
+        "log_loss": 73.35641730179599,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 264.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "16",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 25.007126050110564,
+        "edges": 896.0,
+        "exact_accuracy": 80.0,
+        "log_loss": 73.6460793606143,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 281.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "16",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.753173709373385,
+        "edges": 896.0,
+        "exact_accuracy": 86.0,
+        "log_loss": 70.76779741590875,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 268.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "17",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 15.008470222788624,
+        "edges": 896.0,
+        "exact_accuracy": 93.0,
+        "log_loss": 49.080718428596285,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 286.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "17",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 13.808689339233071,
+        "edges": 896.0,
+        "exact_accuracy": 91.0,
+        "log_loss": 45.513120831353625,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 266.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "18",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.19956726157686,
+        "edges": 896.0,
+        "exact_accuracy": 34.0,
+        "log_loss": 68.88830371679255,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 256.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "18",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.996326123614065,
+        "edges": 896.0,
+        "exact_accuracy": 45.0,
+        "log_loss": 66.49429321005381,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 246.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "19",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 26.166188814042524,
+        "edges": 896.0,
+        "exact_accuracy": 61.0,
+        "log_loss": 75.98617459156615,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 285.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "19",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 21.99858298595904,
+        "edges": 896.0,
+        "exact_accuracy": 79.0,
+        "log_loss": 66.43355312004523,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 287.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "20",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 28.625053456043204,
+        "edges": 896.0,
+        "exact_accuracy": 51.0,
+        "log_loss": 81.19763719660264,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 292.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "20",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.861676034975673,
+        "edges": 896.0,
+        "exact_accuracy": 63.0,
+        "log_loss": 73.00428330297281,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 281.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "21",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 20.15107366083693,
+        "edges": 896.0,
+        "exact_accuracy": 100.0,
+        "log_loss": 61.35134368513491,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 288.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "21",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 16.52559122778555,
+        "edges": 896.0,
+        "exact_accuracy": 104.0,
+        "log_loss": 52.18538129542378,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 290.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "22",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 26.603198703844757,
+        "edges": 896.0,
+        "exact_accuracy": 58.0,
+        "log_loss": 76.77144257278121,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 285.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "22",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 22.31008270580034,
+        "edges": 896.0,
+        "exact_accuracy": 66.0,
+        "log_loss": 66.93019553402328,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 274.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "23",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 24.000917144301773,
+        "edges": 896.0,
+        "exact_accuracy": 67.0,
+        "log_loss": 71.71567273926064,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 287.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "23",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 18.879699425759302,
+        "edges": 896.0,
+        "exact_accuracy": 81.0,
+        "log_loss": 58.58970648744453,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 249.0
+      }
+    },
+    {
+      "arm": "fixed",
+      "family": "24",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 23.148367212609827,
+        "edges": 896.0,
+        "exact_accuracy": 8.0,
+        "log_loss": 69.02254792862435,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 269.0
+      }
+    },
+    {
+      "arm": "adaptive",
+      "family": "24",
+      "n": 128,
+      "rep": 2,
+      "split": "confirm",
+      "sums": {
+        "brier": 19.270304637075952,
+        "edges": 896.0,
+        "exact_accuracy": 27.0,
+        "log_loss": 60.149620426620324,
+        "reads": 256.0,
+        "receipts": 384.0,
+        "reconstruction_errors": 259.0
+      }
+    }
+  ],
+  "simulator_peak_rss_bytes": 56778752
+}

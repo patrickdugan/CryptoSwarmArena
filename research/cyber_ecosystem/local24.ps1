@@ -7,7 +7,8 @@ param(
     [int]$Port = 18241,
     [int]$GpuLayers = 21,
     [switch]$SmokeOnly,
-    [switch]$EmbeddingsOnly
+    [switch]$EmbeddingsOnly,
+    [scriptblock]$GenerationWork
 )
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
@@ -56,6 +57,10 @@ try {
         if ($EmbeddingsOnly) {
             python embedding24.py --port $Port --out (Join-Path $run 'embeddings')
             if ($LASTEXITCODE -ne 0) { throw 'Representation probe interrupted' }
+            return
+        }
+        if ($GenerationWork) {
+            & $GenerationWork
             return
         }
         python inkling24.py --port $Port --out (Join-Path $run 'model-native-smoke.jsonl') --resume

@@ -1,0 +1,38 @@
+name: TT01 offline qualification
+on:
+  push:
+    paths: ['research/tt01/**', '.github/workflows/tt01.yml']
+  pull_request:
+    paths: ['research/tt01/**', '.github/workflows/tt01.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-world-campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONHASHSEED: '0'
+    defaults:
+      run:
+        working-directory: research/tt01
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Campaign and receipt replay
+        run: |
+          ulimit -v 6291456
+          python tt01.py --out results
+          python verify.py results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tt01-results
+          path: |
+            research/tt01/results/results.json
+            research/tt01/results/templates.json
+            research/tt01/results/verification.json
+            research/tt01/results/train_traces.jsonl.gz

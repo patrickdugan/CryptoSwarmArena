@@ -1,0 +1,90 @@
+name: TT02 symbolic qualification
+on:
+  pull_request:
+    paths: ['research/tt02/**', 'tests/test_tt02_admission.py', '.github/workflows/tt02.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]' pyyaml
+      - name: Run regression suites
+        run: |
+          ulimit -v 6291456
+          python -m pytest tests/ -q
+          python -O -m unittest research.tt02.test_tt02 tests.test_tt02_admission -v
+          cd research/tt01
+          python -m unittest discover -s tests -v
+          python -O -m unittest discover -s tests -p test_verifier.py -v
+      - name: Reproduce the immutable TT-01 corpus
+        run: python -m spiral_ln.tt01_benchmark --out output/tt01
+      - name: Check historical and generic Lean certificates
+        run: |
+          ulimit -v 6291456
+          curl -fLsS --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          python -m research.tt02.verify_lean --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" --out output/lean
+      - name: Verify the new corpus, frozen metrics and mapping
+        run: |
+          ulimit -v 6291456
+          python -m research.tt02.qualify --out output/tt02
+          python -m research.tt02.consume --run output/tt02 --out output/export
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          actual, baseline = [json.loads(Path(p).read_text()) for p in
+              ("output/tt02/qualification.json", "research/tt02/evidence/qualification.json")]
+          for key in ("allocation_sha256", "source_sha256", "training_jsonl_sha256", "lineages"):
+              if actual[key] != baseline[key]:
+                  raise SystemExit(f"{key} changed")
+          for name in ("results.json", "split_audit.json"):
+              if actual["artifacts"][name] != baseline["artifacts"][name]:
+                  raise SystemExit(f"{name} changed")
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: MoralityLabAI/DataGoblin
+          ref: 1661b14bd63d2ce47db8d912b24407343a7c22b1
+          path: output/upstream/datagoblin
+          sparse-checkout: src
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MoralityLabAI/HybridTRMLDT
+          ref: 8446ca17adfd9f7e4a600c6f398c7cb40962933e
+          path: output/upstream/hybrid
+          sparse-checkout: research_gym/core
+          persist-credentials: false
+      - name: Exercise pinned upstream readers
+        run: |
+          ulimit -v 6291456
+          PYTHONPATH=output/upstream/datagoblin/src:output/upstream/hybrid python -m research.tt02.interfaces --export output/export --out output/interfaces.json
+          cmp output/interfaces.json research/tt02/evidence/interfaces.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tt02-verified-training
+          path: output/export/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tt02-results-and-lineages
+          path: |
+            output/tt02/
+            output/interfaces.json
+            output/lean/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tt01-reproduction
+          path: output/tt01/

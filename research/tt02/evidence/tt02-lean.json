@@ -1,0 +1,9 @@
+{
+  "axioms": [
+    "'TT02.sound' depends on axioms: [propext, Quot.sound]",
+    "'TT02.empty_rejected' depends on axioms: [propext]"
+  ],
+  "compiler": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "proof_sha256": "617d0a855fc083c158f260aa457c3135d71f1dfbba11c54d4b7665eb2905bb42",
+  "status": "PASS"
+}

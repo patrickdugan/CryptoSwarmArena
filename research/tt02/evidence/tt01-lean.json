@@ -1,0 +1,45 @@
+{
+  "axioms_by_theorem": {
+    "TT01.Finite.checked_allow_safe": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TT01.Finite.checked_answer_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TT01.Finite.checked_certificate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TT01.Finite.consistentB_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TT01.Finite.empty_candidates_rejected": [
+      "propext"
+    ],
+    "TT01.Finite.mem_candidates_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TT01.Finite.mem_finRange": [
+      "propext"
+    ],
+    "TT01.certificate_sound": [],
+    "TT01.certified_allow_safe": []
+  },
+  "compiler_output": "'TT01.certificate_sound' does not depend on any axioms\n'TT01.certified_allow_safe' does not depend on any axioms\n'TT01.Finite.mem_finRange' depends on axioms: [propext]\n'TT01.Finite.consistentB_iff' depends on axioms: [propext, Quot.sound]\n'TT01.Finite.mem_candidates_iff' depends on axioms: [propext, Quot.sound]\n'TT01.Finite.checked_certificate' depends on axioms: [propext, Quot.sound]\n'TT01.Finite.checked_answer_sound' depends on axioms: [propext, Quot.sound]\n'TT01.Finite.checked_allow_safe' depends on axioms: [propext, Quot.sound]\n'TT01.Finite.empty_candidates_rejected' depends on axioms: [propext]\n",
+  "compiler_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "elapsed_seconds": 0.3678433559999803,
+  "kernel_checked_theorems": 9,
+  "lean_toolchain": "leanprover/lean4:v4.19.0",
+  "memory_limit_bytes": 6442450944,
+  "peak_rss_kib_linux": 441256,
+  "scope": "Lean six-bit finite model; Python correspondence requires separate replay",
+  "source_sha256": "3498e461c1b64ae3dbceb8d8566f85e3395e8de974f3dc1074b82088ecfa2bc2",
+  "status": "PASS",
+  "timeout_seconds_per_process": 60,
+  "toolchain_file_sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "warning_as_error": true
+}

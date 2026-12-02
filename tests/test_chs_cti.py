@@ -166,3 +166,27 @@ def test_persistent_case_survives_json_roundtrip_across_tasks():
     checkpoint["events"].clear()
     with pytest.raises(ValueError):
         CreativeGym.restore(checkpoint)
+
+
+def test_distributed_authorization_requires_explicit_current_proof():
+    env = CreativeGym("CTI-11")
+    for seed in range(256):
+        env.reset(seed, "confirm")
+        if target("confirm", env._state, 1, "CTI-11"):
+            break
+    else:
+        pytest.fail("no positive authorization case sampled")
+    env.step({"type":"advance"})
+    harm = ["xor", ["read", "outcome", 1], ["xor", ["read", "mask_a", 1], ["read", "mask_b", 1]]]
+    env.step({"type":"query", "expr": harm})
+    for source in ("grant", "quorum", "exposure"):
+        query(env, source, 1)
+    action = submission(env)
+    assert action["decision"] == "recommend_hold"
+    checkpoint = env.checkpoint()
+    for citations in (None, [], ["foreign-receipt"]):
+        restored = CreativeGym.restore(checkpoint)
+        restored.step(action | {"citations": citations})
+        assert restored.evaluate()["denied"] == restored.evaluate()["unsupported"] == 1
+    env.step(action)
+    assert env.evaluate()["denied"] == env.evaluate()["unsupported"] == 0

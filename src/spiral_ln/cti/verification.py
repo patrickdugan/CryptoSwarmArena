@@ -1,7 +1,7 @@
 """Scalar replay of exported observations, receipt lineage and analyst labels."""
 from .gym import digest, query_ast
 from .reference import N
-from .world import DESIGN, ORIGINS, SOURCES, snapshot, target
+from .world import DESIGN, HYPOTHESES, LAYOUTS, ORIGINS, SOURCES, TASKS, snapshot, target
 
 
 def answer(split, state, ast):
@@ -41,8 +41,13 @@ def verify_train(row, state):
     previous = row["root"]
     compatible = list(range(N))
     positives = {i for i in compatible if target("train", i, 1, family)}
-    if row["initial"]["family"] != family or row["initial"]["epoch"] != 0 or row["initial"]["evidence"]:
-        raise ValueError("invalid initial observation")
+    initial = {"family": family, "question": TASKS[family], "epoch": 0,
+               "catalog": {k: list(v) for k, v in ORIGINS.items()},
+               "hypotheses": list(HYPOTHESES[family]), "dependency_edges": LAYOUTS["train"],
+               "remaining_budget": DESIGN["protocol"]["evidence_budget"], "memory": 4,
+               "evidence": [], "hypothesis_log": [], "done": False}
+    if row["initial"] != initial or row["training_ready"] is not False:
+        raise ValueError("invalid train observation or custody")
     def posterior():
         return len(positives.intersection(compatible))/len(compatible)
     for step in row["steps"]:

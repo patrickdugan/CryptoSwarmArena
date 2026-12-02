@@ -206,7 +206,8 @@ class CreativeGym:
         context = (action.get("family") == self.family and type(action.get("as_of")) is int
                    and action["as_of"] == self.epoch)
         try:
-            proof = self.belief(action.get("citations", [])) if context else 0
+            cited = action.get("citations", [])
+            proof = self.belief(cited) if context and isinstance(cited, list) else 0
         except ValueError:
             proof = 0
         goal = target_mask(self._split, self.epoch, self.family)

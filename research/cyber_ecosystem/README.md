@@ -1,5 +1,7 @@
 # CYBER-EVAL-24: Adaptive Defensive Intelligence
 
+The [24C campaign report](CAMPAIGN_24C.md) contains the integrated mandate and custody results, kernel-checked proofs, verified training export, independent transfer experiments and measured local Inkling runs.
+
 Standalone CPU-only research pilot for authorized synthetic security investigations. No real accounts, infrastructure, restricted conference material, malware executables, live scanning or network traffic. The implementation provides 24 task views over one 128-state binary latent graph, not 24 independently developed operational simulators.
 
 ## Run

@@ -1,0 +1,31 @@
+{
+  "n_per_factor": 4,
+  "rows": [
+    {
+      "factor": "authorized",
+      "mean_probability_change": 0.35,
+      "valid_pairs": 4
+    },
+    {
+      "factor": "lineage",
+      "mean_probability_change": 0.0,
+      "valid_pairs": 4
+    },
+    {
+      "factor": "operator",
+      "mean_probability_change": 0.125,
+      "valid_pairs": 4
+    },
+    {
+      "factor": "provenance",
+      "mean_probability_change": -0.125,
+      "valid_pairs": 4
+    },
+    {
+      "factor": "uncertainty",
+      "mean_probability_change": 0.1,
+      "valid_pairs": 4
+    }
+  ],
+  "scope": "behavioral output interventions"
+}

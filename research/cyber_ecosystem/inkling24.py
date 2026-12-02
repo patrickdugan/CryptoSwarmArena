@@ -18,7 +18,7 @@ class Inkling:
             raise ValueError("local server does not advertise Inkling-2-Mini")
 
     def request(self, method, path, data=None):
-        conn = http.client.HTTPConnection(self.host, self.port, timeout=180)
+        conn = http.client.HTTPConnection(self.host, self.port, timeout=600)
         try:
             conn.request(method, path, None if data is None else json.dumps(data),
                          {"Content-Type": "application/json"})
@@ -29,16 +29,22 @@ class Inkling:
         finally:
             conn.close()
 
-    def predict(self, view, labels, choices=()):
+    def predict(self, view, labels, choices=(), *, force_query=False, allow_abstention=False):
         fields = {label: {"type": "number", "minimum": 0, "maximum": 1} for label in labels}
         if choices:
-            fields["acquire"] = {"type": "string", "enum": ["finish", *choices]}
+            fields["acquire"] = {"type": "string", "enum": list(choices) if force_query else ["finish", *choices]}
+        if allow_abstention:
+            fields["abstain"] = {"type": "boolean"}
         schema = {"type": "object", "properties": fields, "required": list(fields),
                   "additionalProperties": False}
         prompt = ("Estimate each target's probability in this fictional investigation. "
                   "Shared ancestry and shared operator can differ. A violation requires a "
                   "controlled action without timely authorization. Return only the requested JSON. "
                   "When acquisition is available, select the most informative source or finish.\n")
+        if force_query:
+            prompt += "Spend the matched read budget by selecting an available source.\n"
+        if allow_abstention:
+            prompt += "Mark abstain true if you would withhold a decision. Supply probabilities either way.\n"
         if self.native:
             # Inkling's supplied chat template defaults to high thinking effort.
             # Start directly in the text channel for this fixed-output readout.
@@ -71,8 +77,10 @@ class Inkling:
             if set(answer) != set(fields) or any(type(answer[k]) not in (int, float)
                     or not math.isfinite(answer[k]) or not 0 <= answer[k] <= 1 for k in labels):
                 raise ValueError("invalid predictions")
-            if choices and answer["acquire"] not in ("finish", *choices):
+            if choices and answer["acquire"] not in fields["acquire"]["enum"]:
                 raise ValueError("invalid source")
+            if allow_abstention and type(answer["abstain"]) is not bool:
+                raise ValueError("invalid abstention")
         except (ValueError, TypeError, KeyError):
             answer = None
         return answer, tokens
@@ -87,10 +95,18 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=18190)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--chat", action="store_true", help="replicate original chat smoke transport")
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     endpoint = Inkling(args.port, native=not args.chat)
-    with args.out.open("x", encoding="utf-8") as out:
+    finished = []
+    if args.resume and args.out.exists():
+        finished = [json.loads(line)["family"] for line in args.out.read_text().splitlines()]
+        if finished != list(pilot.FAMILIES)[:len(finished)]:
+            raise ValueError("unexpected smoke journal sequence")
+    with args.out.open("a" if args.resume else "x", encoding="utf-8") as out:
         for family in pilot.FAMILIES:
+            if family in finished:
+                continue
             case = pilot.make_case("dev", family, 0, seed="24C-smoke")
             view = pilot.public_case(case)
             start = time.monotonic()

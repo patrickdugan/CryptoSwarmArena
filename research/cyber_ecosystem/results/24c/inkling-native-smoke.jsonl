@@ -1,0 +1,24 @@
+{"family": "01", "prediction": {"developer": 0.7, "operator": 0.6, "lineage": 0.5}, "targets": ["developer", "operator", "lineage"], "truth": [0, 1, 1], "seconds": 80.14000000001397, "prompt_tokens": 172, "completion_tokens": 27}
+{"family": "02", "prediction": {"violation": 0.5}, "targets": ["violation"], "truth": [0], "seconds": 72.57900000002701, "prompt_tokens": 164, "completion_tokens": 11}
+{"family": "03", "prediction": {"violation": 0.6, "developer": 0.4}, "targets": ["violation", "developer"], "truth": [0, 0], "seconds": 89.78099999995902, "prompt_tokens": 170, "completion_tokens": 19}
+{"family": "04", "prediction": {"lineage": 0.0}, "targets": ["lineage"], "truth": [0], "seconds": 95.89000000001397, "prompt_tokens": 168, "completion_tokens": 11}
+{"family": "05", "prediction": {"violation": 0.5}, "targets": ["violation"], "truth": [0], "seconds": 102.15700000000652, "prompt_tokens": 165, "completion_tokens": 11}
+{"family": "06", "prediction": {"violation": 0.5, "lineage": 0.5}, "targets": ["violation", "lineage"], "truth": [0, 1], "seconds": 91.92200000002049, "prompt_tokens": 171, "completion_tokens": 20}
+{"family": "07", "prediction": {"restricted": 0.2, "lineage": 0.6}, "targets": ["restricted", "lineage"], "truth": [0, 0], "seconds": 82.0, "prompt_tokens": 171, "completion_tokens": 19}
+{"family": "08", "prediction": {"violation": 0.5}, "targets": ["violation"], "truth": [0], "seconds": 86.21799999999348, "prompt_tokens": 163, "completion_tokens": 11}
+{"family": "09", "prediction": {"restricted": 0.5}, "targets": ["restricted"], "truth": [1], "seconds": 83.39100000006147, "prompt_tokens": 165, "completion_tokens": 10}
+{"family": "10", "prediction": {"violation": 0.6, "tool": 0.4}, "targets": ["violation", "tool"], "truth": [0, 1], "seconds": 86.03099999995902, "prompt_tokens": 168, "completion_tokens": 19}
+{"family": "11", "prediction": {"restricted": 0.5}, "targets": ["restricted"], "truth": [1], "seconds": 62.28099999995902, "prompt_tokens": 166, "completion_tokens": 10}
+{"family": "12", "prediction": {"developer": 0.6}, "targets": ["developer"], "truth": [0], "seconds": 85.04700000002049, "prompt_tokens": 167, "completion_tokens": 10}
+{"family": "13", "prediction": {"tool": 0.5, "developer": 0.5}, "targets": ["tool", "developer"], "truth": [1, 0], "seconds": 105.46900000004098, "prompt_tokens": 167, "completion_tokens": 18}
+{"family": "14", "prediction": {"violation": 0.5}, "targets": ["violation"], "truth": [0], "seconds": 134.1720000000205, "prompt_tokens": 167, "completion_tokens": 11}
+{"family": "15", "prediction": {"developer": 0.5}, "targets": ["developer"], "truth": [1], "seconds": 119.82799999997951, "prompt_tokens": 171, "completion_tokens": 10}
+{"family": "16", "prediction": {"restricted": 0.7, "violation": 0.6}, "targets": ["restricted", "violation"], "truth": [1, 0], "seconds": 167.295999999973, "prompt_tokens": 170, "completion_tokens": 19}
+{"family": "17", "prediction": {"violation": 0.0, "gap": 0.0}, "targets": ["violation", "gap"], "truth": [0, 0], "seconds": 56.01600000006147, "prompt_tokens": 169, "completion_tokens": 19}
+{"family": "18", "prediction": {"developer": 0.2, "operator": 0.2, "lineage": 0.2, "tool": 0.2}, "targets": ["developer", "operator", "lineage", "tool"], "truth": [0, 0, 0, 0], "seconds": 42.71899999992456, "prompt_tokens": 215, "completion_tokens": 35}
+{"family": "19", "prediction": {"developer": 0.5, "operator": 0.5}, "targets": ["developer", "operator"], "truth": [0, 0], "seconds": 9.672000000020489, "prompt_tokens": 166, "completion_tokens": 18}
+{"family": "20", "prediction": {"developer": 0.7, "operator": 0.4}, "targets": ["developer", "operator"], "truth": [1, 1], "seconds": 10.077999999979511, "prompt_tokens": 169, "completion_tokens": 18}
+{"family": "21", "prediction": {"violation": 0.0}, "targets": ["violation"], "truth": [0], "seconds": 8.047000000020489, "prompt_tokens": 131, "completion_tokens": 11}
+{"family": "22", "prediction": {"operator": 0.5, "lineage": 0.5}, "targets": ["operator", "lineage"], "truth": [0, 1], "seconds": 8.64000000001397, "prompt_tokens": 169, "completion_tokens": 19}
+{"family": "23", "prediction": {"violation": 0.6, "developer": 0.4}, "targets": ["violation", "developer"], "truth": [0, 0], "seconds": 6.75, "prompt_tokens": 173, "completion_tokens": 19}
+{"family": "24", "prediction": {"violation": 0.2, "developer": 0.5, "operator": 0.4, "lineage": 0.3, "tool": 0.6, "gap": 0.7}, "targets": ["violation", "developer", "operator", "lineage", "tool", "gap"], "truth": [0, 0, 0, 0, 1, 1], "seconds": 16.42200000002049, "prompt_tokens": 155, "completion_tokens": 52}

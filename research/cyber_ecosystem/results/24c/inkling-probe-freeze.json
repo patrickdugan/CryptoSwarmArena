@@ -1,0 +1,12 @@
+{
+  "factors": [
+    "authorized",
+    "lineage",
+    "operator",
+    "provenance",
+    "uncertainty"
+  ],
+  "model": "inkling-2-mini",
+  "pairs_per_factor": 4,
+  "protocol_source": "47736b9bd511239c1479d6ce279a91b3b1fe7cabffdcc3120c954687b7fd6090"
+}

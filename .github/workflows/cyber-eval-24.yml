@@ -29,6 +29,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m unittest -v
+      - name: Verify checksums and regenerate the train-only export
+        run: python audit24c.py --replay
       - run: python eval.py --n 4 --out ci_results
       - run: python model_runner.py --policy-cmd 'python smoke_policy.py' --family 21 --n 2 --out ci_smoke
       - run: python qualify_24b.py --n 220000 --seed 241202 --out ci_results/24b

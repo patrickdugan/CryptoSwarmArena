@@ -1,0 +1,92 @@
+{
+  "limitations": "Secondary finite graph oracle study with two paid reads, separate from seat-trace qualification.",
+  "primary": {
+    "ci95": [
+      -0.02540158907086061,
+      -0.01137384600531547
+    ],
+    "delta": -0.018339023406726777
+  },
+  "rows": [
+    {
+      "family": "21",
+      "mean_brier": {
+        "fixed": 0.20456956659801562,
+        "greedy": 0.20541229910131728
+      },
+      "n": 48,
+      "rep": 0,
+      "split": "dev"
+    },
+    {
+      "family": "24",
+      "mean_brier": {
+        "fixed": 0.1757576883967721,
+        "greedy": 0.15737203734313415
+      },
+      "n": 48,
+      "rep": 0,
+      "split": "dev"
+    },
+    {
+      "family": "21",
+      "mean_brier": {
+        "fixed": 0.18639650036736607,
+        "greedy": 0.1836100885908909
+      },
+      "n": 128,
+      "rep": 0,
+      "split": "confirm"
+    },
+    {
+      "family": "21",
+      "mean_brier": {
+        "fixed": 0.21991632885713194,
+        "greedy": 0.2039058921929829
+      },
+      "n": 128,
+      "rep": 1,
+      "split": "confirm"
+    },
+    {
+      "family": "21",
+      "mean_brier": {
+        "fixed": 0.19886914924537394,
+        "greedy": 0.18498071840473512
+      },
+      "n": 128,
+      "rep": 2,
+      "split": "confirm"
+    },
+    {
+      "family": "24",
+      "mean_brier": {
+        "fixed": 0.17605241162147722,
+        "greedy": 0.1632052262272343
+      },
+      "n": 128,
+      "rep": 0,
+      "split": "confirm"
+    },
+    {
+      "family": "24",
+      "mean_brier": {
+        "fixed": 0.17174212635298666,
+        "greedy": 0.142605755207174
+      },
+      "n": 128,
+      "rep": 1,
+      "split": "confirm"
+    },
+    {
+      "family": "24",
+      "mean_brier": {
+        "fixed": 0.16887543561072027,
+        "greedy": 0.13351013099167822
+      },
+      "n": 128,
+      "rep": 2,
+      "split": "confirm"
+    }
+  ]
+}

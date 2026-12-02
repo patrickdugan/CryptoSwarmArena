@@ -1,0 +1,14 @@
+{
+  "admitted": 24576,
+  "bayesian_rows": 24576,
+  "distinct_train_roots": 24576,
+  "gate": null,
+  "gdk_revision": "1661b14bd63d2ce47db8d912b24407343a7c22b1",
+  "inkling_rows": 0,
+  "leakage_roots": 0,
+  "outputs": {
+    "admitted.jsonl": "b7fa7ea2ef916729185bceffd988b1dd4824ff32ff1db1bf60b02c099bd3c26c",
+    "rejected.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "training_ready": false
+}

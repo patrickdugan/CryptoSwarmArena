@@ -1,0 +1,11 @@
+{
+  "ambiguous_prediction": 0.5,
+  "implementation": "86583c7aeee2e6152a2698d3776f8c45a74b3f5e43ab708f5a6c33c1083e34ef",
+  "read_budget": 2,
+  "roots": {
+    "confirm": "37df1ce329ae9dd669b6643cce18923228ad34c5c34ae7c5125ddfab181345e7",
+    "dev": "d00d062ebcc7f4c9a8c88c3ea0e6bfbbf221723500f4646432d028374e67f39f",
+    "train": "3bd2b7b794193f31c52eb6dd7e0c273266adcf57c490aa51353627e884ac6991"
+  },
+  "source": "55c738367c90aced377ae7af020e1233f65c4c1972f0920295d84632f8f86e79"
+}

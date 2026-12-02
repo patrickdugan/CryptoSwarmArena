@@ -73,6 +73,11 @@ try {
             }
             python matrix24.py --private $PrivateKeys --db (Join-Path $run 'matrix.sqlite') --port $Port --checkpoint-sha $CheckpointSha
             if ($LASTEXITCODE -ne 0) { throw 'Matrix paused, completed episode rows are durable' }
+            $aggregate = Join-Path $run 'model-qualification.json'
+            if (-not (Test-Path -LiteralPath $aggregate)) {
+                python finalize24.py --private $PrivateKeys --db (Join-Path $run 'matrix.sqlite') --out $aggregate
+                if ($LASTEXITCODE -ne 0) { throw 'Model qualification audit failed' }
+            }
         }
     } finally {
         if (-not $proc.HasExited) { $proc.Kill(); $proc.WaitForExit() }

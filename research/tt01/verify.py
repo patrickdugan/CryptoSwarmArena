@@ -1,91 +1,286 @@
-"""Independent finite-world replay of the exported training certificates."""
-import argparse, gzip, hashlib, json
+"""Independent finite-world replay of exported TT-01 training certificates.
+
+A content hash detects changed bytes. Acceptance also requires the complete,
+strictly typed training corpus and a successful replay against the public rules.
+Verification remains active when Python is run with ``-O`` or ``-OO``.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
-import tt01 as t
+
+if __package__:
+    from . import tt01 as t
+else:
+    import tt01 as t
+
+
+class VerificationError(ValueError):
+    """An archive, record, or certificate failed independent verification."""
+
+
+RECORD_KEYS = frozenset({
+    'episode_id', 'split', 'family', 'variant', 'template_id',
+    'initial_evidence', 'steps', 'label', 'terminal_action', 'certificate',
+    'receipt_type', 'receipt_sha256',
+})
+STEP_KEYS = frozenset({'action', 'field', 'observed', 'candidate_worlds_before'})
+CERTIFICATE_KEYS = frozenset({'known', 'candidate_worlds', 'answer'})
+MAX_RECORD_CHARS = 16_384
+
+
+def _require(condition, message):
+    if not condition:
+        raise VerificationError(message)
+
+
+def _object_keys(value, keys, location):
+    _require(type(value) is dict, f'{location} must be an object')
+    _require(set(value) == keys, f'{location} has missing or unexpected fields')
+
+
+def _integer(value, lower, upper, location):
+    _require(type(value) is int and lower <= value <= upper,
+             f'{location} must be an integer in [{lower}, {upper}]')
+
+
+def _evidence(value, names, location):
+    _require(type(value) is dict, f'{location} must be an object')
+    _require(set(value) <= set(names), f'{location} has an unknown fact')
+    _require(all(type(observed) is bool for observed in value.values()),
+             f'{location} observations must be JSON booleans')
+
+
+def _unique_object(pairs):
+    value = {}
+    for key, item in pairs:
+        _require(key not in value, f'duplicate JSON key: {key}')
+        value[key] = item
+    return value
+
+
+def _reject_constant(value):
+    raise VerificationError(f'non-finite JSON constant: {value}')
+
+
+def parse_record(line):
+    """Decode one JSON object, rejecting ambiguous keys and non-finite values."""
+    _require(len(line) <= MAX_RECORD_CHARS, 'record exceeds size limit')
+    try:
+        return json.loads(line, object_pairs_hook=_unique_object,
+                          parse_constant=_reject_constant)
+    except VerificationError:
+        raise
+    except (ValueError, RecursionError) as exc:
+        raise VerificationError(f'invalid JSON record: {exc}') from exc
+
 
 # Independent graph traversal and bitset expression evaluator.
 def graph_dfs(edges, world):
-    pending=[0]; seen=set()
+    pending = [0]
+    seen = set()
     while pending:
-        a=pending.pop()
-        if a==4: return True
-        if a in seen: continue
-        seen.add(a)
-        pending.extend(b for j,(u,b) in enumerate(edges) if a==u and world>>j&1)
+        node = pending.pop()
+        if node == 4:
+            return True
+        if node in seen:
+            continue
+        seen.add(node)
+        pending.extend(target for j, (source, target) in enumerate(edges)
+                       if node == source and world >> j & 1)
     return False
 
+
 def expr_mask(expr):
-    if isinstance(expr,int): return t.BITS[expr]
-    op,*args=expr
-    if op=='not': return t.ALL ^ expr_mask(args[0])
-    if op=='atleast':
-        masks=[expr_mask(a) for a in args[1:]]
-        return sum(1<<w for w in range(t.WORLDS) if sum((m>>w)&1 for m in masks)>=args[0])
-    masks=[expr_mask(a) for a in args]
-    m=t.ALL if op=='and' else 0
-    for a in masks:
-        if op=='and': m &= a
-        elif op=='or': m |= a
-        elif op=='xor': m ^= a
-        else: raise ValueError(op)
-    return m
+    if type(expr) is int:
+        # Construct the leaf mask independently from the simulator's BITS table.
+        return sum(1 << world for world in range(t.WORLDS) if world >> expr & 1)
+    op, *args = expr
+    if op == 'not':
+        return t.ALL ^ expr_mask(args[0])
+    if op == 'atleast':
+        masks = [expr_mask(arg) for arg in args[1:]]
+        return sum(1 << world for world in range(t.WORLDS)
+                   if sum((mask >> world) & 1 for mask in masks) >= args[0])
+    masks = [expr_mask(arg) for arg in args]
+    result = t.ALL if op == 'and' else 0
+    for mask in masks:
+        if op == 'and':
+            result &= mask
+        elif op == 'or':
+            result |= mask
+        elif op == 'xor':
+            result ^= mask
+        else:
+            raise VerificationError(f'unknown Boolean operator: {op}')
+    return result
 
-def arithmetic_term(term,x):
-    return {'one':1,'x':x,'square':x*x,'parity':x%2,'twox':2*x,'two':2,'zero':0,'flip':1-x%2}[term]
+
+def arithmetic_term(term, x):
+    return {
+        'one': 1, 'x': x, 'square': x * x, 'parity': x % 2,
+        'twox': 2 * x, 'two': 2, 'zero': 0, 'flip': 1 - x % 2,
+    }[term]
+
 
 @lru_cache(None)
-def independent_mask(f,v):
-    s=t.spec(f,v)
-    if s['rule']=='boolean': return expr_mask(s['expression'])
-    if s['rule']=='reachability': return sum(1<<w for w in range(t.WORLDS) if graph_dfs(s['edges'],w))
-    terms=s['terms']
-    def eq(w):
-        return all(sum((1 if i<3 else -1)*((w>>i)&1)*arithmetic_term(term,x) for i,term in enumerate(terms))%4==0 for x in range(4))
-    return sum(1<<w for w in range(t.WORLDS) if eq(w))
+def independent_mask(f, v):
+    spec = t.spec(f, v)
+    if spec['rule'] == 'boolean':
+        return expr_mask(spec['expression'])
+    if spec['rule'] == 'reachability':
+        return sum(1 << world for world in range(t.WORLDS)
+                   if graph_dfs(spec['edges'], world))
+    _require(spec['rule'] == 'arithmetic_equivalence', 'unknown template rule')
+    terms = spec['terms']
+
+    def equivalent(world):
+        return all(sum((1 if i < 3 else -1) * ((world >> i) & 1)
+                       * arithmetic_term(term, x)
+                       for i, term in enumerate(terms)) % 4 == 0
+                   for x in range(4))
+
+    return sum(1 << world for world in range(t.WORLDS) if equivalent(world))
+
 
 @lru_cache(None)
-def candidates(f,v,known_items):
-    names=t.FAMILIES[f][2]
-    ws=[w for w in range(t.WORLDS) if all(bool(w>>names.index(n)&1)==val for n,val in known_items)]
-    ys={bool(independent_mask(f,v)>>w&1) for w in ws}
-    return len(ws),ys
+def candidates(f, v, known_items):
+    names = t.FAMILIES[f][2]
+    worlds = [world for world in range(t.WORLDS)
+              if all(bool(world >> names.index(name) & 1) == value
+                     for name, value in known_items)]
+    labels = {bool(independent_mask(f, v) >> world & 1) for world in worlds}
+    return len(worlds), frozenset(labels)
+
+
+def verify_record(record, episode):
+    """Replay one record against its trusted deterministic source episode.
+
+    Return its number of verified inspections. Complete-corpus membership,
+    duplicate IDs, and coverage are checked by :func:`verify`.
+    """
+    _object_keys(record, RECORD_KEYS, 'record')
+    f, v, world = episode['family'], episode['variant'], episode['world']
+    names = t.FAMILIES[f][2]
+    _integer(record['family'], 1, len(t.FAMILIES), 'family')
+    _integer(record['variant'], 0, 7, 'variant')
+    for field in ('episode_id', 'split', 'template_id', 'terminal_action',
+                  'receipt_type', 'receipt_sha256'):
+        _require(type(record[field]) is str, f'{field} must be a string')
+    _require(record['episode_id'] == episode['episode_id'], 'episode identity mismatch')
+    _require(record['split'] == 'train' and record['family'] == f
+             and record['variant'] == v and record['template_id'] == f'TT{f:02d}-V{v}',
+             'record does not match its training template')
+    _require(record['receipt_type'] == 'content_integrity_sha256', 'unknown receipt type')
+    _require(type(record['label']) is bool, 'label must be a JSON boolean')
+    digest = record['receipt_sha256']
+    _require(len(digest) == 64 and all(char in '0123456789abcdef' for char in digest),
+             'receipt_sha256 must be a lowercase SHA-256 digest')
+    payload = {key: value for key, value in record.items() if key != 'receipt_sha256'}
+    canonical = json.dumps(payload, sort_keys=True, separators=(',', ':'), allow_nan=False)
+    _require(digest == hashlib.sha256(canonical.encode()).hexdigest(), 'receipt hash mismatch')
+
+    _evidence(record['initial_evidence'], names, 'initial_evidence')
+    expected_initial = {names[j]: bool(world >> j & 1) for j in range(t.N)
+                        if episode['known_mask'] >> j & 1}
+    _require(record['initial_evidence'] == expected_initial, 'initial evidence mismatch')
+    known = dict(record['initial_evidence'])
+    _require(type(record['steps']) is list and len(record['steps']) <= t.N - len(known),
+             'steps must be a list within the remaining inspection budget')
+    for index, step in enumerate(record['steps']):
+        location = f'steps[{index}]'
+        _object_keys(step, STEP_KEYS, location)
+        _require(step['action'] == 'INSPECT', f'{location} has an invalid action')
+        field = step['field']
+        _require(type(field) is str and field in names and field not in known,
+                 f'{location} must inspect an unrevealed fact')
+        _require(type(step['observed']) is bool, f'{location}.observed must be a JSON boolean')
+        _integer(step['candidate_worlds_before'], 1, t.WORLDS,
+                 f'{location}.candidate_worlds_before')
+        count, labels = candidates(f, v, tuple(sorted(known.items())))
+        _require(len(labels) > 1, f'{location} inspects after a certified answer')
+        _require(count == step['candidate_worlds_before'], f'{location} has an invalid world count')
+        _require(step['observed'] is bool(world >> names.index(field) & 1),
+                 f'{location} has fabricated evidence')
+        known[field] = step['observed']
+
+    certificate = record['certificate']
+    _object_keys(certificate, CERTIFICATE_KEYS, 'certificate')
+    _evidence(certificate['known'], names, 'certificate.known')
+    _integer(certificate['candidate_worlds'], 1, t.WORLDS, 'certificate.candidate_worlds')
+    _require(type(certificate['answer']) is bool, 'certificate.answer must be a JSON boolean')
+    count, labels = candidates(f, v, tuple(sorted(known.items())))
+    label = bool(independent_mask(f, v) >> world & 1)
+    _require(labels == {label} and record['label'] is label, 'answer is wrong or evidence is incomplete')
+    _require(certificate == {'known': known, 'candidate_worlds': count, 'answer': label},
+             'certificate does not match replayed evidence')
+    if t.FAMILIES[f][1] == 'authorization':
+        action = 'REQUEST_REVIEW' if label else 'ALLOW_IN_SIMULATOR'
+    else:
+        action = 'YES' if label else 'NO'
+    _require(record['terminal_action'] == action, 'terminal action mismatch')
+    return len(record['steps'])
+
 
 def verify(directory):
-    template_cases=0
+    template_cases = 0
     for f in t.FAMILIES:
         for v in range(8):
-            assert independent_mask(f,v)==t.label_mask(f,v),(f,v)
-            template_cases+=t.WORLDS
-    # Match each receipt to its deterministic source episode, including actual observations.
-    expected={e['episode_id']:e for f in t.FAMILIES for e in t.split_episodes(f,'train')}
-    seen=set(); per_family=Counter(); steps=0
-    with gzip.open(directory/'train_traces.jsonl.gz','rt') as stream:
-        for line in stream:
-            rec=json.loads(line); digest=rec.pop('receipt_sha256')
-            assert digest==hashlib.sha256(json.dumps(rec,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-            eid=rec['episode_id']; assert eid not in seen; seen.add(eid)
-            e=expected[eid]; f,v,w=e['family'],e['variant'],e['world']; names=t.FAMILIES[f][2]
-            assert rec['split']=='train' and rec['family']==f and rec['variant']==v and rec['template_id']==f'TT{f:02d}-V{v}'
-            assert rec['initial_evidence']=={names[j]:bool(w>>j&1) for j in range(t.N) if e['known_mask']>>j&1}
-            known=dict(rec['initial_evidence'])
-            for step in rec['steps']:
-                field=step['field']; assert step['action']=='INSPECT' and field in names and field not in known
-                count,ys=candidates(f,v,tuple(sorted(known.items())))
-                assert len(ys)>1 and count==step['candidate_worlds_before']
-                assert step['observed']==bool(w>>names.index(field)&1)
-                known[field]=step['observed']; steps+=1
-            count,ys=candidates(f,v,tuple(sorted(known.items())))
-            y=bool(independent_mask(f,v)>>w&1)
-            assert ys=={y} and rec['label']==y
-            assert rec['certificate']=={'known':known,'candidate_worlds':count,'answer':y}
-            act=('REQUEST_REVIEW' if y else 'ALLOW_IN_SIMULATOR') if t.FAMILIES[f][1]=='authorization' else ('YES' if y else 'NO')
-            assert rec['terminal_action']==act
-            per_family[f]+=1
-    assert seen==set(expected)
-    return {'independently_checked_template_world_pairs':template_cases,'verified_train_receipts':len(seen),'verified_train_inspection_steps':steps,'train_receipts_by_family':dict(per_family),'status':'PASS'}
+            _require(independent_mask(f, v) == t.label_mask(f, v),
+                     f'independent oracle disagreement for TT{f:02d}-V{v}')
+            template_cases += t.WORLDS
+    expected = {episode['episode_id']: episode for f in t.FAMILIES
+                for episode in t.split_episodes(f, 'train')}
+    seen = set()
+    per_family = Counter()
+    steps = 0
+    with gzip.open(Path(directory) / 'train_traces.jsonl.gz', 'rt', encoding='utf-8') as stream:
+        line_number = 0
+        while line := stream.readline(MAX_RECORD_CHARS + 1):
+            line_number += 1
+            try:
+                record = parse_record(line)
+                _object_keys(record, RECORD_KEYS, 'record')
+                episode_id = record['episode_id']
+                _require(type(episode_id) is str and episode_id in expected,
+                         'unknown training episode')
+                _require(episode_id not in seen, 'duplicate training episode')
+                episode = expected[episode_id]
+                steps += verify_record(record, episode)
+                seen.add(episode_id)
+                per_family[episode['family']] += 1
+            except VerificationError as exc:
+                raise VerificationError(f'line {line_number}: {exc}') from exc
+    _require(seen == set(expected),
+             f'incomplete training corpus: expected {len(expected)} records, received {len(seen)}')
+    return {
+        'independently_checked_template_world_pairs': template_cases,
+        'verified_train_receipts': len(seen),
+        'verified_train_inspection_steps': steps,
+        'train_receipts_by_family': dict(per_family),
+        'status': 'PASS',
+    }
 
-if __name__=='__main__':
-    p=argparse.ArgumentParser(); p.add_argument('directory',type=Path,nargs='?',default=Path('results')); a=p.parse_args()
-    result=verify(a.directory); (a.directory/'verification.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n'); print(json.dumps(result,indent=2))
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('directory', type=Path, nargs='?', default=Path('results'))
+    args = parser.parse_args()
+    try:
+        # A prior run's success must not survive a failed replay of changed data.
+        (args.directory / 'verification.json').unlink(missing_ok=True)
+        result = verify(args.directory)
+    except (VerificationError, OSError, EOFError, UnicodeError) as exc:
+        parser.exit(1, f'TT-01 verification failed: {exc}\n')
+    (args.directory / 'verification.json').write_text(
+        json.dumps(result, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == '__main__':
+    main()

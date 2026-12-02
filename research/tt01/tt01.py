@@ -1,6 +1,6 @@
 """TT-01: inert, offline defensive reasoning microbenchmark (stdlib only)."""
 from __future__ import annotations
-import argparse, collections, functools, gzip, hashlib, itertools, json, math, random, resource, time
+import argparse, collections, csv, functools, gzip, hashlib, itertools, json, math, random, resource, time
 from pathlib import Path
 
 N = 6
@@ -159,6 +159,19 @@ def query_choice(f,v,known,values,budget,mode):
     return min(options,key=lambda j:(score(j),j))
 
 def inspect(f,v,known,values,world,budget,mode):
+    if type(f) is not int or f not in FAMILIES:
+        raise ValueError('family must be an integer in 1..17')
+    if type(v) is not int or not 0 <= v < 8:
+        raise ValueError('variant must be an integer in 0..7')
+    for name, value in (('known_mask',known), ('known_values',values), ('world',world)):
+        if type(value) is not int or not 0 <= value < WORLDS:
+            raise ValueError(f'{name} must be an integer in 0..63')
+    if values & ~known or world & known != values:
+        raise ValueError('observed values must be confined to the mask and agree with the world')
+    if type(budget) is not int or not 0 <= budget <= N:
+        raise ValueError('budget must be an integer in 0..6')
+    if type(mode) is not str or mode not in ('fixed', 'greedy', 'optimal'):
+        raise ValueError('unknown inspection policy')
     queries=[]
     for step in range(budget+1):
         a,b=counts(f,v,known,values)
@@ -190,6 +203,13 @@ def receipt(obj): return hashlib.sha256(canonical(obj).encode()).hexdigest()
 MODES={'initial':(0,'fixed'),'fixed3':(3,'fixed'),'greedy3':(3,'greedy'),'optimal3':(3,'optimal'),'full':(6,'greedy')}
 
 def evaluate(out, limit=None, export=True):
+    if limit is not None and (type(limit) is not int or limit <= 0):
+        raise ValueError('limit must be a positive integer or None')
+    if type(export) is not bool:
+        raise ValueError('export must be a Boolean')
+    out = Path(out)
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        raise FileExistsError('use an empty output directory to preserve earlier data and verification receipts')
     out.mkdir(parents=True,exist_ok=True)
     start=time.perf_counter()
     stats=collections.defaultdict(collections.Counter)
@@ -210,7 +230,8 @@ def evaluate(out, limit=None, export=True):
                     totals[f,split,'n']+=1; totals[f,split,'positive']+=int(y)
                     results={mode:inspect(f,v,k,u,w,*cfg) for mode,cfg in MODES.items()}
                     results['train_prior']={'answer':None,'posterior':priors[f],'queries':[]}
-                    assert results['full']['answer']==y
+                    if results['full']['answer'] != y:
+                        raise RuntimeError(f'full inspection disagrees with oracle: {e["episode_id"]}')
                     for mode,r in results.items():
                         s=stats[f,split,mode]; p=r['posterior']; ans=r['answer']; forced=p>=0.5
                         s['n']+=1; s['queries']+=len(r['queries']); s['abstain']+=ans is None
@@ -247,10 +268,22 @@ def evaluate(out, limit=None, export=True):
     results={'manifest':manifest,'aggregate':{s:{m:metrics(aggregate[s,m]) for m in MODES.keys()|{'train_prior'}} for s in SPLITS},'per_family':{f'TT{f:02d}/{s}/{m}':metrics(c) for (f,s,m),c in stats.items()},'elapsed_seconds':time.perf_counter()-start,'peak_rss_kib_linux':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
     (out/'results.json').write_text(json.dumps(results,indent=2,sort_keys=True)+'\n')
     (out/'templates.json').write_text(json.dumps(templates,indent=2,sort_keys=True)+'\n')
+    for split, (_, variants) in SPLITS.items():
+        subset = {key:value for key,value in templates.items() if value['variant'] in variants}
+        (out/f'{split}_templates.json').write_text(json.dumps(subset,indent=2,sort_keys=True)+'\n')
+    rows = [{'family':key.split('/')[0], 'policy':key.split('/')[2], **value}
+            for key,value in sorted(results['per_family'].items()) if '/confirm/' in key]
+    with (out/'confirmation_metrics.csv').open('w',newline='',encoding='utf-8') as stream:
+        writer = csv.DictWriter(stream,fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
     return results
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--out',type=Path,default=Path('results')); p.add_argument('--limit-per-family-split',type=int); p.add_argument('--no-export',action='store_true'); a=p.parse_args()
-    r=evaluate(a.out,a.limit_per_family_split,not a.no_export)
+    try:
+        r=evaluate(a.out,a.limit_per_family_split,not a.no_export)
+    except (ValueError, FileExistsError) as exc:
+        p.error(str(exc))
     print(json.dumps({'splits':r['manifest']['splits'],'aggregate':r['aggregate'],'elapsed_seconds':r['elapsed_seconds'],'peak_rss_kib_linux':r['peak_rss_kib_linux']},indent=2))
 if __name__=='__main__': main()

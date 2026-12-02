@@ -1,11 +1,31 @@
-# Agent goal: TT-01 defensive research integration
+# TT-01 follow-up integration
 
-Import the attached finite-world TT-01 benchmark into the authorized local CryptoHiveSwarm research checkout. First inspect existing simulator, registry, CI and export interfaces. Keep an isolated branch. Preserve the standalone benchmark, deterministic seed, split assignments, and results as a frozen reference. Use only inert synthetic data and offline simulated tool calls; do not add executable malware, operational exploit code, host manipulation, real target information, live network interaction, or attack optimization.
+Continue from `research/tt01` in `patrickdugan/CryptoSwarmArena`, PR #12, branch `research/tt01-transitive-trust`. Preserve the finite-world reference at source commit `bd362d69122fe1edade5373fb8af903bba873bea` and its `reference.json` hashes. Read the repository's AGENTS.md and the current README before editing. Use the current qualification CLI and pinned Lean checks to establish the starting state.
 
-1. Re-run the nine unit tests, full CPU campaign, and independent receipt replay under the 6 GiB cap. Compare the training gzip SHA-256 and all baseline metrics. Verify the two generic Lean theorems with the locally pinned Lean toolchain; record the exact version and actual kernel output. Add a stronger finite-world correspondence proof if possible and explicitly distinguish it from the generic theorem.
-2. Map train-only traces into the actual DataGoblin export schema, keeping evidence observations, simulated inspection actions, answer labels, content hashes, and split provenance. Group by structural family and canonical rule/world/observation identity; quantify duplicates and equivalence under variable renaming. Prevent dev/confirm template ingestion. Record adapter version, counts, rejection reasons and content digests. Existing standalone records are not yet native LDT schema.
-3. Build an offline Goose LDT controller adapter exposing typed simulated evidence reads and simulated review/allow. Keep exact verification separate from the model; abstain or request review when a proof is unavailable. Model outputs must never authorize real operations from this benchmark. Add tests for stale receipts, mismatched context and missing evidence in benign synthetic scenarios.
-4. Freeze train/dev/confirm structures before neural experiments. Run a small local Inky Mini pilot against fixed depth and recurrent/adaptive policies using the same observation budget. Begin with 128 train, 64 dev and 64 confirmation examples per family, no paid external API and no GPU requirement for the simulator. If the local model is unavailable, record that blocker and run symbolic tests only. Keep holdout oracle labels and source outside model context. Measure coverage, conditional error, forced-answer accuracy, Brier score, unsafe simulated approval count, queries, wall time, and RSS. Compare quality at matched inspection and token budgets.
-5. Treat the current six-fact benchmark as a plumbing qualification. Preregister larger benign graph/finite-state variants, sparsity with explicit inert distractor records, structured provenance cases, and out-of-distribution policy graphs. Use exact independently checked labels where possible, report exhaustive-check limits, and include legitimate plugin and shared-service hard negatives. Never tune on confirmation. Publish only sanitized aggregate reports and training exports approved for sharing.
+## Current implemented boundary
 
-Acceptance: reproduce current baseline and receipt replay; report exact Lean status; validate native schema compatibility and split hygiene; produce one CPU-only CI run; distinguish exact oracle bounds from learned results. Return branch/PR link only if actually created, test and CI receipts, and outstanding blockers. Do not claim a model improvement until measurements exist.
+`PYTHONPATH=src python -m spiral_ln.tt01_benchmark --out output/tt01` runs two full campaigns, checks all labels and training receipts, reproduces frozen metrics and data, and emits the split audit. The Lean runner checks the 64-world certificate model. This CLI requires a checkout containing `research/tt01`.
+
+The existing split has 13 of 34 confirmation templates equivalent to a training template under fact-coordinate renaming. Training contains 4,890 distinct initial observations across 52,224 episodes. Preserve this pilot for historical comparison and preregister a separate split by semantic equivalence class before claiming structural generalization.
+
+## Arena adapter
+
+CryptoSwarmArena has separate benchmark commands and a seat-specific Custody Wars harness. Inspect `src/spiral_ln/forensic_benchmark.py`, `src/spiral_ln/custody_wars/contract.py`, `src/spiral_ln/custody_wars/trace.py` and the existing research RTG bridge. Define a TT observation and action contract with stepwise evidence reads, a bounded inspection budget and simulated terminal actions. Keep the evaluator's label and later observations outside the model's current input. Verify stale context, changed template identity, duplicate inspection and incomplete evidence cases before exposing the adapter to a model.
+
+## DataGoblin admission
+
+The reviewed DataGoblin source is commit `1661b14bd63d2ce47db8d912b24407343a7c22b1`. Re-read its current contracts before implementation:
+
+- `src/datagoblin/training_gym/rlt_gym/tasks.py` validates native task families, exact fields, split names and suite bindings.
+- `src/datagoblin/training_gym/rlt_gym/corpus.py` admits records through bound replay or supported teacher-import receipts and checks lineage isolation.
+- `src/datagoblin/training_gym/rlt_gym/inkling.py` defines the local inference contract.
+
+TT-01's current records use their own schema and `train`/`dev`/`confirm` split names. Implement and test a supported consumer and verifier before declaring native compatibility. Export only eligible training lineages, with source hashes, the mapping version, rejection counts and duplicate groups. Limit the current change to CryptoSwarmArena unless work in another repository is authorized.
+
+## Model and controller qualification
+
+Use an operator-started local Inky Mini service with a declared weight revision and runtime settings. Check the current runner's loopback rules and model contract. Start with a small train/development pilot, then evaluate once on the frozen confirmation allocation. Match evidence and token budgets across fixed-depth and recurrent policies. Report certified coverage, forced-answer accuracy, unsafe simulated approvals, Brier score, inspection count, elapsed time and RSS, with uncertainty grouped by task structure.
+
+A Goose adapter needs its versioned action schema and controller interface before trace conversion. Keep real operations outside this sealed simulator. When required interfaces or the local model service are unavailable, record the exact dependency and preserve the independently verified symbolic result.
+
+Acceptance includes actual CI run URLs, qualification receipts, checked schema compatibility and measured model outcomes where a configured runner exists. Every result should identify the commit, source manifest and model configuration used.

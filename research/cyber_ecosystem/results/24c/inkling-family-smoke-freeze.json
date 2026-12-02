@@ -1,0 +1,10 @@
+{
+  "model": "inkling-2-mini",
+  "sources": {
+    "family_graphs24.py": "67f56b837e8108a4499793170435db053493db8579d13879c2ac1a9fe1531fc8",
+    "family_smoke24.py": "a6007c36fddedf23081bf85e2bcc4964690a472c075670d51d4224d37bd76b4d",
+    "family_study24.py": "8c14bc99531560d5a128bc63f557bf9ab557a59dbbf005b8ae8168036ddfac91",
+    "inkling24.py": "4d9362d21efa8c43b2e118c0cbc755f8bc2bedfb0fa9e8109a4ae203b2076a71"
+  },
+  "study": "public development smoke, one fixed two-read case per family"
+}

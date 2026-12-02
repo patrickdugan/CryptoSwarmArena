@@ -3,13 +3,19 @@ param(
     [Parameter(Mandatory)][string]$Metadata,
     [Parameter(Mandatory)][string]$Weights,
     [Parameter(Mandatory)][string]$RunDirectory,
-    [string]$AccelerateSite
+    [string]$AccelerateSite,
+    [int]$AfterBatchProcessId
 )
 $ErrorActionPreference='Stop'
 Push-Location $PSScriptRoot
 try {
     $run=(Resolve-Path -LiteralPath $RunDirectory).Path
     $lock=[IO.File]::Open((Join-Path $run 'pass-probe-worker.lock'),'OpenOrCreate','ReadWrite','None')
+    if ($AfterBatchProcessId) {
+        $batch=Get-CimInstance Win32_Process -Filter "ProcessId=$AfterBatchProcessId"
+        if ($batch -and $batch.CommandLine -notmatch 'complete_local24\.ps1') { throw 'Unexpected batch process' }
+        if ($batch) { Wait-Process -Id $batch.ProcessId -ErrorAction SilentlyContinue }
+    }
     # The GGUF embedding process maps a second copy of the checkpoint into RAM.
     $embedding=Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
         Where-Object { $_.CommandLine -match 'embedding24\.py --port' -and

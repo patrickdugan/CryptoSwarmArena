@@ -1,0 +1,26 @@
+{
+  "adjacent_cosines": [
+    0.9251449349284888,
+    0.10245621870199863
+  ],
+  "execution": "resumable study serialized after local generation",
+  "heldout_examples": 0,
+  "inference_seconds": 527.3599999999997,
+  "input_tokens": 148,
+  "l2_norms": [
+    230.18754233573657,
+    186.85991551716353,
+    161.5912758380616
+  ],
+  "measured_worlds": 1,
+  "public_probe_index": 0,
+  "recovery_test": "pending held-out support",
+  "shape": [
+    3,
+    2304
+  ],
+  "split": "train",
+  "token": "last",
+  "vector_sha256": "a60a5c02d0bb39524508b04c961502d5b3f8a0292793a56f4e99f0d376a9003f",
+  "writer_layer": 17
+}

@@ -2,7 +2,8 @@ param(
     [Parameter(Mandatory)][string]$Loader,
     [Parameter(Mandatory)][string]$Metadata,
     [Parameter(Mandatory)][string]$Weights,
-    [Parameter(Mandatory)][string]$RunDirectory
+    [Parameter(Mandatory)][string]$RunDirectory,
+    [string]$AccelerateSite
 )
 $ErrorActionPreference='Stop'
 Push-Location $PSScriptRoot
@@ -16,7 +17,9 @@ try {
     foreach ($worker in $embedding) { Wait-Process -Id $worker.ProcessId -ErrorAction SilentlyContinue }
     $out=Join-Path $run 'pass-probes'
     if (-not (Test-Path -LiteralPath (Join-Path $out 'metrics.json'))) {
-        python passes24.py --loader $Loader --metadata $Metadata --weights $Weights --out $out
+        $optional=@()
+        if ($AccelerateSite) { $optional=@('--accelerate-site',(Resolve-Path -LiteralPath $AccelerateSite).Path) }
+        python passes24.py --loader $Loader --metadata $Metadata --weights $Weights --out $out @optional
         if ($LASTEXITCODE -ne 0) { throw 'The fixed-pass probe stopped. See its journal and stderr.' }
     }
 } finally {

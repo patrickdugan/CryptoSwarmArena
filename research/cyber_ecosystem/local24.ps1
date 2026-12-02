@@ -76,6 +76,11 @@ try {
                 python model_rare24.py --port $Port --private $PrivateKeys --out $rareDirectory
                 if ($LASTEXITCODE -ne 0) { Write-Warning 'Rare detector qualification interrupted. See its readout journal.' }
             }
+            $familySmoke = Join-Path $run 'family-model-smoke'
+            if (-not (Test-Path (Join-Path $familySmoke 'metrics.json'))) {
+                python family_smoke24.py --port $Port --out $familySmoke
+                if ($LASTEXITCODE -ne 0) { Write-Warning 'Family graph smoke paused. Its completed calls are journaled.' }
+            }
             python matrix24.py --private $PrivateKeys --db (Join-Path $run 'matrix.sqlite') --port $Port --checkpoint-sha $CheckpointSha
             if ($LASTEXITCODE -ne 0) { throw 'Matrix paused, completed episode rows are durable' }
             $aggregate = Join-Path $run 'model-qualification.json'

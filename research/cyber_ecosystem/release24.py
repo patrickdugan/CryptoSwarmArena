@@ -90,6 +90,12 @@ def release(run,out):
                             ("lbf-inkling/freeze.json","lbf-freeze.json"),
                             ("selfmodels/freeze.json","selfmodels-freeze.json")):
             shutil.copyfile(run/source,stage/name)
+        for directory, prefix in (("embeddings","pooled"),("pass-probes","fixed-passes"),
+                                  ("family-model-smoke","family-graph-smoke")):
+            metrics = run/directory/"metrics.json"
+            if metrics.is_file():
+                shutil.copyfile(metrics,stage/(prefix+".json"))
+                shutil.copyfile(run/directory/"freeze.json",stage/(prefix+"-freeze.json"))
         if curation["inkling_rows"]:
             src=run/"inkling-train/trajectories.jsonl"
             rows=[json.loads(line) for line in src.read_text().splitlines()]
@@ -101,9 +107,36 @@ def release(run,out):
         stage.rename(out)
 
 
+def index_release(out):
+    """Add a successfully verified release to an existing campaign checkout."""
+    results = Path(__file__).resolve().parent/"results"/"24c"
+    if out.resolve() != results/"model-final":
+        raise ValueError("the public release belongs in results/24c/model-final")
+    index = results/"reproducibility.json"
+    manifest = read(index)
+    for name,expected in read(out/"manifest.json").items():
+        path = out/name
+        if path.parent != out or file_hash(path)!=expected:
+            raise ValueError("invalid final release digest")
+        manifest["artifacts"]["model-final/"+name]=expected
+    manifest["artifacts"]["model-final/manifest.json"]=file_hash(out/"manifest.json")
+    index.write_text(json.dumps(manifest,sort_keys=True,indent=2)+"\n",encoding="utf-8",newline="\n")
+    report=results.parents[1]/"CAMPAIGN_24C.md"
+    header,body=report.read_text(encoding="utf-8").split("\n\n",1)
+    note=("The local model qualification is complete. The final report records the measured matched-budget "
+          "gate, the detector's shifted recall and FPR, and the verified teacher mix. "
+          "[Final Inkling results](results/24c/model-final/REPORT.md)")
+    if note not in body:
+        report.write_text(header+"\n\n"+note+"\n\n## Earlier campaign results\n\n"+body,
+                          encoding="utf-8",newline="\n")
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--run",type=Path,required=True)
     parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--index-release",action="store_true")
     a=parser.parse_args()
     release(a.run,a.out)
+    if a.index_release:
+        index_release(a.out)

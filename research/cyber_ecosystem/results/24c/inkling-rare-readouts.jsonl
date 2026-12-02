@@ -1,0 +1,15 @@
+{"bits": [0, 0, 0], "repeat": 0, "p": 0.0, "prompt_tokens": 168, "completion_tokens": 11}
+{"bits": [0, 0, 0], "repeat": 1, "p": 0.0, "prompt_tokens": 168, "completion_tokens": 11}
+{"bits": [0, 0, 1], "repeat": 0, "p": 0.7, "prompt_tokens": 168, "completion_tokens": 11}
+{"bits": [0, 0, null], "repeat": 0, "p": 0.0, "prompt_tokens": 144, "completion_tokens": 11}
+{"bits": [0, 1, 0], "repeat": 0, "p": 0.2, "prompt_tokens": 168, "completion_tokens": 11}
+{"bits": [0, 1, 1], "repeat": 0, "p": 0.2, "prompt_tokens": 168, "completion_tokens": 11}
+{"bits": [0, 1, 1], "repeat": 1, "p": 0.2, "prompt_tokens": 168, "completion_tokens": 11}
+{"bits": [0, 1, null], "repeat": 0, "p": 0.0, "prompt_tokens": 144, "completion_tokens": 11}
+{"bits": [1, 0, 0], "repeat": 0, "p": 0.7, "prompt_tokens": 168, "completion_tokens": 11}
+{"bits": [1, 0, 1], "repeat": 0, "p": 0.7, "prompt_tokens": 168, "completion_tokens": 11}
+{"bits": [1, 0, null], "repeat": 0, "p": 0.5, "prompt_tokens": 144, "completion_tokens": 11}
+{"bits": [1, 0, null], "repeat": 1, "p": 0.5, "prompt_tokens": 144, "completion_tokens": 11}
+{"bits": [1, 1, 0], "repeat": 0, "p": 0.5, "prompt_tokens": 168, "completion_tokens": 11}
+{"bits": [1, 1, 1], "repeat": 0, "p": 0.2, "prompt_tokens": 168, "completion_tokens": 11}
+{"bits": [1, 1, null], "repeat": 0, "p": 0.2, "prompt_tokens": 144, "completion_tokens": 11}

@@ -1,0 +1,45 @@
+{
+  "dev": 64,
+  "dimensions": 2304,
+  "inference_seconds": 4202.664000000001,
+  "layer": "final pooled token",
+  "prompt_tokens": 25783,
+  "rows": [
+    {
+      "balanced_accuracy": 0.55,
+      "factor": "authorized",
+      "positive_dev": 50,
+      "sensitivity": 0.1,
+      "specificity": 1.0
+    },
+    {
+      "balanced_accuracy": 0.6415694591728527,
+      "factor": "lineage",
+      "positive_dev": 23,
+      "sensitivity": 0.4782608695652174,
+      "specificity": 0.8048780487804879
+    },
+    {
+      "balanced_accuracy": 0.5080971659919028,
+      "factor": "operator",
+      "positive_dev": 26,
+      "sensitivity": 0.38461538461538464,
+      "specificity": 0.631578947368421
+    },
+    {
+      "balanced_accuracy": 0.859375,
+      "factor": "mirrored_origin",
+      "positive_dev": 32,
+      "sensitivity": 0.9375,
+      "specificity": 0.78125
+    },
+    {
+      "balanced_accuracy": 0.5769230769230769,
+      "factor": "uncertain",
+      "positive_dev": 12,
+      "sensitivity": 1.0,
+      "specificity": 0.15384615384615385
+    }
+  ],
+  "train": 96
+}

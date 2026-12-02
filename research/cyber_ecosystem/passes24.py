@@ -1,12 +1,14 @@
 """Read the last token at each of the original Inkling checkpoint's three core exits."""
 import argparse
 from contextlib import closing
+from itertools import product
 import hashlib
 import importlib.util
 import json
 import os
 from pathlib import Path
 import sqlite3
+import sys
 import time
 
 import numpy as np
@@ -68,13 +70,30 @@ def analyze(db):
             pred = np.argmax(dev[:, p, :] @ centroids.T, axis=1)
             correct.append(pred == truth[:, j])
         balanced = [float(np.mean([np.mean(ok[truth[:, j] == k]) for k in (0, 1)])) for ok in correct]
+        # Exact paired sign flips on the held-out discordant examples. Integer
+        # weights implement class-balanced accuracy without float comparisons.
+        comparisons = []
+        for before, after in ((0,1),(1,2)):
+            gain = correct[after].astype(int)-correct[before].astype(int)
+            weighted = gain*np.where(truth[:,j],support[0],support[1])
+            weights = np.abs(weighted[weighted!=0]).tolist()
+            observed = abs(int(weighted.sum()))
+            extreme = sum(abs(sum(s*w for s,w in zip(signs,weights))) >= observed
+                          for signs in product((-1,1),repeat=len(weights)))
+            comparisons.append(dict(before=before+1,after=after+1,
+                                    delta_balanced_accuracy=balanced[after]-balanced[before],
+                                    discordant=len(weights),paired_two_sided_p=extreme/2**len(weights)))
         rows.append(dict(factor=name, dev_counts=support, balanced_accuracy_by_pass=balanced,
+                         successive_comparisons=comparisons,
                          changed_decisions_1_to_3=int(np.sum(correct[0] != correct[2]))))
     return rows
 
 
 def run(a):
     os.environ["HF_HUB_OFFLINE"] = "1"
+    if a.accelerate_site:
+        sys.path.append(str(a.accelerate_site.resolve()))
+    import accelerate
     import torch
     import transformers
     from safetensors import safe_open
@@ -85,8 +104,9 @@ def run(a):
     plan = dict(source=digest(Path(__file__).read_text()), loader_lf_sha256=LOADER_SHA,
                 checkpoint_sha256=native.FILE_HASHES[native.WEIGHTS], upstream_revision=identity["revision"],
                 loop=identity["loop_config"], samples=SIZES, factors=list(FACTORS), threads=a.threads,
-                transformers=transformers.__version__, torch=str(torch.__version__),
+                transformers=transformers.__version__, torch=str(torch.__version__),accelerate=accelerate.__version__,
                 readout="separate train-centered cosine centroids per pass and factor",
+                contrasts="two adjacent visits per factor, paired exact sign flips; familywise Bonferroni alpha .005",
                 observation_source=digest(Path(observation.__code__.co_filename).read_text()))
     freeze = a.out / "freeze.json"
     if freeze.exists():
@@ -136,4 +156,5 @@ if __name__ == "__main__":
     for option in ("loader","metadata","weights","out"):
         parser.add_argument("--"+option, type=Path, required=True)
     parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument("--accelerate-site",type=Path,help="optional local site-packages containing accelerate")
     run(parser.parse_args())

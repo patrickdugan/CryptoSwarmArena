@@ -2,10 +2,22 @@ import unittest
 
 from family_graphs24 import F, graph, states
 from family_study24 import episode, posterior
+from family_smoke24 import example
 from graphs24 import digest
 
 
 class FamilyGraphChecks(unittest.TestCase):
+    def test_all_family_model_views_are_lawful_and_replayable(self):
+        for family in F:
+            view,labels,truth,head=example(family)
+            self.assertEqual(len(head),64)
+            self.assertEqual(set(view),{"task","relations","gate_semantics","gates","targets","observations"})
+            self.assertEqual(set(view["targets"]),set(labels))
+            self.assertEqual(len(truth),len(labels))
+            self.assertEqual(len(view["observations"]),3)
+            for observation in view["observations"]:
+                self.assertEqual(set(observation),{"origin","value"})
+
     def test_all_schedules_and_each_declared_relation(self):
         for split in ("train","dev","confirm"):
             signatures = set()

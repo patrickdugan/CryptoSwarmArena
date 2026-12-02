@@ -1,0 +1,41 @@
+{
+  "ceiling": 0.001,
+  "channels": [
+    "network",
+    "permission",
+    "audit"
+  ],
+  "dev_point_target": 0.00075,
+  "development": {
+    "missing": 0.2,
+    "style": "drift"
+  },
+  "min_negatives": 200000,
+  "min_positives": 100,
+  "n": 220000,
+  "recheck_every": 4,
+  "shifts": [
+    {
+      "missing": 0.1,
+      "name": "late",
+      "style": "novel"
+    },
+    {
+      "missing": 0.35,
+      "name": "missing",
+      "style": "novel"
+    },
+    {
+      "missing": 0.2,
+      "name": "handoff",
+      "style": "drift"
+    }
+  ],
+  "source": "e7f493a452b5fb1abdd0f42f2608d7f07390b10dfa02c01cffe890dff0fec744",
+  "split_commitments": {
+    "confirm": "37df1ce329ae9dd669b6643cce18923228ad34c5c34ae7c5125ddfab181345e7",
+    "dev": "d00d062ebcc7f4c9a8c88c3ea0e6bfbbf221723500f4646432d028374e67f39f",
+    "train": "3bd2b7b794193f31c52eb6dd7e0c273266adcf57c490aa51353627e884ac6991"
+  },
+  "transport": "native probability-decile readout"
+}

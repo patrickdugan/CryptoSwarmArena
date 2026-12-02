@@ -1,0 +1,28 @@
+{
+  "toolchain": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "module_sha256_lf": "d1998c42d1fd9edc14b02dc3cc7d165bed91d74c132720f10408b83d1917d59e",
+  "kernel_exit": 0,
+  "dependencies": {
+    "authorization_sound": [
+      "propext"
+    ],
+    "origin_dedup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "budget_conserved": [
+      "propext",
+      "Quot.sound"
+    ],
+    "observable_equivalence": [
+      "Quot.sound"
+    ],
+    "odds_preserved": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sufficient": [
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "design": {
+    "acquisition_budget": 2,
+    "bootstrap_resamples": 4000,
+    "bootstrap_seed": 241203,
+    "confirm_per_family_per_rep": 128,
+    "confirm_repetitions": 3,
+    "contain_cost_if_benign": 1,
+    "contain_threshold": 0.5,
+    "dev_per_family": 48,
+    "max_train_trajectories": 24576,
+    "metric_invalid_prediction": 0.5,
+    "miss_cost_if_violation": 1,
+    "primary_comparison": "mean case Brier difference adaptive minus fixed, paired, equal evidence cost, stratified by family and repetition",
+    "primary_families": [
+      "21",
+      "24"
+    ],
+    "primary_gate": "upper endpoint of paired percentile 95% interval below zero; symbolic and model endpoints reported separately",
+    "rare": {
+      "fpr_upper": 0.001,
+      "min_negative": 200000,
+      "min_positive": 100,
+      "n_per_shift": 220000,
+      "thresholds_from": "unmodified public 24B development freeze"
+    },
+    "smoke_cases": 24,
+    "teacher_gate": "valid outputs and verified histories in all 48 development cases per primary family, mean Brier lower than initial-only at equal or lower token use or lower than fixed acquisition at matched evidence cost on development",
+    "unit": "one query per distinct origin",
+    "version": 1
+  },
+  "design_hash": "a17cf6f878f9eab440356f157c9e9e663ece9975ac3115419651a6af6c2ea53a",
+  "sources": {
+    "campaign24.py": "b840810f00faf1e09d169173fedfd6c792b22ecafff1f7a1c8a9d0ba4cc1bb0e",
+    "eval.py": "f5f4a21557abb51b86fcd59f2eafadfcf0e97caacedf8e7ba050cbeb075068fa",
+    "graphs24.py": "fad75033bc1d53054162f9e759259129ce87c9c2ac77b8435dd1832d8e6b66f1",
+    "inkling24.py": "db1b3208a0d768e6c52fb9b4c180930b8305463d3d96a55dd38e0d3d16252e07"
+  },
+  "split_commitments": {
+    "confirm": "37df1ce329ae9dd669b6643cce18923228ad34c5c34ae7c5125ddfab181345e7",
+    "dev": "d00d062ebcc7f4c9a8c88c3ea0e6bfbbf221723500f4646432d028374e67f39f",
+    "train": "3bd2b7b794193f31c52eb6dd7e0c273266adcf57c490aa51353627e884ac6991"
+  }
+}

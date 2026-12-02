@@ -3,10 +3,14 @@ on:
   push:
     paths:
       - 'research/cyber_ecosystem/**'
+      - 'src/spiral_ln/rtg/mandate.py'
+      - 'src/spiral_ln/custody_wars/trace.py'
       - '.github/workflows/cyber-eval-24.yml'
   pull_request:
     paths:
       - 'research/cyber_ecosystem/**'
+      - 'src/spiral_ln/rtg/mandate.py'
+      - 'src/spiral_ln/custody_wars/trace.py'
       - '.github/workflows/cyber-eval-24.yml'
 permissions:
   contents: read
@@ -29,3 +33,13 @@ jobs:
       - run: python model_runner.py --policy-cmd 'python smoke_policy.py' --family 21 --n 2 --out ci_smoke
       - run: python qualify_24b.py --n 220000 --seed 241202 --out ci_results/24b
       - run: python -c "import json; r=json.load(open('ci_results/24b/qualification.json')); assert all(r['qualified'].values()), r['qualified']"
+      - name: Check 24C replay and resource limits on public CI roots
+        run: |
+          python -c "import json; json.dump({k:'ci-'+k for k in ('train','dev','confirm')},open('ci_results/ci-keys.json','w'))"
+          python campaign24.py --private ci_results/ci-keys.json --out ci_results/24c --phase dev
+      - name: Check the six Lean proofs
+        working-directory: research/cyber_ecosystem/formal
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install elan
+          python check.py

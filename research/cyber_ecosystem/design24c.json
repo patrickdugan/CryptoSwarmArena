@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "smoke_cases": 24,
+  "dev_per_family": 48,
+  "confirm_per_family_per_rep": 128,
+  "confirm_repetitions": 3,
+  "primary_families": ["21", "24"],
+  "acquisition_budget": 2,
+  "unit": "one query per distinct origin",
+  "primary_comparison": "mean case Brier difference adaptive minus fixed, paired, equal evidence cost, stratified by family and repetition",
+  "bootstrap_resamples": 4000,
+  "bootstrap_seed": 241203,
+  "primary_gate": "upper endpoint of paired percentile 95% interval below zero; symbolic and model endpoints reported separately",
+  "contain_threshold": 0.5,
+  "contain_cost_if_benign": 1,
+  "miss_cost_if_violation": 1,
+  "rare": {"n_per_shift": 220000, "min_negative": 200000, "min_positive": 100, "fpr_upper": 0.001, "thresholds_from": "unmodified public 24B development freeze"},
+  "teacher_gate": "valid outputs and verified histories in all 48 development cases per primary family, mean Brier lower than initial-only at equal or lower token use or lower than fixed acquisition at matched evidence cost on development",
+  "metric_invalid_prediction": 0.5,
+  "max_train_trajectories": 24576
+}

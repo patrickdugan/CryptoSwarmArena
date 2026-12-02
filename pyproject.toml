@@ -18,3 +18,9 @@ test = ["pytest>=7.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"spiral_ln.cti" = ["design.json"]
+
+[project.entry-points."spiral_ln.environments"]
+"CHS-CTI-01" = "spiral_ln.cti:CreativeGym"

@@ -1,0 +1,56 @@
+name: CHS-CTI-01 CPU qualification
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, research/chs-cti-01-integration]
+    paths: ['src/spiral_ln/cti/**', 'research/chs_cti_01/**', 'tests/test_chs_cti.py', 'pyproject.toml', '.github/workflows/chs-cti-01.yml']
+  pull_request:
+    paths: ['src/spiral_ln/cti/**', 'research/chs_cti_01/**', 'tests/test_chs_cti.py', 'pyproject.toml', '.github/workflows/chs-cti-01.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    container:
+      image: python:3.12-bookworm
+      options: --memory=6g --memory-swap=6g --cpus=2
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm the aggregate memory cap
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          cap = int(Path('/sys/fs/cgroup/memory.max').read_text())
+          assert 0 < cap <= 6 * 1024**3, cap
+          print('memory.max', cap)
+          PY
+      - run: python -m pip install -e '.[test]'
+      - name: Run the frozen pilot and repository regression suites
+        run: |
+          (cd research/chs_cti_01 && python -m unittest -v)
+          python -m pytest tests/ -q
+      - name: Run the preregistered synthetic campaign
+        run: |
+          ulimit -v 6291456
+          python -m spiral_ln.cti.campaign --out output/cti
+      - uses: actions/checkout@v4
+        with:
+          repository: MoralityLabAI/DataGoblin
+          ref: 1661b14bd63d2ce47db8d912b24407343a7c22b1
+          path: .curator
+          sparse-checkout: src/datagoblin/hillclimb
+          persist-credentials: false
+      - name: Verify native DataGoblin admission and export digest
+        run: |
+          python .curator/src/datagoblin/hillclimb/curate.py --inputs output/cti/trajectories.jsonl --out output/cti/curated --max-per-root 16
+          python research/chs_cti_01/check_campaign.py output/cti
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chs-cti-01-cpu
+          path: output/cti

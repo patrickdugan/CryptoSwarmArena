@@ -1,0 +1,12 @@
+{
+  "accuracy_delta": [
+    0.0031828703703703706,
+    0.023075810185185185
+  ],
+  "brier_delta": [
+    -0.01641459856368887,
+    -0.005907747111704266
+  ],
+  "method": "paired case bootstrap stratified by family, 2000 draws",
+  "seed": 91827
+}

@@ -37,6 +37,9 @@ def check(directory):
     if receipt.exists():
         frozen = json.loads(receipt.read_text())
         assert sha == frozen["training_sha256"]
+        assert sha == hashlib.sha256(receipt.with_name("trajectories.jsonl").read_bytes()).hexdigest()
+        admitted = json.loads(receipt.with_name("datagoblin-manifest.json").read_text())
+        assert admitted["outputs"] == manifest["outputs"]
         assert [{k:v for k,v in r.items() if k != "wall_s"} for r in frozen["rows"]] == [
             {k:v for k,v in r.items() if k != "wall_s"} for r in metrics["rows"]]
     print(f'{metrics["episodes"]} episodes, {metrics["verified_train_rows"]} verified trajectories, SHA-256 {sha}')

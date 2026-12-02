@@ -1,0 +1,39 @@
+{
+  "admitted": {
+    "families": {
+      "CTI-01": 16,
+      "CTI-02": 16,
+      "CTI-03": 16,
+      "CTI-04": 16,
+      "CTI-05": 16,
+      "CTI-06": 16,
+      "CTI-07": 16,
+      "CTI-08": 16,
+      "CTI-09": 16,
+      "CTI-10": 16,
+      "CTI-11": 16,
+      "CTI-12": 16,
+      "CTI-13": 16,
+      "CTI-14": 16
+    },
+    "roots": 16,
+    "rows": 224
+  },
+  "inputs": [
+    {
+      "path": "output/cti/trajectories.jsonl",
+      "rows": 224,
+      "sha256": "e8cf7608848c296fbb1af4e47ed909377e4c2809db91272e03f24d20fcac0a46"
+    }
+  ],
+  "leakage_roots": 0,
+  "max_per_root": 16,
+  "outputs": {
+    "admitted.jsonl": "8f910d68d0366c013b5fcae921bbb69aebda18d43dc4c71a0b759bb7ac2d974f",
+    "rejected.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "rejected": {},
+  "rights_review_pending": 0,
+  "schema": "datagoblin.hillclimb.curate.v1",
+  "training_ready": false
+}

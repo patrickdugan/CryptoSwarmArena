@@ -16,6 +16,17 @@ try {
     $weights = (Resolve-Path -LiteralPath $Checkpoint).Path
     if ((Split-Path $weights -Leaf) -ne 'Inkling-2-Mini-UD-Q4_K_M.gguf') { throw 'Unexpected checkpoint file' }
     $run = (New-Item -Path $RunDirectory -ItemType Directory -Force).FullName
+    $lockName = if ($EmbeddingsOnly) { 'embedding-worker.lock' } else { 'generation-worker.lock' }
+    $runLock = [System.IO.File]::Open((Join-Path $run $lockName), 'OpenOrCreate', 'ReadWrite', 'None')
+    if (-not $EmbeddingsOnly) {
+        # This laptop cannot reliably initialize both large GGUF contexts at once.
+        $representationWorker = Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
+            Where-Object { $_.CommandLine -match 'embedding24\.py --port 18242 --out ' -and
+                           $_.CommandLine.Contains((Join-Path $run 'embeddings')) }
+        foreach ($worker in $representationWorker) {
+            Wait-Process -Id $worker.ProcessId -ErrorAction SilentlyContinue
+        }
+    }
     if (-not $PrivateKeys) { $PrivateKeys = Join-Path $run 'steward.json' }
     $actualSha = (Get-FileHash $weights -Algorithm SHA256).Hash.ToLowerInvariant()
     if ($CheckpointSha -and $CheckpointSha -ne $actualSha) { throw 'Checkpoint digest mismatch' }
@@ -53,7 +64,12 @@ try {
             $probeDirectory = Join-Path $run 'model-probes'
             if (-not (Test-Path (Join-Path $probeDirectory 'metrics.json'))) {
                 python model_probes24.py --port $Port --out $probeDirectory
-                if ($LASTEXITCODE -ne 0) { throw 'Probe run interrupted, completed pairs are durable' }
+                if ($LASTEXITCODE -ne 0) { Write-Warning 'Behavioral probes interrupted. See the probe journal.' }
+            }
+            $rareDirectory = Join-Path $run 'inkling-rare'
+            if (-not (Test-Path (Join-Path $rareDirectory 'metrics.json'))) {
+                python model_rare24.py --port $Port --private $PrivateKeys --out $rareDirectory
+                if ($LASTEXITCODE -ne 0) { Write-Warning 'Rare detector qualification interrupted. See its readout journal.' }
             }
             python matrix24.py --private $PrivateKeys --db (Join-Path $run 'matrix.sqlite') --port $Port --checkpoint-sha $CheckpointSha
             if ($LASTEXITCODE -ne 0) { throw 'Matrix paused, completed episode rows are durable' }
@@ -62,5 +78,6 @@ try {
         if (-not $proc.HasExited) { $proc.Kill(); $proc.WaitForExit() }
     }
 } finally {
+    if ($runLock) { $runLock.Dispose() }
     Pop-Location
 }

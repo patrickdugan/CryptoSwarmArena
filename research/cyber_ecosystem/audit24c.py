@@ -3,6 +3,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import math
 from pathlib import Path
 
 from export24 import one
@@ -32,7 +33,13 @@ def check_export(replay):
             roots.add(row["root"])
             if replay:
                 regenerated = one(manifest["train_seed"], row["family_id"], row["index"])
-                if canon(regenerated) != line.decode("utf-8").rstrip("\n"):
+                actual = row.pop("predictions")
+                expected = regenerated.pop("predictions")
+                # Python 3.12 changed float summation. Receipts and decisions
+                # must still match exactly, and the archived bytes are hashed.
+                if (actual.keys() != expected.keys() or
+                    any(not math.isclose(actual[k], expected[k], abs_tol=1e-12, rel_tol=0)
+                        for k in expected) or canon(regenerated) != canon(row)):
                     raise ValueError(f"training row failed regeneration at {len(roots)}")
     if len(roots) != manifest["rows"] or hasher.hexdigest() != manifest["source_sha256"]:
         raise ValueError("training archive differs from verified GDK intake")

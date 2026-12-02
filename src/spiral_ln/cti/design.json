@@ -1,0 +1,21 @@
+{
+  "version": "chs-cti-01.v1",
+  "reference": "33563066eb3c724f438cf8aaed54f6a7e34c4c4b",
+  "layouts": {
+    "train": [[0, 1], [1, 2]],
+    "dev": [[0, 1], [0, 2]],
+    "confirm": [[0, 1], [0, 2], [1, 3], [2, 3]]
+  },
+  "protocol": {
+    "worlds": 256, "episodes_per_family_per_split": 16,
+    "seed_start": 0, "evidence_budget": 12, "epochs": [0, 1, 2],
+    "memory_receipts": [1, 4], "fixed_order": ["activity", "echo", "lineage", "control", "grant", "exposure"],
+    "arms": ["fixed", "greedy", "lookahead", "ldt"],
+    "planned_model": "Inkling-2-Mini", "model_arms": ["single_pass", "looped_transformer"],
+    "model_max_output_tokens_per_episode": 512, "model_max_calls": 4,
+    "primary": "forced binary accuracy (p >= 0.5), macro across balanced families",
+    "secondary": ["Brier loss", "posterior entropy reduction per query", "novel useful composite queries", "acquisition cost", "unsupported assertions", "authorization denials", "decision value", "query candidates scored", "model calls and tokens", "elapsed time and peak RSS"],
+    "export": "train only, replay and check against enumerated worlds before admission",
+    "freeze": "Use all three public layouts as specified. Confirmation has a converging node and two distinct directed paths from source to sink. Train and dev have neither property. Do not select policies, change budgets or fit the LDT controller on confirmation."
+  }
+}

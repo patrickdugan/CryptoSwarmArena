@@ -1,0 +1,83 @@
+name: CHS-SERVICE-01 defensive evidence contract
+on:
+  push:
+    paths:
+      - 'src/spiral_ln/chs_service/**'
+      - 'tests/test_chs_service.py'
+      - 'docs/chs_service_01.md'
+      - '.github/workflows/chs-service.yml'
+  pull_request:
+    paths:
+      - 'src/spiral_ln/chs_service/**'
+      - 'tests/test_chs_service.py'
+      - 'docs/chs_service_01.md'
+      - '.github/workflows/chs-service.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12']
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install test dependency
+        run: python -m pip install pytest
+      - name: Exercise all family contracts
+        run: python -m pytest tests/test_chs_service.py -q
+      - name: Verify cross-process replay and benchmark acceptance
+        run: |
+          PYTHONHASHSEED=1 python -m spiral_ln.chs_service bench --split confirm --count 128 --output /tmp/chs-a
+          PYTHONHASHSEED=17 python -m spiral_ln.chs_service bench --split confirm --count 128 --output /tmp/chs-b
+          cmp /tmp/chs-a/summary.json /tmp/chs-b/summary.json
+          cmp /tmp/chs-a/receipts.jsonl /tmp/chs-b/receipts.jsonl
+          python -m spiral_ln.chs_service bench --split confirm --count 16 --render-artifacts --output /tmp/chs-raw
+          python -m spiral_ln.chs_service export --split train --count 8 --output /tmp/chs-train.jsonl
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from spiral_ln.chs_service.env import FAMILIES, digest
+          for directory, count in (('chs-a', 128), ('chs-raw', 16)):
+              summary = json.loads(Path('/tmp', directory, 'summary.json').read_text())
+              assert summary['episodes'] == summary['accepted'] == len(FAMILIES) * count
+              assert set(summary['families']) == set(FAMILIES)
+              assert all(v['episodes'] == v['accepted'] == count for v in summary['families'].values())
+          rows = [json.loads(line) for line in Path('/tmp/chs-train.jsonl').read_text().splitlines()]
+          assert len(rows) == 160
+          for row in rows:
+              receipt = row.pop('sha256')
+              assert digest(row) == receipt
+              assert 'seed' not in row
+              for step in row['steps']:
+                  assert 'seed' not in step['observation']
+                  assert all(r['policy'] == 'public' for r in step['response'].get('records', []))
+          print('All benchmark acceptance and export integrity gates passed.')
+          PY
+          if python -m spiral_ln.chs_service export --split confirm --count 1 --output /tmp/forbidden.jsonl; then
+            echo 'Confirm export must fail'
+            exit 1
+          fi
+          test ! -e /tmp/forbidden.jsonl
+  arena-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Arena test dependencies
+        run: python -m pip install -e '.[test]'
+      - name: Run Arena regression tests
+        env:
+          PYTHONPATH: src
+        run: python -m pytest tests/ -q

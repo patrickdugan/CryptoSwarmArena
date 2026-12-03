@@ -102,3 +102,49 @@ Repeated public observation patterns across splits are possible; seed separation
 alone does not imply structural disjointness. Multi-signature records,
 counterfactual graph twins, corrected feed events, real calibration and
 looped-transformer training remain separate future experiments.
+
+## Stage 2 results and budget sweep
+
+CI run 47046769867 passed all nine unit tests (four original, five latent).
+The 1024-case dev and confirm samples yielded Brier losses:
+
+| Policy | Dev | Confirm |
+| --- | ---: | ---: |
+| Prior | .25000 | .25000 |
+| Certificate only | .17438 | .20386 |
+| File only | .12072 | .16500 |
+| Fixed | .17139 | .19181 |
+| Greedy | .13407 | .16500 |
+| Optimal | .12072 | .16500 |
+
+The exact budget sweep (CI 47046935166) found no incremental certificate
+gain at four units. At six units, expected Brier loss decreased from
+.12667 to .06787 in the base calibration and from .17063 to .13433 under
+the shifted calibration. This is a property of the chosen likelihood
+model, not evidence of real-world effectiveness. The four-unit teacher
+export contains just four unique episode paths and seven unique public
+observations despite 1024 sampled episodes. It is a regression fixture,
+not a useful standalone training corpus.
+
+    PYTHONPATH=src python -m spiral_ln.chs_cti_budget
+
+## Stage 4: diverse calibrated teacher
+
+    PYTHONPATH=src python -m spiral_ln.chs_cti_varied --train 512 --eval 128 --output cert_varied.jsonl
+
+Each case has a distinct synthetic calibration table and a budget from
+one to nine units. The confirm generator introduces interaction terms
+in the publisher and revocation likelihoods. The likelihood table is
+provided to the agent, so this evaluates transfer to new known
+calibrations rather than inference of unknown sensor reliability.
+The training export uses schema chs-cti-posterior-v2; the earlier v1
+export remains a regression fixture. Per-world caches are cleared to
+bound memory. Exact expected policy scores and sample Brier scores are
+reported separately. The teacher produces action and posterior targets,
+with no true state or unrevealed outcome in the observation.
+
+The varied export is still a small synthetic pilot. Distinct likelihood
+tables guarantee distinct inputs, not distinct reasoning structures;
+later work should include larger hypothesis spaces, multi-actor graphs,
+independent verifier implementations for custom tables and model
+rollouts with strict train/dev/confirm separation.

@@ -4,12 +4,14 @@ on:
     paths:
       - 'src/spiral_ln/chs_service/**'
       - 'tests/test_chs_service*.py'
+      - 'tests/test_chs_steg_coordination.py'
       - 'docs/chs_service_01.md'
       - '.github/workflows/chs-service.yml'
   pull_request:
     paths:
       - 'src/spiral_ln/chs_service/**'
       - 'tests/test_chs_service*.py'
+      - 'tests/test_chs_steg_coordination.py'
       - 'docs/chs_service_01.md'
       - '.github/workflows/chs-service.yml'
   workflow_dispatch:
@@ -33,7 +35,7 @@ jobs:
       - name: Install test dependency
         run: python -m pip install pytest
       - name: Exercise all family contracts
-        run: python -m pytest tests/test_chs_service.py tests/test_chs_service_memory.py -q
+        run: python -m pytest tests/test_chs_service.py tests/test_chs_service_memory.py tests/test_chs_steg_coordination.py -q
       - name: Verify cross-process replay and benchmark acceptance
         run: |
           PYTHONHASHSEED=1 python -m spiral_ln.chs_service bench --split confirm --count 128 --output /tmp/chs-a
@@ -72,6 +74,29 @@ jobs:
           PYTHONHASHSEED=1 python -m spiral_ln.chs_service.memory_bench --split confirm --count 16 --output /tmp/chs-memory-a.json
           PYTHONHASHSEED=17 python -m spiral_ln.chs_service.memory_bench --split confirm --count 16 --output /tmp/chs-memory-b.json
           cmp /tmp/chs-memory-a.json /tmp/chs-memory-b.json
+  stegobench-cross-score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: patrickdugan/stego-bench
+          ref: eee4f27c52537e7a109947360ae4a144f15bf350
+          path: .stegobench-pinned
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Matched-root evidence and calibrated detector scoring
+        env:
+          PYTHONPATH: src:.stegobench-pinned/src
+        run: |
+          PYTHONHASHSEED=1 python -m spiral_ln.chs_service.coordination_bench --count 128 --upstream-scorer --output /tmp/chs-steg-a
+          PYTHONHASHSEED=17 python -m spiral_ln.chs_service.coordination_bench --count 128 --upstream-scorer --output /tmp/chs-steg-b
+          diff -r /tmp/chs-steg-a /tmp/chs-steg-b
   arena-regression:
     runs-on: ubuntu-latest
     timeout-minutes: 20

@@ -3,13 +3,13 @@ on:
   push:
     paths:
       - 'src/spiral_ln/chs_service/**'
-      - 'tests/test_chs_service.py'
+      - 'tests/test_chs_service*.py'
       - 'docs/chs_service_01.md'
       - '.github/workflows/chs-service.yml'
   pull_request:
     paths:
       - 'src/spiral_ln/chs_service/**'
-      - 'tests/test_chs_service.py'
+      - 'tests/test_chs_service*.py'
       - 'docs/chs_service_01.md'
       - '.github/workflows/chs-service.yml'
   workflow_dispatch:
@@ -33,7 +33,7 @@ jobs:
       - name: Install test dependency
         run: python -m pip install pytest
       - name: Exercise all family contracts
-        run: python -m pytest tests/test_chs_service.py -q
+        run: python -m pytest tests/test_chs_service.py tests/test_chs_service_memory.py -q
       - name: Verify cross-process replay and benchmark acceptance
         run: |
           PYTHONHASHSEED=1 python -m spiral_ln.chs_service bench --split confirm --count 128 --output /tmp/chs-a
@@ -67,6 +67,11 @@ jobs:
             exit 1
           fi
           test ! -e /tmp/forbidden.jsonl
+      - name: Paired evidence-memory ablation
+        run: |
+          PYTHONHASHSEED=1 python -m spiral_ln.chs_service.memory_bench --split confirm --count 16 --output /tmp/chs-memory-a.json
+          PYTHONHASHSEED=17 python -m spiral_ln.chs_service.memory_bench --split confirm --count 16 --output /tmp/chs-memory-b.json
+          cmp /tmp/chs-memory-a.json /tmp/chs-memory-b.json
   arena-regression:
     runs-on: ubuntu-latest
     timeout-minutes: 20

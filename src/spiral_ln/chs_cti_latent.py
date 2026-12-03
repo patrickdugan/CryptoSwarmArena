@@ -22,6 +22,8 @@ ALLOWED = {"file_only": (0, 2, 5), "cert_only": (1, 3, 4)}
 # revocation is an imperfect signal of broker association and file behavior.
 @lru_cache(None)
 def likelihood(regime, i, state):
+    if isinstance(regime, tuple):
+        return regime[i][STATES.index(state)]
     d, b, m = state
     probs = (180 + 640*d, 120 + 300*d + 300*b,
              80 + 840*d, 80 + 840*b, 100 + 300*b + 350*m,
@@ -115,12 +117,12 @@ def choose(policy, regime, e, budget):
 
 class Episode:
     """Harness-side state. Expose only public() and validated query replies."""
-    def __init__(self, regime, signals):
+    def __init__(self, regime, signals, budget=BUDGET):
         self.regime, self._signals = regime, signals
-        self.evidence, self.remaining = EMPTY, BUDGET
+        self.evidence, self.remaining = EMPTY, budget
 
     def public(self):
-        return {"regime": self.regime, "factors": FACTORS, "sensors": SENSORS,
+        return {"regime": self.regime if isinstance(self.regime, str) else "custom", "factors": FACTORS, "sensors": SENSORS,
                 "costs": COST, "remaining": self.remaining,
                 "evidence": self.evidence, "unknown": -1,
                 "states": STATES, "prior": [1/8]*8,
@@ -151,8 +153,8 @@ def cases(split, n):
                                    for i, x in enumerate(u))
 
 
-def play(policy, regime, signals, record=False):
-    ep = Episode(regime, signals)
+def play(policy, regime, signals, record=False, budget=BUDGET):
+    ep = Episode(regime, signals, budget)
     steps = []
     while True:
         i = choose(policy, regime, ep.evidence, ep.remaining)
@@ -163,7 +165,7 @@ def play(policy, regime, signals, record=False):
         if i == -1:
             break
         ep.query(i)
-    return posterior(regime, ep.evidence), BUDGET-ep.remaining, steps
+    return posterior(regime, ep.evidence), budget-ep.remaining, steps
 
 
 def evaluate(split, n):

@@ -1,0 +1,31 @@
+name: Certificate intelligence gym
+
+on:
+  pull_request:
+    paths:
+      - 'src/spiral_ln/chs_cti_cert.py'
+      - 'tests/test_chs_cti_cert.py'
+      - '.github/workflows/chs-cti-cert.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  certificate-gym:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_chs_cti_cert.py -v
+      - run: python -m spiral_ln.chs_cti_cert --files 3000 --seeds 5 > cert_3k.json
+      - run: python -m spiral_ln.chs_cti_cert --files 30000 --seeds 3 > cert_30k.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certificate-pilot
+          path: cert_*.json

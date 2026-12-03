@@ -60,3 +60,45 @@ check. These are scripted-policy results only.
   distillation. The current pilot supplies no model calls or training results.
 - Scale the sparse experiment toward 300K and 3M rows after profiling memory;
   full-scan parity checks should remain a separate test arm.
+
+## Stage 2: latent attribution and adaptive evidence acquisition
+
+The finite model in `src/spiral_ln/chs_cti_latent.py` has eight hypotheses
+(shared developer, shared signing intermediary, malicious file; each binary).
+Six noisy binary evidence channels carry distinct costs. Publisher evidence
+is confounded by both roles; revocation has imperfect association with both
+signing provenance and file behavior. The joint likelihood table is public
+and synthetic. Conditional independence holds by construction.
+
+The public observation includes only revealed evidence, a prior, likelihood
+table and remaining budget. Unrevealed outcomes and ground truth stay with
+the referee. Four units of query cost are available; the teacher can stop.
+Exact integer likelihood weights produce the posterior, checked against an
+independent Fraction enumeration over 729 evidence states in each regime.
+The dynamic program minimizes expected mean marginal Brier risk plus
+0.006 per query-cost unit; ties preserve the first deterministic action.
+
+Baselines: prior, file-only, certificate-only, fixed query order, greedy
+one-step risk reduction per cost, and optimal finite-horizon policy.
+The latter three share the same total budget. Compare marginal Brier loss,
+joint negative log likelihood, factor accuracy, mean query cost, cost-adjusted
+Brier and benign false-block rate at a 0.9 posterior threshold. The threshold
+is a synthetic scoring convention, not a deployed security policy.
+
+    PYTHONPATH=src python -m unittest discover -s tests -p test_chs_cti_latent.py -v
+    PYTHONPATH=src python -m spiral_ln.chs_cti_latent --cases 1024 --export-train cert_train.jsonl
+
+The seed blocks are train=1000, dev=2000, confirm=3000. Confirmation changes
+the public sensor likelihoods; this is a known-model calibration shift, not
+an unknown distribution shift. Each policy sees the same latent cases and
+potential signals within a split. The training export contains observation,
+teacher action and posterior for every visited decision. It contains no seed,
+latent truth, or future evidence in the model input. The CI artifact includes
+the export and metrics. The export is a teacher trajectory format rather than
+a completed SFT or RL run.
+
+Limits: finite pairwise hypotheses do not yet recover a multi-actor graph.
+Repeated public observation patterns across splits are possible; seed separation
+alone does not imply structural disjointness. Multi-signature records,
+counterfactual graph twins, corrected feed events, real calibration and
+looped-transformer training remain separate future experiments.

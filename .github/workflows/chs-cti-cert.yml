@@ -6,6 +6,7 @@ on:
       - 'src/spiral_ln/chs_cti_cert.py'
       - 'tests/test_chs_cti_cert.py'
       - 'src/spiral_ln/chs_cti_latent.py'
+      - 'src/spiral_ln/chs_cti_budget.py'
       - 'tests/test_chs_cti_latent.py'
       - '.github/workflows/chs-cti-cert.yml'
   workflow_dispatch:
@@ -30,6 +31,8 @@ jobs:
       - run: python -m unittest discover -s tests -p test_chs_cti_latent.py -v
       - run: python -m spiral_ln.chs_cti_latent --cases 1024 --export-train cert_train.jsonl > cert_latent.json
       - run: cat cert_latent.json
+      - run: python -m spiral_ln.chs_cti_budget > cert_budget.json
+      - run: cat cert_budget.json
       - uses: actions/upload-artifact@v4
         with:
           name: certificate-pilot

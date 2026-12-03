@@ -3,12 +3,12 @@ on:
   push:
     paths:
       - 'src/spiral_ln/forensic_*.py'
-      - 'tests/test_forensic_blue.py'
+      - 'tests/test_forensic*.py'
       - '.github/workflows/forensic-blue.yml'
   pull_request:
     paths:
       - 'src/spiral_ln/forensic_*.py'
-      - 'tests/test_forensic_blue.py'
+      - 'tests/test_forensic*.py'
       - '.github/workflows/forensic-blue.yml'
 jobs:
   forensic-contract:
@@ -22,8 +22,9 @@ jobs:
         env:
           PYTHONPATH: src
         run: |
-          python -m unittest discover -s tests -p 'test_forensic_blue.py' -v
+          python -m unittest discover -s tests -p 'test_forensic*.py' -v
           python -m spiral_ln.forensic_benchmark --output forensic_benchmark.json
+          python -m spiral_ln.forensic_sparkrat > sparkrat_benchmark.json
   arena-regression:
     runs-on: ubuntu-latest
     steps:

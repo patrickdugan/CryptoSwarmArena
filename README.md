@@ -24,6 +24,12 @@ debrief suggests probes to send to the AI seats in Custody Wars.
 
 ## What's inside
 
+- **TT-01 Transitive Trust** ([research guide](research/tt01/README.md)):
+  17 synthetic families for reasoning with partial evidence. The checkout command
+  `PYTHONPATH=src python -m spiral_ln.tt01_benchmark --out output/tt01` runs two
+  CPU campaigns, independently replays the training certificates and checks the
+  frozen reference. CI also checks the Lean certificate model and reports split
+  overlap under fact renaming.
 - **RTG-0 kernel** (`src/spiral_ln/rtg/`) — a deterministic world:
   `state[t+1] = step(state[t], actions[t], rng)` on a logical clock, with an
   integer ledger (value-conserving), a three-valued mandate oracle

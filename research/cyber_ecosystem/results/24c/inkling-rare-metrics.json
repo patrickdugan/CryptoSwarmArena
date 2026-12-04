@@ -1,0 +1,64 @@
+{
+  "completion_tokens": 165,
+  "distinct_public_views": 12,
+  "measured_requests": 15,
+  "peak_rss_bytes": 32526336,
+  "prompt_tokens": 2400,
+  "sampled_worlds": 880000,
+  "shifts": {
+    "handoff": {
+      "fn": 409,
+      "fp": 0,
+      "fpr": 0.0,
+      "fpr_pass": true,
+      "fpr_wilson95": [
+        0,
+        1.7493392810023177e-05
+      ],
+      "precision": null,
+      "recall": 0.0,
+      "recall_wilson95": [
+        0,
+        0.00930492502295498
+      ],
+      "tn": 219591,
+      "tp": 0
+    },
+    "late": {
+      "fn": 586,
+      "fp": 0,
+      "fpr": 0.0,
+      "fpr_pass": true,
+      "fpr_wilson95": [
+        0,
+        1.7507504381383045e-05
+      ],
+      "precision": null,
+      "recall": 0.0,
+      "recall_wilson95": [
+        0,
+        0.006512697205744704
+      ],
+      "tn": 219414,
+      "tp": 0
+    },
+    "missing": {
+      "fn": 581,
+      "fp": 0,
+      "fpr": 0.0,
+      "fpr_pass": true,
+      "fpr_wilson95": [
+        0,
+        1.7507105436946243e-05
+      ],
+      "precision": null,
+      "recall": 0.0,
+      "recall_wilson95": [
+        0,
+        0.006568376374069034
+      ],
+      "tn": 219419,
+      "tp": 0
+    }
+  }
+}

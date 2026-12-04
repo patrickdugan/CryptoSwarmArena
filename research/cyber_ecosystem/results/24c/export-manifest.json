@@ -1,0 +1,14 @@
+{
+  "heldout_roots_checked": 10368,
+  "independently_replayed": 24576,
+  "inkling_rows": 0,
+  "peak_rss_bytes": 47308800,
+  "rows": 24576,
+  "schema": "GDK curate JSONL",
+  "source_sha256": "0e6b4a8c66c19daf55382476f2e4f0d78658134e8f95852437fee71e7fe5cc1a",
+  "split_collisions": 0,
+  "teacher": "simulator_bayesian",
+  "teacher_quality": "paired development Brier improved at equal cost in both primary families",
+  "train_seed": "d529cbf2ed8618fddb4d0734bc276c08fac6f897e630ecaffb8e6d9175a5bab5",
+  "unique_train_roots": 24576
+}

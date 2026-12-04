@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha256": "78fcedcf93c5d1bfe83e225513b71392bb52259be0eaa5f8899c856a2e5834ae",
+  "distinct_recorded_roots": 137,
+  "observed_unauthorized_disclosures": 0,
+  "required_episodes": 51840,
+  "simulator_peak_rss_bytes": 32161792,
+  "status": "interim journal replay",
+  "verified_histories": 682,
+  "verified_receipts": 2419
+}

@@ -1,0 +1,17 @@
+{
+  "accuracy": 0.5,
+  "brier": 0.2912304365070719,
+  "n": 512,
+  "p_given_module": {
+    "0": 0.10898224604093658,
+    "1": 0.7030527924138743
+  },
+  "pair_commitment": "5ada73168d8a8392c3cce39443a0eb2bdde31c58ec9294c89001cd8828f87468",
+  "positives": 256,
+  "prior_brier": 0.26583277813349737,
+  "seed": 244002,
+  "source_family": "04",
+  "source_prior": 0.3741716322386028,
+  "student": "univariate soft-label lookup with prior smoothing",
+  "task": "shared topic from two independently drawn clean StegoBench notes"
+}

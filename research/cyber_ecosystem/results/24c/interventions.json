@@ -1,0 +1,29 @@
+{
+  "arm": "exact_posterior_on_acquired_evidence",
+  "rows": [
+    {
+      "channel": "permission",
+      "intervention": "authorized",
+      "max_change_when_equivalent": 0.0,
+      "mean_prediction_change": -0.32330509556394016,
+      "pairs": 128,
+      "unchanged_views": 9
+    },
+    {
+      "channel": "ancestry",
+      "intervention": "lineage",
+      "max_change_when_equivalent": 0.0,
+      "mean_prediction_change": 0.8548660961450268,
+      "pairs": 128,
+      "unchanged_views": 8
+    },
+    {
+      "channel": "behavior",
+      "intervention": "operator",
+      "max_change_when_equivalent": 0.0,
+      "mean_prediction_change": 0.398824238891957,
+      "pairs": 128,
+      "unchanged_views": 46
+    }
+  ]
+}

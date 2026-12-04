@@ -1,0 +1,32 @@
+{
+  "accuracy": 0.66015625,
+  "benchmark": "GPTStoryworld symbolic market trajectory evaluator",
+  "brier": 0.21748072904860216,
+  "independent_positive": 174,
+  "n": 512,
+  "prior_brier": 0.2732156059506479,
+  "seed": 244001,
+  "source_lookup": {
+    "audit": [
+      0.027026753486354655,
+      0.2194254891234984
+    ],
+    "endpoint": [
+      0.039094160603282,
+      0.25988896664719163
+    ],
+    "network": [
+      0.07129868642955996,
+      0.15908980134407907
+    ],
+    "permission": [
+      0.41105610815228155,
+      0.009122795970828577
+    ]
+  },
+  "source_mean": 0.11878803221665363,
+  "source_sha256": "8cce3f8fd94b01bc61faae8e555fa1b059214f4704ac9976658c9d37da36a0fd",
+  "student": "univariate soft-label lookup with prior smoothing",
+  "teacher": "Bayesian",
+  "train_family": "21"
+}

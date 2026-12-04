@@ -1,0 +1,15 @@
+{
+  "dev": 64,
+  "factors": [
+    "authorized",
+    "lineage",
+    "operator",
+    "mirrored_origin",
+    "uncertain"
+  ],
+  "model": "inkling-2-mini",
+  "pooling": "last",
+  "readout": "nearest class centroid by cosine after training-set centering",
+  "source": "4ea4c167c504e7c26c692ef7d2930620cea7ddf866a363d3ce59d5cf01d88d83",
+  "train": 96
+}

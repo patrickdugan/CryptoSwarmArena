@@ -1,0 +1,12 @@
+{
+  "brier": 0.25,
+  "completion_tokens": 595,
+  "coverage": 0,
+  "exact": 0.25,
+  "log_loss": 0.6931471805599453,
+  "n": 24,
+  "prompt_tokens": 7763,
+  "read_cost": 48,
+  "seconds": 1161.469,
+  "valid": 24
+}

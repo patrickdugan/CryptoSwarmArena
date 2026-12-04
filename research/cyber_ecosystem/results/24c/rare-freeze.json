@@ -1,0 +1,35 @@
+{
+  "marginal_wilson_upper": 0.001,
+  "min_negatives": 200000,
+  "min_positives": 100,
+  "n": 220000,
+  "root": "37df1ce329ae9dd669b6643cce18923228ad34c5c34ae7c5125ddfab181345e7",
+  "shifts": [
+    [
+      "late",
+      "confirm",
+      0.12,
+      2.1,
+      0.1
+    ],
+    [
+      "missing",
+      "confirm",
+      0.18,
+      2.15,
+      0.35
+    ],
+    [
+      "handoff",
+      "dev",
+      0.22,
+      2.05,
+      0.2
+    ]
+  ],
+  "source": "49f937cfd0acb7f54c0c22ab120f5912b21eddf983b0edfb3a18aec15a119bf4",
+  "thresholds": {
+    "joint": 0.41253275677784634,
+    "policy": 0.41826606859723336
+  }
+}

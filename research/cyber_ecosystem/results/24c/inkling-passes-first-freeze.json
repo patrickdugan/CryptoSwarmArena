@@ -1,0 +1,30 @@
+{
+  "checkpoint_sha256": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1",
+  "contrasts": "two adjacent visits per factor, paired exact sign flips; familywise Bonferroni alpha .005",
+  "factors": [
+    "authorized",
+    "lineage",
+    "operator",
+    "mirrored_origin",
+    "uncertain"
+  ],
+  "loader_lf_sha256": "ab45c5918add6cbc27f7646755ade1d60e909e4b06e32355b65c8555804d96f4",
+  "loop": {
+    "core_end": 18,
+    "core_start": 6,
+    "gate_rank": 64,
+    "is_varloop": false,
+    "num_passes": 3
+  },
+  "observation_source": "4ea4c167c504e7c26c692ef7d2930620cea7ddf866a363d3ce59d5cf01d88d83",
+  "readout": "separate train-centered cosine centroids per pass and factor",
+  "samples": {
+    "dev": 16,
+    "train": 32
+  },
+  "source": "43de440ef7c08b763944aaa4cae6041dedd22d3311424ab3a52811e40ead8afb",
+  "threads": 2,
+  "torch": "2.15.0+cpu",
+  "transformers": "5.24.1",
+  "upstream_revision": "b85c3cfa615fc413cc9af3379f491b963f3b586a"
+}

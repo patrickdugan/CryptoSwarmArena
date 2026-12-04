@@ -1,0 +1,49 @@
+{
+  "admitted": {
+    "families": {
+      "01": 1024,
+      "02": 1024,
+      "03": 1024,
+      "04": 1024,
+      "05": 1024,
+      "06": 1024,
+      "07": 1024,
+      "08": 1024,
+      "09": 1024,
+      "10": 1024,
+      "11": 1024,
+      "12": 1024,
+      "13": 1024,
+      "14": 1024,
+      "15": 1024,
+      "16": 1024,
+      "17": 1024,
+      "18": 1024,
+      "19": 1024,
+      "20": 1024,
+      "21": 1024,
+      "22": 1024,
+      "23": 1024,
+      "24": 1024
+    },
+    "roots": 24576,
+    "rows": 24576
+  },
+  "inputs": [
+    {
+      "path": "ci_results\\export24c\\trajectories.jsonl",
+      "rows": 24576,
+      "sha256": "0e6b4a8c66c19daf55382476f2e4f0d78658134e8f95852437fee71e7fe5cc1a"
+    }
+  ],
+  "leakage_roots": 0,
+  "max_per_root": 1,
+  "outputs": {
+    "admitted.jsonl": "b7fa7ea2ef916729185bceffd988b1dd4824ff32ff1db1bf60b02c099bd3c26c",
+    "rejected.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "rejected": {},
+  "rights_review_pending": 0,
+  "schema": "datagoblin.hillclimb.curate.v1",
+  "training_ready": false
+}

@@ -24,6 +24,7 @@ debrief suggests probes to send to the AI seats in Custody Wars.
 
 ## What's inside
 
+- **TT-02 structural holdout** ([research report and reproduction commands](research/tt02/REPORT.md)) evaluates evidence acquisition and simulated review on 36 disjointly allocated semantic classes.
 - **TT-01 Transitive Trust** ([research guide](research/tt01/README.md)):
   17 synthetic families for reasoning with partial evidence. The checkout command
   `PYTHONPATH=src python -m spiral_ln.tt01_benchmark --out output/tt01` runs two

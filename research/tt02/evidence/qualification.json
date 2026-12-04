@@ -1,0 +1,54 @@
+{
+  "address_limit_bytes": 6442450944,
+  "allocation_sha256": "2408c049234067d9683de9d3a5f729066720650527cac26073b2930e6ed98d76",
+  "artifacts": {
+    "results.json": "b61c4ef8219f8c66f026274f5bfb2c5bd007a8de1996ee9962c80eccdce2e16b",
+    "split_audit.json": "e6228822f5c87a494ba8d47ded2ae3fd01aecc3e06ebde4dc107fd328b3894d4",
+    "training.jsonl.gz": "98eba053109a0b3bd2a991b2a8194ffb0de32bee71421d89644c7d0c66fec798"
+  },
+  "lineages": {
+    "distinct_input_target": 2392,
+    "duplicate_groups": 0,
+    "duplicate_rows": 0,
+    "rejected": 0,
+    "verified_episodes": 768,
+    "verified_steps": 2392
+  },
+  "model": null,
+  "peak_rss_kib_linux": 23304,
+  "policy_session_seconds": {
+    "adaptive": 0.18270857000209162,
+    "fixed": 0.28444535499852464,
+    "full": 0.20227763300079005,
+    "initial": 0.07819833200062476,
+    "latest_only": 0.2407304570025417,
+    "record_order": 0.22427728899776866,
+    "recurrent": 0.18013234400029887
+  },
+  "python": "3.12.14",
+  "schema": "tt02.qualification.v1",
+  "source_commit": "3d0fe4fa8cc693c88534f97d352715170e1ad445",
+  "source_files": {
+    "Certificate.lean": "617d0a855fc083c158f260aa457c3135d71f1dfbba11c54d4b7665eb2905bb42",
+    "PREREGISTRATION.md": "7442ff63e35c06214ffcb5eba46e35caa57db5d2337560440946e3dcebf8410e",
+    "audit.py": "8002d78a24a6516a0ec29a71418896c0a2e6357551f41c475e1d4b3fade9dca7",
+    "checker.py": "f0858884f22045c12c1bcaad9149f113caa7f6a4cc4c638e514b26e1fd7684f6",
+    "consume.py": "fb80a2332371b32a3c3f45f4a7aec2f8e26a6fb849fb01e46c7c7462aa0d645b",
+    "design.py": "54c4e8f760e70a65047910c95370a530a59933814b22f52b2a3a70c35ca9c350",
+    "environment.py": "79aa5fa591749da50a243f4394fc5f6253e547d486edb69e73fa86652f78bf50",
+    "interfaces.py": "e8dd39ddb073f5bdfd2485253c2abe45691b2c681c98382f2a1872b45cd0a20a",
+    "lineage.py": "2edea49a75269a0beae220c7eadebda419c59980dc1d4006a347294d32fbea6f",
+    "policies.py": "ed8b24254302dc8f471bff6867c08e6e7a11d6a6d5e00aef389ae1c54cc9ab91",
+    "qualify.py": "06d8b9040830d347856cec137434f11a75fcf9f15b77dfbf564f649d8db4d2e4",
+    "test_tt02.py": "d421b0ba69d505cb6fd7f7357b9e146027ca2fa508596b4e22da2677a48866f1",
+    "verify_lean.py": "08d68c2a0288bea90a0416aa9dbff12c0b99e3865f674fee57e3b2155d8c022a"
+  },
+  "source_sha256": "0d09b189e2ada670ca281e8618af940885663a29d15b02f52d99a3a532bd375d",
+  "split_exclusions": {
+    "confirmation": 384,
+    "development": 384
+  },
+  "symbolic_generated_tokens": 0,
+  "training_jsonl_sha256": "e9c395405c0b2218a4bface2a66ee329d34ccc20d624597f474f0aed58448522",
+  "wall_seconds": 2.9279006400000753
+}

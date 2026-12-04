@@ -1,0 +1,91 @@
+{
+  "confirmation_templates_matching_train_under_fact_renaming": 13,
+  "lean_verification": "separate_check_lean_receipt",
+  "memory_limit_bytes": 6442450944,
+  "model_evaluation": "not_run",
+  "python": "3.12.14",
+  "reference_commit": "bd362d69122fe1edade5373fb8af903bba873bea",
+  "reference_gzip_matches": true,
+  "reference_sha256": "e45aca37134c60c46178a7837d7c0911072e020afae4e53c81791390bd0592ce",
+  "runs": [
+    {
+      "elapsed_seconds": 5.3997870639999945,
+      "metrics_sha256": "847ecb272868758974ab7591b4e477e0065c1accd5631c3c5b3e374a0ab9b021",
+      "peak_rss_kib_linux": 52100,
+      "python_hash_seed": 0,
+      "run": 1,
+      "train_gzip_sha256": "4799d364103788cc9f3ed5fbd2a2f5af17d582a6e61e9d837dc1098a0556ea32",
+      "train_jsonl_sha256": "e68be146ab29ed7a7decf07bae8f3fc79605c09ca15469d19564d774c645fdbf",
+      "verification": {
+        "independently_checked_template_world_pairs": 8704,
+        "status": "PASS",
+        "train_receipts_by_family": {
+          "1": 3072,
+          "10": 3072,
+          "11": 3072,
+          "12": 3072,
+          "13": 3072,
+          "14": 3072,
+          "15": 3072,
+          "16": 3072,
+          "17": 3072,
+          "2": 3072,
+          "3": 3072,
+          "4": 3072,
+          "5": 3072,
+          "6": 3072,
+          "7": 3072,
+          "8": 3072,
+          "9": 3072
+        },
+        "verified_train_inspection_steps": 71569,
+        "verified_train_receipts": 52224
+      }
+    },
+    {
+      "elapsed_seconds": 5.003184671,
+      "metrics_sha256": "847ecb272868758974ab7591b4e477e0065c1accd5631c3c5b3e374a0ab9b021",
+      "peak_rss_kib_linux": 52140,
+      "python_hash_seed": 23,
+      "run": 2,
+      "train_gzip_sha256": "4799d364103788cc9f3ed5fbd2a2f5af17d582a6e61e9d837dc1098a0556ea32",
+      "train_jsonl_sha256": "e68be146ab29ed7a7decf07bae8f3fc79605c09ca15469d19564d774c645fdbf",
+      "verification": {
+        "independently_checked_template_world_pairs": 8704,
+        "status": "PASS",
+        "train_receipts_by_family": {
+          "1": 3072,
+          "10": 3072,
+          "11": 3072,
+          "12": 3072,
+          "13": 3072,
+          "14": 3072,
+          "15": 3072,
+          "16": 3072,
+          "17": 3072,
+          "2": 3072,
+          "3": 3072,
+          "4": 3072,
+          "5": 3072,
+          "6": 3072,
+          "7": 3072,
+          "8": 3072,
+          "9": 3072
+        },
+        "verified_train_inspection_steps": 71569,
+        "verified_train_receipts": 52224
+      }
+    }
+  ],
+  "schema": "tt01.qualification.v1",
+  "source_sha256": {
+    "audit_splits.py": "5f54293550a04b44f313a180d9fe6b52a8f7ded4311db92728e7d8d502bfa220",
+    "qualify.py": "8e55307b56677addc3bbcce315014c39140ac7064ac8b1cf315537a968ca9b34",
+    "tt01.py": "0a48a8b43426545ef4ab13c007972cc6d71c715bd4cdc0b9de139d2c4f045d2b",
+    "verify.py": "d1a4d9d590057a1ad2fc6249a05fe33d20cdbfcb1aa580125a41dfdbf49bebcc",
+    "verify_lean.py": "2e5c2b27dbfb5e16f6f7f76312b3432ea5f5e0686f4f6417424120a625cb80f6"
+  },
+  "split_audit_sha256": "7eea2af270455b4c5662bd390e1b2622020e107079cba551d0fd024de1fef828",
+  "status": "PASS",
+  "zlib": "1.3.2"
+}

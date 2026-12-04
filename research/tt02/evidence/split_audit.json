@@ -1,0 +1,2236 @@
+{
+  "allocation_sha256": "2408c049234067d9683de9d3a5f729066720650527cac26073b2930e6ed98d76",
+  "class_intersections": {
+    "development/confirmation": [],
+    "train/confirmation": [],
+    "train/development": []
+  },
+  "exhaustive_label_checks": 129024,
+  "manifest": [
+    {
+      "class": "1bb91e2db55e1d498ee5dfd49dab1e7fecccedd17326e28f1744dcb979c36f77",
+      "order": [
+        4,
+        2,
+        7,
+        0,
+        6,
+        5,
+        3,
+        1
+      ],
+      "rule_sha256": "562f55db6233e40f895da83fb8ae1d802b7c9fc1ad1b7b954f4a4a2408bbabd4",
+      "signature": [
+        8,
+        [
+          [
+            2,
+            28
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "quorum.v1-8-0-0"
+    },
+    {
+      "class": "1bb91e2db55e1d498ee5dfd49dab1e7fecccedd17326e28f1744dcb979c36f77",
+      "order": [
+        7,
+        5,
+        6,
+        4,
+        0,
+        1,
+        2,
+        3
+      ],
+      "rule_sha256": "0e2be08cdde5a9981e737565b526cd172bbeba9cda271e8e37a2dfeccc1ee63b",
+      "signature": [
+        8,
+        [
+          [
+            2,
+            28
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "quorum.v1-8-0-1"
+    },
+    {
+      "class": "a4605deb2fa812fb42f4a84593a8bf0fadc4e1c97907a59b82f523bdfcc8de60",
+      "order": [
+        6,
+        0,
+        1,
+        3,
+        4,
+        7,
+        2,
+        5
+      ],
+      "rule_sha256": "f1cd77c327f7859e52a76cc875d4664db20d09ceb1b0909078b3daa8fa4b7dc6",
+      "signature": [
+        8,
+        [
+          [
+            6,
+            28
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "quorum.v1-8-1-0"
+    },
+    {
+      "class": "a4605deb2fa812fb42f4a84593a8bf0fadc4e1c97907a59b82f523bdfcc8de60",
+      "order": [
+        7,
+        1,
+        6,
+        4,
+        0,
+        3,
+        2,
+        5
+      ],
+      "rule_sha256": "40969758bd88ccc06219cac968d1b9a5a28e4f5681b42a74522bfc3ec29bff12",
+      "signature": [
+        8,
+        [
+          [
+            6,
+            28
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "quorum.v1-8-1-1"
+    },
+    {
+      "class": "e457cabc670c2117a3f21674b1c88bac67def213a1c3880e2bb907271f249c15",
+      "order": [
+        7,
+        0,
+        1,
+        5,
+        3,
+        4,
+        6,
+        2
+      ],
+      "rule_sha256": "c587c174d478871aee7e257053c97ba46fde6de4e2a621f2d44045d1fc9471de",
+      "signature": [
+        8,
+        [
+          [
+            3,
+            56
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "quorum.v1-8-2-0"
+    },
+    {
+      "class": "e457cabc670c2117a3f21674b1c88bac67def213a1c3880e2bb907271f249c15",
+      "order": [
+        4,
+        3,
+        1,
+        7,
+        2,
+        5,
+        0,
+        6
+      ],
+      "rule_sha256": "423a788314ce3457cf251df74a8096346259b8f3b7f099a7ba0982728e9a6c9d",
+      "signature": [
+        8,
+        [
+          [
+            3,
+            56
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "quorum.v1-8-2-1"
+    },
+    {
+      "class": "d0cdee32235ad6024d707dc2ec6afc8c76860e30aca5e28b672b197e2d226cae",
+      "order": [
+        7,
+        4,
+        3,
+        1,
+        2,
+        5,
+        6,
+        0
+      ],
+      "rule_sha256": "8e8bb4efb6701a19d74dfb773e820a6ccb43930866f3c45070285c2be286b959",
+      "signature": [
+        8,
+        [
+          [
+            7,
+            8
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "quorum.v1-8-3-0"
+    },
+    {
+      "class": "d0cdee32235ad6024d707dc2ec6afc8c76860e30aca5e28b672b197e2d226cae",
+      "order": [
+        6,
+        3,
+        0,
+        5,
+        7,
+        2,
+        4,
+        1
+      ],
+      "rule_sha256": "aeb396860d798ae6e3862c72752db4001396275db8e09064cb6c0085b4134398",
+      "signature": [
+        8,
+        [
+          [
+            7,
+            8
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "quorum.v1-8-3-1"
+    },
+    {
+      "class": "6090a05a410b5e8010a7b6dc749a87ab8a566e1e11f69552ee71b0368f850dfe",
+      "order": [
+        4,
+        2,
+        6,
+        1,
+        7,
+        0,
+        3,
+        5
+      ],
+      "rule_sha256": "51d90d98bc5844ffbfb06f27c808fe08f0d2ab6ab24661c3d200a1b5732c121e",
+      "signature": [
+        8,
+        [
+          [
+            4,
+            70
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "quorum.v1-8-4-0"
+    },
+    {
+      "class": "6090a05a410b5e8010a7b6dc749a87ab8a566e1e11f69552ee71b0368f850dfe",
+      "order": [
+        0,
+        6,
+        3,
+        1,
+        7,
+        2,
+        5,
+        4
+      ],
+      "rule_sha256": "e56f31f1fc4a21499e5e066dba368500e74a1556ef71ab90e023140098a1871e",
+      "signature": [
+        8,
+        [
+          [
+            4,
+            70
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "quorum.v1-8-4-1"
+    },
+    {
+      "class": "e47173e30281af0d95ae4087d3ec78e28b84095cab8597b5a7ba3c84874777c5",
+      "order": [
+        0,
+        6,
+        1,
+        3,
+        4,
+        2,
+        7,
+        5
+      ],
+      "rule_sha256": "788ea2e6c27557e0e0d794589fe2619c907fd0bbe21b135f6ce2b1446b29d133",
+      "signature": [
+        8,
+        [
+          [
+            5,
+            56
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "quorum.v1-8-5-0"
+    },
+    {
+      "class": "e47173e30281af0d95ae4087d3ec78e28b84095cab8597b5a7ba3c84874777c5",
+      "order": [
+        2,
+        3,
+        6,
+        7,
+        4,
+        5,
+        0,
+        1
+      ],
+      "rule_sha256": "39067844e893ea89cd781818e04b439de9cb0f293a27006e0e465a2b6f65d494",
+      "signature": [
+        8,
+        [
+          [
+            5,
+            56
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "quorum.v1-8-5-1"
+    },
+    {
+      "class": "c59c409b5e69f4feb57642d9660a4277598b77ff2ab232f8126b2a93501e99bb",
+      "order": [
+        5,
+        4,
+        0,
+        3,
+        7,
+        6,
+        2,
+        1
+      ],
+      "rule_sha256": "123a8021edf636d0bd41ce5ced3e3697f15675ebb625579d106238c7590339a4",
+      "signature": [
+        8,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "reach.v1-8-0-0"
+    },
+    {
+      "class": "c59c409b5e69f4feb57642d9660a4277598b77ff2ab232f8126b2a93501e99bb",
+      "order": [
+        2,
+        6,
+        1,
+        4,
+        7,
+        3,
+        0,
+        5
+      ],
+      "rule_sha256": "b67e59012a4d77e23bc6cc372dce050949f7433b4a609efa0cf8ea1a15ff6887",
+      "signature": [
+        8,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "reach.v1-8-0-1"
+    },
+    {
+      "class": "e0e1d857b93e481b9ed2494652742fda50646c3498db9598c60439f36c77cd1c",
+      "order": [
+        1,
+        5,
+        2,
+        7,
+        0,
+        6,
+        3,
+        4
+      ],
+      "rule_sha256": "159aa07df66a608d51dd4ec4ad8ad8740a22727fb38eac0d24f8c441c98d451a",
+      "signature": [
+        8,
+        [
+          [
+            2,
+            1
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "reach.v1-8-1-0"
+    },
+    {
+      "class": "e0e1d857b93e481b9ed2494652742fda50646c3498db9598c60439f36c77cd1c",
+      "order": [
+        5,
+        6,
+        4,
+        3,
+        1,
+        7,
+        0,
+        2
+      ],
+      "rule_sha256": "e5e9571ca392bdb306cc32517bcee1e8e91efb6c6bc1867edd6c9e3fb4af3d2d",
+      "signature": [
+        8,
+        [
+          [
+            2,
+            1
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "reach.v1-8-1-1"
+    },
+    {
+      "class": "7d281c3d578570499643999c56581d506c62e51974a5b8b76ab47f1e02f21844",
+      "order": [
+        6,
+        1,
+        2,
+        4,
+        7,
+        0,
+        5,
+        3
+      ],
+      "rule_sha256": "c38909d370cfca03b390908876bcb1a9d7a0b3ad6652c821c79107a3d0f4ac7e",
+      "signature": [
+        8,
+        [
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "reach.v1-8-2-0"
+    },
+    {
+      "class": "7d281c3d578570499643999c56581d506c62e51974a5b8b76ab47f1e02f21844",
+      "order": [
+        4,
+        1,
+        3,
+        0,
+        6,
+        5,
+        2,
+        7
+      ],
+      "rule_sha256": "df55701b21165eb39c211522fea4bbd69587c84d57a2e090f056c9067563267f",
+      "signature": [
+        8,
+        [
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "reach.v1-8-2-1"
+    },
+    {
+      "class": "fadf0e28eaae6fbf3690cd188cc76a70057ddb30386638f97d58e0c9d6b940a6",
+      "order": [
+        3,
+        4,
+        0,
+        1,
+        7,
+        6,
+        2,
+        5
+      ],
+      "rule_sha256": "07d7fd20a1fff4b8dd8d2c15d5252f25a075df30fbfe7884007a4b78ec5443d4",
+      "signature": [
+        8,
+        [
+          [
+            1,
+            2
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "reach.v1-8-3-0"
+    },
+    {
+      "class": "fadf0e28eaae6fbf3690cd188cc76a70057ddb30386638f97d58e0c9d6b940a6",
+      "order": [
+        3,
+        0,
+        6,
+        1,
+        4,
+        5,
+        7,
+        2
+      ],
+      "rule_sha256": "37960fc859b3d533796423fdb67a1a0b2e77ec7c6c4f9ce81624e3e5dbbed9b0",
+      "signature": [
+        8,
+        [
+          [
+            1,
+            2
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "reach.v1-8-3-1"
+    },
+    {
+      "class": "5a86ab58d02fa94641516d4bf4d86341592e4d3c9aafae2aef42fdb6ef2557a7",
+      "order": [
+        4,
+        7,
+        3,
+        2,
+        6,
+        5,
+        1,
+        0
+      ],
+      "rule_sha256": "a8299a0cb05a3113a3d885dcd295d167c23e547ee767bd5244607a4705f4009c",
+      "signature": [
+        8,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "reach.v1-8-4-0"
+    },
+    {
+      "class": "5a86ab58d02fa94641516d4bf4d86341592e4d3c9aafae2aef42fdb6ef2557a7",
+      "order": [
+        1,
+        6,
+        5,
+        2,
+        3,
+        7,
+        0,
+        4
+      ],
+      "rule_sha256": "c1c9ec9382a24bfdd86d7061da886a9d87bb02a71e48b87f8004a654bd53978c",
+      "signature": [
+        8,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "reach.v1-8-4-1"
+    },
+    {
+      "class": "f93a78e6576e6d097eca2560199073efb4dc30be856155973203943fb84d8c20",
+      "order": [
+        2,
+        4,
+        1,
+        0,
+        5,
+        7,
+        3,
+        6
+      ],
+      "rule_sha256": "bd3c880c53deba7876b9fcbb58c82883e950685ee888a089dd1a527c6c40843c",
+      "signature": [
+        8,
+        [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "reach.v1-8-5-0"
+    },
+    {
+      "class": "f93a78e6576e6d097eca2560199073efb4dc30be856155973203943fb84d8c20",
+      "order": [
+        7,
+        5,
+        2,
+        0,
+        4,
+        1,
+        6,
+        3
+      ],
+      "rule_sha256": "47fbea5527ab1ce9427d5e9afba740b5f9cb5bba4d72af683da7c10b1afabc61",
+      "signature": [
+        8,
+        [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "reach.v1-8-5-1"
+    },
+    {
+      "class": "12d5c689ddeb56efa77da30f30ab6c021ca2a24281d8e1f31ff01d3386c07de6",
+      "order": [
+        4,
+        7,
+        9,
+        0,
+        1,
+        2,
+        8,
+        3,
+        6,
+        5
+      ],
+      "rule_sha256": "d142d9829723983734ab8362143f70e6a9addf2431c1714f57239aa478136b67",
+      "signature": [
+        10,
+        [
+          [
+            2,
+            45
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "quorum.v1-10-0-0"
+    },
+    {
+      "class": "12d5c689ddeb56efa77da30f30ab6c021ca2a24281d8e1f31ff01d3386c07de6",
+      "order": [
+        2,
+        9,
+        1,
+        8,
+        7,
+        5,
+        6,
+        0,
+        4,
+        3
+      ],
+      "rule_sha256": "7e10641338887c5198b841052987fa12aa3bb032cc653cf051f15303436bec1a",
+      "signature": [
+        10,
+        [
+          [
+            2,
+            45
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "quorum.v1-10-0-1"
+    },
+    {
+      "class": "d07ec3f7deb6bc4ee434e8ba52f763502c7b688f6b33bcc57af4ae9f2d506f36",
+      "order": [
+        8,
+        4,
+        5,
+        6,
+        7,
+        1,
+        9,
+        0,
+        3,
+        2
+      ],
+      "rule_sha256": "e48520ebe02eaa98b8205f0c64ec86339dba5f5da92db580fa12addb91ba33c8",
+      "signature": [
+        10,
+        [
+          [
+            8,
+            45
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "quorum.v1-10-1-0"
+    },
+    {
+      "class": "d07ec3f7deb6bc4ee434e8ba52f763502c7b688f6b33bcc57af4ae9f2d506f36",
+      "order": [
+        4,
+        5,
+        8,
+        2,
+        6,
+        3,
+        0,
+        1,
+        7,
+        9
+      ],
+      "rule_sha256": "ac5d632011bde58f7ee17b193c9c3232faef8509e5930456d8572c09fafb9b63",
+      "signature": [
+        10,
+        [
+          [
+            8,
+            45
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "quorum.v1-10-1-1"
+    },
+    {
+      "class": "f5b6c527e3f5538a96ac24b728b7eca4bd08e95e264f5c471726561df7360cdb",
+      "order": [
+        4,
+        0,
+        6,
+        7,
+        5,
+        1,
+        2,
+        8,
+        3,
+        9
+      ],
+      "rule_sha256": "dfdf605d8926d2c0846a59a7d69e48d98e2c396702a720cb775bb7ea576fcc61",
+      "signature": [
+        10,
+        [
+          [
+            3,
+            120
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "quorum.v1-10-2-0"
+    },
+    {
+      "class": "f5b6c527e3f5538a96ac24b728b7eca4bd08e95e264f5c471726561df7360cdb",
+      "order": [
+        7,
+        8,
+        2,
+        1,
+        6,
+        9,
+        5,
+        4,
+        0,
+        3
+      ],
+      "rule_sha256": "de35fce06289fe58703907f0332ce91d1e65b0d1d517ed5d1f2be3e9c1ebe4af",
+      "signature": [
+        10,
+        [
+          [
+            3,
+            120
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "quorum.v1-10-2-1"
+    },
+    {
+      "class": "b7ae62586987184d0f8d239841c012b637fed1b5d569d16646a46f147fbc624a",
+      "order": [
+        4,
+        2,
+        3,
+        5,
+        9,
+        8,
+        7,
+        6,
+        0,
+        1
+      ],
+      "rule_sha256": "8eeb40f6b4c427fc66b000a4f59e9e5d909103d6099d24d862850ed9d5498297",
+      "signature": [
+        10,
+        [
+          [
+            9,
+            10
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "quorum.v1-10-3-0"
+    },
+    {
+      "class": "b7ae62586987184d0f8d239841c012b637fed1b5d569d16646a46f147fbc624a",
+      "order": [
+        9,
+        8,
+        5,
+        3,
+        0,
+        2,
+        1,
+        7,
+        4,
+        6
+      ],
+      "rule_sha256": "0dd3cea6a0fcd637ba948ad94685b716d494f40e3c986a56280bdbcfd72c0b82",
+      "signature": [
+        10,
+        [
+          [
+            9,
+            10
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "quorum.v1-10-3-1"
+    },
+    {
+      "class": "c1c10eecde8000841831639cb4a28a50e2413a3b579f61487b725936d09b93df",
+      "order": [
+        4,
+        7,
+        9,
+        3,
+        5,
+        1,
+        2,
+        6,
+        0,
+        8
+      ],
+      "rule_sha256": "2bf54bfcba9ed2e483d1a567c6b5fa7440b615623d7e9023f4a0b6ac49085755",
+      "signature": [
+        10,
+        [
+          [
+            4,
+            210
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "quorum.v1-10-4-0"
+    },
+    {
+      "class": "c1c10eecde8000841831639cb4a28a50e2413a3b579f61487b725936d09b93df",
+      "order": [
+        9,
+        2,
+        1,
+        8,
+        4,
+        7,
+        0,
+        3,
+        6,
+        5
+      ],
+      "rule_sha256": "ab3757c630f3a3d781bd6c611156253832c5ffd32a745213006e02efdeb07aac",
+      "signature": [
+        10,
+        [
+          [
+            4,
+            210
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "quorum.v1-10-4-1"
+    },
+    {
+      "class": "a8d46de83c62cc90fe0b16b96d33e9a112c603898cd9ebfa40c15e744555b35c",
+      "order": [
+        7,
+        3,
+        4,
+        0,
+        5,
+        8,
+        1,
+        6,
+        2,
+        9
+      ],
+      "rule_sha256": "6745eccb4b30c59f77cc94d8d84132b14bb6ec28b5f017e08562fcfb0108f6ba",
+      "signature": [
+        10,
+        [
+          [
+            7,
+            120
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "quorum.v1-10-5-0"
+    },
+    {
+      "class": "a8d46de83c62cc90fe0b16b96d33e9a112c603898cd9ebfa40c15e744555b35c",
+      "order": [
+        3,
+        0,
+        9,
+        6,
+        7,
+        2,
+        5,
+        1,
+        8,
+        4
+      ],
+      "rule_sha256": "ac5fcdde9b5643c3b4085b67cc7514580244a623c83f298da93feca9739348d8",
+      "signature": [
+        10,
+        [
+          [
+            7,
+            120
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "quorum.v1-10-5-1"
+    },
+    {
+      "class": "0716b1a659b8221f0e510e0f27c80e4fd6c9f1ea755ada14a60d5a19377683f7",
+      "order": [
+        9,
+        1,
+        3,
+        4,
+        0,
+        5,
+        7,
+        2,
+        8,
+        6
+      ],
+      "rule_sha256": "b0c00dff68c9cfefcd98749b92c6b065bdbbe20deecdb9458c6835d71e4c0657",
+      "signature": [
+        10,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "reach.v1-10-0-0"
+    },
+    {
+      "class": "0716b1a659b8221f0e510e0f27c80e4fd6c9f1ea755ada14a60d5a19377683f7",
+      "order": [
+        1,
+        7,
+        0,
+        3,
+        8,
+        6,
+        4,
+        9,
+        2,
+        5
+      ],
+      "rule_sha256": "313440c2e9aacdff0a4be17ebaa80857b20fbbd5978ff4ab81e7e86d471e05f0",
+      "signature": [
+        10,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "reach.v1-10-0-1"
+    },
+    {
+      "class": "4d19a810d09954506368becbcb36f9cd45cf22426bfb9ee4c78ffab3302871ca",
+      "order": [
+        5,
+        1,
+        6,
+        2,
+        9,
+        4,
+        7,
+        3,
+        0,
+        8
+      ],
+      "rule_sha256": "985b2c3142fc6ef88d800bdd5f60f4c9510c87f77ba6ef8bce242532986f930c",
+      "signature": [
+        10,
+        [
+          [
+            2,
+            1
+          ],
+          [
+            8,
+            1
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "reach.v1-10-1-0"
+    },
+    {
+      "class": "4d19a810d09954506368becbcb36f9cd45cf22426bfb9ee4c78ffab3302871ca",
+      "order": [
+        4,
+        8,
+        3,
+        9,
+        7,
+        0,
+        1,
+        2,
+        6,
+        5
+      ],
+      "rule_sha256": "b120d87adf821d1c34c2af7ba1f1a68d0702f0b3714e425655077c1ff27be5d6",
+      "signature": [
+        10,
+        [
+          [
+            2,
+            1
+          ],
+          [
+            8,
+            1
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "reach.v1-10-1-1"
+    },
+    {
+      "class": "1984befab7a06f59b8ac2a24778849687b18d954dc8f3038d570e01468880682",
+      "order": [
+        4,
+        9,
+        6,
+        2,
+        0,
+        7,
+        5,
+        1,
+        3,
+        8
+      ],
+      "rule_sha256": "d40b1a7fb5cc2f39ca7f438460c99ca9f67415d140f689c7f45431a56b3bc759",
+      "signature": [
+        10,
+        [
+          [
+            3,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "reach.v1-10-2-0"
+    },
+    {
+      "class": "1984befab7a06f59b8ac2a24778849687b18d954dc8f3038d570e01468880682",
+      "order": [
+        7,
+        8,
+        3,
+        0,
+        6,
+        4,
+        1,
+        2,
+        9,
+        5
+      ],
+      "rule_sha256": "57a9f5df9e444e10e8dea44fc5cf7ad1b4bbf9ead6ff8065bbedeee2ca6307c6",
+      "signature": [
+        10,
+        [
+          [
+            3,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "reach.v1-10-2-1"
+    },
+    {
+      "class": "825d521f4b97774f8ba7d633974cbe406f3f4a2701f0c734e0773a607cd07a6c",
+      "order": [
+        8,
+        0,
+        6,
+        2,
+        7,
+        9,
+        5,
+        4,
+        1,
+        3
+      ],
+      "rule_sha256": "df9623013dcb696c221b202943cc81fb44a06e5e76f557989347204f2bc81c00",
+      "signature": [
+        10,
+        [
+          [
+            1,
+            2
+          ],
+          [
+            8,
+            1
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "reach.v1-10-3-0"
+    },
+    {
+      "class": "825d521f4b97774f8ba7d633974cbe406f3f4a2701f0c734e0773a607cd07a6c",
+      "order": [
+        9,
+        4,
+        7,
+        2,
+        1,
+        3,
+        5,
+        8,
+        0,
+        6
+      ],
+      "rule_sha256": "3af53d908d6c81c9cfd201aa96f7ddf7eb786308a0c877900167de4fa9fdfc17",
+      "signature": [
+        10,
+        [
+          [
+            1,
+            2
+          ],
+          [
+            8,
+            1
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "reach.v1-10-3-1"
+    },
+    {
+      "class": "09db849ed9daae58fabd704a7ba7d8219ffc9f446f90038faebae5004313bfa4",
+      "order": [
+        5,
+        0,
+        1,
+        8,
+        4,
+        9,
+        6,
+        3,
+        2,
+        7
+      ],
+      "rule_sha256": "88a205c9268ee5ec8a29599d014aafb2f5717c98eccb8c698ad4dc57298efa35",
+      "signature": [
+        10,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "reach.v1-10-4-0"
+    },
+    {
+      "class": "09db849ed9daae58fabd704a7ba7d8219ffc9f446f90038faebae5004313bfa4",
+      "order": [
+        7,
+        8,
+        9,
+        1,
+        4,
+        5,
+        3,
+        0,
+        2,
+        6
+      ],
+      "rule_sha256": "dbc695fc363be123310319f1f1f93834c0508d0172a464c65ec71b6c1156494b",
+      "signature": [
+        10,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "reach.v1-10-4-1"
+    },
+    {
+      "class": "f3c06c3dffd90c6ea3bb189e5df620987f4ff8b1db2b33e31442c236f16ac62c",
+      "order": [
+        4,
+        7,
+        6,
+        1,
+        3,
+        2,
+        5,
+        0,
+        8,
+        9
+      ],
+      "rule_sha256": "26cdf92d55370edea6c9c1798c41377134bc20aa4834e0f71789ad47bade4730",
+      "signature": [
+        10,
+        [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "reach.v1-10-5-0"
+    },
+    {
+      "class": "f3c06c3dffd90c6ea3bb189e5df620987f4ff8b1db2b33e31442c236f16ac62c",
+      "order": [
+        9,
+        5,
+        6,
+        3,
+        1,
+        0,
+        4,
+        2,
+        7,
+        8
+      ],
+      "rule_sha256": "67f3c84550958d6a647f39a5310081f989ae217950c631e4f8fae1e45c49c2a4",
+      "signature": [
+        10,
+        [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "reach.v1-10-5-1"
+    },
+    {
+      "class": "f1f79ad83363a997a8a0ae5f1a913ddad29bbd8f5069cd037833b96d689239de",
+      "order": [
+        0,
+        7,
+        9,
+        5,
+        10,
+        1,
+        2,
+        3,
+        6,
+        11,
+        8,
+        4
+      ],
+      "rule_sha256": "684a735dd9cb9c62cdda3a32d924f164749a6c4b9e2463fe144805ab6ade25e2",
+      "signature": [
+        12,
+        [
+          [
+            2,
+            66
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "quorum.v1-12-0-0"
+    },
+    {
+      "class": "f1f79ad83363a997a8a0ae5f1a913ddad29bbd8f5069cd037833b96d689239de",
+      "order": [
+        3,
+        10,
+        9,
+        5,
+        7,
+        6,
+        1,
+        0,
+        4,
+        2,
+        8,
+        11
+      ],
+      "rule_sha256": "0b4ff456ea2b270eb53613e1ae169199ba0458c87c5391c9b3e07d5f07920769",
+      "signature": [
+        12,
+        [
+          [
+            2,
+            66
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "quorum.v1-12-0-1"
+    },
+    {
+      "class": "dfca8cda36a57dfec7ed21d4d5602b46096d03a7a32129abe3dfec1a9f47f67f",
+      "order": [
+        5,
+        6,
+        8,
+        4,
+        1,
+        11,
+        2,
+        9,
+        7,
+        10,
+        0,
+        3
+      ],
+      "rule_sha256": "1fbffcbb98bfa5418a384a1ae99ba51fafd7102a5c44ee3c751781b21d3517db",
+      "signature": [
+        12,
+        [
+          [
+            10,
+            66
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "quorum.v1-12-1-0"
+    },
+    {
+      "class": "dfca8cda36a57dfec7ed21d4d5602b46096d03a7a32129abe3dfec1a9f47f67f",
+      "order": [
+        5,
+        2,
+        4,
+        7,
+        0,
+        1,
+        11,
+        8,
+        9,
+        6,
+        10,
+        3
+      ],
+      "rule_sha256": "ff6014bb3a3e246733ebf4be246e66c606a7e9870fb0d4c029d317ba48db6b2c",
+      "signature": [
+        12,
+        [
+          [
+            10,
+            66
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "quorum.v1-12-1-1"
+    },
+    {
+      "class": "2884914f42717da85cd3f2d8175f17a0748edaa6f453ca8f465ec3c126de6f35",
+      "order": [
+        9,
+        6,
+        5,
+        4,
+        2,
+        10,
+        8,
+        3,
+        7,
+        1,
+        11,
+        0
+      ],
+      "rule_sha256": "117c1f28ce3053616a7d3a2012f4b0ecdf22c2d705c161f68449f497efe4486f",
+      "signature": [
+        12,
+        [
+          [
+            3,
+            220
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "quorum.v1-12-2-0"
+    },
+    {
+      "class": "2884914f42717da85cd3f2d8175f17a0748edaa6f453ca8f465ec3c126de6f35",
+      "order": [
+        10,
+        8,
+        3,
+        9,
+        6,
+        5,
+        4,
+        7,
+        2,
+        11,
+        1,
+        0
+      ],
+      "rule_sha256": "93fa216e7b102d00a3ffd48c4994ec3976fb61202a02799de4d6bbefcb733949",
+      "signature": [
+        12,
+        [
+          [
+            3,
+            220
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "quorum.v1-12-2-1"
+    },
+    {
+      "class": "406f507899fec973cbfe269e8ab4f482134f86d9c6301fa55e2a87cbd34f2ac2",
+      "order": [
+        10,
+        5,
+        0,
+        4,
+        9,
+        8,
+        7,
+        1,
+        3,
+        6,
+        2,
+        11
+      ],
+      "rule_sha256": "839ebb164b34cd40f899ebf6edb8783b6933f111a7127710c59397de89e55e21",
+      "signature": [
+        12,
+        [
+          [
+            11,
+            12
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "quorum.v1-12-3-0"
+    },
+    {
+      "class": "406f507899fec973cbfe269e8ab4f482134f86d9c6301fa55e2a87cbd34f2ac2",
+      "order": [
+        6,
+        4,
+        10,
+        1,
+        7,
+        8,
+        3,
+        11,
+        5,
+        0,
+        2,
+        9
+      ],
+      "rule_sha256": "2b485a97bb1de9830841cdba20368bbb9eb13b5a047a613fa7db0109f4b79e3e",
+      "signature": [
+        12,
+        [
+          [
+            11,
+            12
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "quorum.v1-12-3-1"
+    },
+    {
+      "class": "23f33f18313534ad483d85aae2c7b72ad754ef6bb40d143424be1a111227b8ae",
+      "order": [
+        9,
+        1,
+        3,
+        10,
+        2,
+        6,
+        8,
+        5,
+        11,
+        7,
+        4,
+        0
+      ],
+      "rule_sha256": "70b07ad0bcb066d44189eb3acb71420872b7c72b8be0e1c809d9ada7afd1c28d",
+      "signature": [
+        12,
+        [
+          [
+            4,
+            495
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "quorum.v1-12-4-0"
+    },
+    {
+      "class": "23f33f18313534ad483d85aae2c7b72ad754ef6bb40d143424be1a111227b8ae",
+      "order": [
+        4,
+        11,
+        2,
+        7,
+        0,
+        3,
+        9,
+        1,
+        8,
+        6,
+        10,
+        5
+      ],
+      "rule_sha256": "2854ba665299bd16e91d12ca6757d38f39f6a881a28e20ba5d6841e0346fa46e",
+      "signature": [
+        12,
+        [
+          [
+            4,
+            495
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "quorum.v1-12-4-1"
+    },
+    {
+      "class": "80b50de8108efe844e36f815b372a7ab2f353f4192e56cc37df148e1a30b1105",
+      "order": [
+        2,
+        4,
+        7,
+        11,
+        1,
+        8,
+        0,
+        3,
+        6,
+        5,
+        10,
+        9
+      ],
+      "rule_sha256": "2c732f6b16418538a4e1fc9f58f40ef2e2639a3a2ac818305a2a31ff7610d695",
+      "signature": [
+        12,
+        [
+          [
+            9,
+            220
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "quorum.v1-12-5-0"
+    },
+    {
+      "class": "80b50de8108efe844e36f815b372a7ab2f353f4192e56cc37df148e1a30b1105",
+      "order": [
+        5,
+        9,
+        2,
+        4,
+        7,
+        1,
+        11,
+        0,
+        8,
+        6,
+        3,
+        10
+      ],
+      "rule_sha256": "e5b6ac11a81d43895b13f737babfad38afea226a8952180effc94ca38a9beec3",
+      "signature": [
+        12,
+        [
+          [
+            9,
+            220
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "quorum.v1-12-5-1"
+    },
+    {
+      "class": "fe8fc84f2e619e0e3f92d985c5895525a2d1b2ef13bdb4dc54348ec912cafb77",
+      "order": [
+        2,
+        9,
+        7,
+        8,
+        6,
+        1,
+        0,
+        3,
+        11,
+        10,
+        4,
+        5
+      ],
+      "rule_sha256": "a5e33801120b143dc285947a28bae82330fdfb9b06dbb206c495348efaeae8f8",
+      "signature": [
+        12,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            11,
+            1
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "reach.v1-12-0-0"
+    },
+    {
+      "class": "fe8fc84f2e619e0e3f92d985c5895525a2d1b2ef13bdb4dc54348ec912cafb77",
+      "order": [
+        0,
+        5,
+        1,
+        4,
+        8,
+        11,
+        9,
+        6,
+        7,
+        3,
+        2,
+        10
+      ],
+      "rule_sha256": "ff72f93e2d00177c54d928cafb5350c0672509866977fc5ad6a065dc6d67a8cf",
+      "signature": [
+        12,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            11,
+            1
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "reach.v1-12-0-1"
+    },
+    {
+      "class": "17cef36dbd8822529513eb1d43beb55f1eb3e39354c4d44e52656ad8b84d2b35",
+      "order": [
+        3,
+        5,
+        6,
+        9,
+        8,
+        0,
+        11,
+        4,
+        7,
+        1,
+        2,
+        10
+      ],
+      "rule_sha256": "bca332b9ca889843ad43b5a7bb6d734ab6cc466c603da9dafb69c2a25e267715",
+      "signature": [
+        12,
+        [
+          [
+            2,
+            1
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "reach.v1-12-1-0"
+    },
+    {
+      "class": "17cef36dbd8822529513eb1d43beb55f1eb3e39354c4d44e52656ad8b84d2b35",
+      "order": [
+        5,
+        11,
+        7,
+        2,
+        4,
+        10,
+        6,
+        9,
+        3,
+        1,
+        8,
+        0
+      ],
+      "rule_sha256": "09d576d338ce4ff2a7cf19cd97a096deb8e8ebcafe3996bdd085bf8ed948f611",
+      "signature": [
+        12,
+        [
+          [
+            2,
+            1
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      ],
+      "split": "train",
+      "template": "reach.v1-12-1-1"
+    },
+    {
+      "class": "3f5528c0eb3945c8bc99f60d8d096388dd321fe3ad8a2921a1afdc4877571a69",
+      "order": [
+        1,
+        2,
+        7,
+        10,
+        9,
+        4,
+        6,
+        11,
+        0,
+        8,
+        3,
+        5
+      ],
+      "rule_sha256": "bb98c238c6e0b4d61ff389ab800f6dc7840bf962797e9a036dec65626a313d0c",
+      "signature": [
+        12,
+        [
+          [
+            3,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "reach.v1-12-2-0"
+    },
+    {
+      "class": "3f5528c0eb3945c8bc99f60d8d096388dd321fe3ad8a2921a1afdc4877571a69",
+      "order": [
+        8,
+        6,
+        5,
+        10,
+        9,
+        3,
+        0,
+        1,
+        11,
+        7,
+        2,
+        4
+      ],
+      "rule_sha256": "3a5c2555f7093eef405ce667db9c437fc8b7c1625f26002fa6958a6b85d95cb6",
+      "signature": [
+        12,
+        [
+          [
+            3,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "reach.v1-12-2-1"
+    },
+    {
+      "class": "1386e0ec11500e664689b9c7b763f67fc12ac28903c1b65aedaef22b516288c7",
+      "order": [
+        1,
+        2,
+        4,
+        8,
+        7,
+        11,
+        0,
+        9,
+        3,
+        5,
+        6,
+        10
+      ],
+      "rule_sha256": "8d58ebc0b6436c64af78415c9366be01eed075a1869cdf1e10f707718e2bda7c",
+      "signature": [
+        12,
+        [
+          [
+            1,
+            2
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "reach.v1-12-3-0"
+    },
+    {
+      "class": "1386e0ec11500e664689b9c7b763f67fc12ac28903c1b65aedaef22b516288c7",
+      "order": [
+        8,
+        7,
+        10,
+        11,
+        1,
+        3,
+        6,
+        5,
+        4,
+        2,
+        0,
+        9
+      ],
+      "rule_sha256": "eb977431ddcd28979d02b2085a3790d5a00163be0158463b31fa3fb6ed1b1e0a",
+      "signature": [
+        12,
+        [
+          [
+            1,
+            2
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      ],
+      "split": "development",
+      "template": "reach.v1-12-3-1"
+    },
+    {
+      "class": "de7c242ad54f05bf7b99bcf6186c3782bbfc67bc677f77c545946619bc40663f",
+      "order": [
+        5,
+        6,
+        1,
+        0,
+        9,
+        8,
+        3,
+        11,
+        4,
+        10,
+        2,
+        7
+      ],
+      "rule_sha256": "5c89200ad8b65642e803e6a664c831155c131320ccb3f31d294a5b985ccc99ce",
+      "signature": [
+        12,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "reach.v1-12-4-0"
+    },
+    {
+      "class": "de7c242ad54f05bf7b99bcf6186c3782bbfc67bc677f77c545946619bc40663f",
+      "order": [
+        8,
+        3,
+        6,
+        0,
+        11,
+        4,
+        1,
+        7,
+        5,
+        2,
+        9,
+        10
+      ],
+      "rule_sha256": "40ac14abbe01f7a8d224e073ffffbdc325166ab2bbaf9bba73abf7d715ce2db8",
+      "signature": [
+        12,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "reach.v1-12-4-1"
+    },
+    {
+      "class": "bdaebe665595d210ff5ebfd0e7814af2d5a43711701f1c3f9855ac6477d556ea",
+      "order": [
+        3,
+        9,
+        11,
+        6,
+        4,
+        0,
+        8,
+        5,
+        7,
+        10,
+        2,
+        1
+      ],
+      "rule_sha256": "811a3e9c3abd484e64cac69f05d5dad8a0d97d708caf2ff607af18137646990b",
+      "signature": [
+        12,
+        [
+          [
+            2,
+            2
+          ],
+          [
+            8,
+            1
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "reach.v1-12-5-0"
+    },
+    {
+      "class": "bdaebe665595d210ff5ebfd0e7814af2d5a43711701f1c3f9855ac6477d556ea",
+      "order": [
+        5,
+        10,
+        6,
+        2,
+        9,
+        11,
+        0,
+        4,
+        7,
+        8,
+        3,
+        1
+      ],
+      "rule_sha256": "0455a605b52e42557a89c7b670740dc96e22e9ba82fb70343f333b5cf6cc5c7f",
+      "signature": [
+        12,
+        [
+          [
+            2,
+            2
+          ],
+          [
+            8,
+            1
+          ]
+        ]
+      ],
+      "split": "confirmation",
+      "template": "reach.v1-12-5-1"
+    }
+  ],
+  "splits": {
+    "confirmation": {
+      "initial_by_padding": {
+        "duplicate_groups": 2,
+        "kish": 380.0412371134021,
+        "max": 2,
+        "repetitions": 2,
+        "unique": 382
+      },
+      "initial_evidence": {
+        "duplicate_groups": 191,
+        "kish": 190.02061855670104,
+        "max": 4,
+        "repetitions": 193,
+        "unique": 191
+      },
+      "model_visible_initial": {
+        "duplicate_groups": 0,
+        "kish": 384.0,
+        "max": 1,
+        "repetitions": 0,
+        "unique": 384
+      },
+      "structure": {
+        "duplicate_groups": 12,
+        "kish": 12.0,
+        "max": 32,
+        "repetitions": 372,
+        "unique": 12
+      },
+      "template_world": {
+        "duplicate_groups": 192,
+        "kish": 192.0,
+        "max": 2,
+        "repetitions": 192,
+        "unique": 192
+      }
+    },
+    "development": {
+      "initial_by_padding": {
+        "duplicate_groups": 6,
+        "kish": 372.3636363636364,
+        "max": 2,
+        "repetitions": 6,
+        "unique": 378
+      },
+      "initial_evidence": {
+        "duplicate_groups": 189,
+        "kish": 186.1818181818182,
+        "max": 4,
+        "repetitions": 195,
+        "unique": 189
+      },
+      "model_visible_initial": {
+        "duplicate_groups": 0,
+        "kish": 384.0,
+        "max": 1,
+        "repetitions": 0,
+        "unique": 384
+      },
+      "structure": {
+        "duplicate_groups": 12,
+        "kish": 12.0,
+        "max": 32,
+        "repetitions": 372,
+        "unique": 12
+      },
+      "template_world": {
+        "duplicate_groups": 190,
+        "kish": 188.08163265306123,
+        "max": 4,
+        "repetitions": 194,
+        "unique": 190
+      }
+    },
+    "train": {
+      "initial_by_padding": {
+        "duplicate_groups": 30,
+        "kish": 698.8436018957347,
+        "max": 3,
+        "repetitions": 34,
+        "unique": 734
+      },
+      "initial_evidence": {
+        "duplicate_groups": 367,
+        "kish": 349.4218009478673,
+        "max": 6,
+        "repetitions": 401,
+        "unique": 367
+      },
+      "model_visible_initial": {
+        "duplicate_groups": 0,
+        "kish": 768.0,
+        "max": 1,
+        "repetitions": 0,
+        "unique": 768
+      },
+      "structure": {
+        "duplicate_groups": 12,
+        "kish": 12.0,
+        "max": 64,
+        "repetitions": 756,
+        "unique": 12
+      },
+      "template_world": {
+        "duplicate_groups": 382,
+        "kish": 380.0412371134021,
+        "max": 4,
+        "repetitions": 386,
+        "unique": 382
+      }
+    }
+  }
+}

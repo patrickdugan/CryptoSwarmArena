@@ -1,0 +1,20 @@
+{
+  "allocation_sha256": "2408c049234067d9683de9d3a5f729066720650527cac26073b2930e6ed98d76",
+  "frames_sha256": "248eee14a52ccc118146df8c453cf28d2cbaf08505bd044ea98dc2ba5f3f0211",
+  "held_out_exclusions": {
+    "confirmation": 384,
+    "development": 384
+  },
+  "mapping_version": "tt02.response_only.v1",
+  "replay": {
+    "distinct_input_target": 2392,
+    "duplicate_groups": 0,
+    "duplicate_rows": 0,
+    "rejected": 0,
+    "verified_episodes": 768,
+    "verified_steps": 2392
+  },
+  "source_sha256": "0d09b189e2ada670ca281e8618af940885663a29d15b02f52d99a3a532bd375d",
+  "stream_sha256": "7f39051ab9cfaa4e1db479313133a03b5d51b633dfd448d67adf3d12345d3ce3",
+  "training_archive_sha256": "98eba053109a0b3bd2a991b2a8194ffb0de32bee71421d89644c7d0c66fec798"
+}

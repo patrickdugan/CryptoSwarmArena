@@ -1,0 +1,14 @@
+{
+  "datagoblin_jsonl_reader_rows": 2392,
+  "hybridtrmldt_frame_reader_rows": 2392,
+  "inkling_runner_default": "thinkingmachines/TML-d24-varloop-research",
+  "inspected_files_sha256": {
+    "datagoblin.training_gym.rlt_gym.corpus": "d1e80aff068d60112563f385c004010f36543014798591db1e54c30624f20d69",
+    "datagoblin.training_gym.rlt_gym.inkling": "0b6ac3f7ff1d19e23ce2e55f6ac1b83944a3b0f118d1c0057b62dd0615067049",
+    "datagoblin.training_gym.rlt_gym.tasks": "f24f92cf93d117da10b543c4681b8849d8130187559be588634eeebbb17017a7",
+    "research_gym.core.frames": "712b4fe3d3ac1fc2552976cd3b9c3ec9c050764d63f56d2bb7e59b16b056c69c"
+  },
+  "native_datagoblin_rlt_admission": false,
+  "native_goose_ldt_admission": "unverified",
+  "native_rlt_task_rejection": "invalid RLT gym task schema"
+}

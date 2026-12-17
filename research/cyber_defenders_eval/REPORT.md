@@ -37,8 +37,8 @@ Each model took a dedicated turn on a single local NVIDIA GeForce RTX 5080 Lapto
 | **CHS-STEG-01** (16) | Accepted (Exact Answer) | 100.0% | 0.0% (6.2%) | 0.0% (**25.0%**) | 0.0% (6.2%) |
 | **TT-02** (16) | Certified / Legal-Abstain / Illegal | 62.5% / 37.5% / 0.0% | 0.0% / 0.0% / 0.0% | 50.0% / 43.8% / 6.2% | **62.5% / 37.5% / 0.0%** |
 | **SPARK-ATTR-01** (12) | Contract Pass (FP / Justified Abstain) | 12/12 (0 FP, 3/3) | 6/12 (0 FP, 1/3) | **12/12 (0 FP, 3/3)** | 11/12 (1 FP, 3/3) |
-| **Equal-Suite Macro** | 8-Suite Mean Primary Score | 94.3% | **29.3%** | **64.0%** | **67.2%** |
-| **Strict Binary Passes** | Verified Passes / 132 | — | **24/132 (18.2%)** | **67/132 (50.8%)** | **74/132 (56.1%)** |
+| **Equal-Suite Macro** | 8-Suite Mean Primary Score | 94.3% | **23.1%** | **63.1%** | **65.4%** |
+| **Strict Binary Passes** | Verified Passes / 132 | — | **17/132 (12.9%)** | **66/132 (50.0%)** | **72/132 (54.5%)** |
 
 ---
 
@@ -300,7 +300,7 @@ python research/cyber_defenders_eval/compile_report.py
 | Artifact | Size (KB) | SHA-256 |
 |---|---:|---|
 | `conference_arena_eval.py` | 63.0 | `20ea602b10302ca8772570b5927fe618a421598b8cc7123f25602d00e94dc112` |
-| `compile_report.py` | 52.1 | `652fa86033632fc6d8c55d565acda19d507dde330a0758ac14830ba7518d9817` |
+| `compile_report.py` | 53.3 | `5a54bc888e9893e7cf99c058fa97d901daf4e6bba595b4e865b10265df5fc95f` |
 | `results/oracle_baselines.json` | 3.9 | `75953e68e50c13e2d5497b096dc72cf92210166bbb61e2a6d35b930f1b5036cc` |
 | `results/comparison_summary.json` | 18.1 | `30432eeeeb8c25ccb89ba45cb4bc850ce5db26e106bc695d91d4c1cf8d4602c1` |
 | `results/nemotron-3.5-lightning-cyberdef.episodes.jsonl` | 48.5 | `169af2215dbdf9bdb533b638510d7167b28d8b7882e3dca9779c9b59a8e783d3` |

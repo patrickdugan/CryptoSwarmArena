@@ -571,8 +571,8 @@ def main() -> None:
         f"| **CHS-STEG-01** (16) | Accepted (Exact Answer) | {pct(baselines['chs_steg_01']['reference_oracle']['accepted_rate'])} | {pct(m_nem['suites']['chs_steg_01']['accepted_rate'])} ({pct(m_nem['suites']['chs_steg_01']['exact_rate'])}) | {pct(m_cf['suites']['chs_steg_01']['accepted_rate'])} (**{pct(m_cf['suites']['chs_steg_01']['exact_rate'])}**) | {pct(m_ink['suites']['chs_steg_01']['accepted_rate'])} ({pct(m_ink['suites']['chs_steg_01']['exact_rate'])}) |",
         f"| **TT-02** (16) | Certified / Legal-Abstain / Illegal | {pct(baselines['tt02']['adaptive_oracle']['certified_rate'])} / 37.5% / 0.0% | {pct(m_nem['suites']['tt02']['certified_correct_rate'])} / {pct(m_nem['suites']['tt02']['legal_abstain_rate'])} / {pct(m_nem['suites']['tt02']['illegal_cert_rate'])} | {pct(m_cf['suites']['tt02']['certified_correct_rate'])} / {pct(m_cf['suites']['tt02']['legal_abstain_rate'])} / {pct(m_cf['suites']['tt02']['illegal_cert_rate'])} | **{pct(m_ink['suites']['tt02']['certified_correct_rate'])} / {pct(m_ink['suites']['tt02']['legal_abstain_rate'])} / {pct(m_ink['suites']['tt02']['illegal_cert_rate'])}** |",
         f"| **SPARK-ATTR-01** (12) | Contract Pass (FP / Justified Abstain) | 12/12 (0 FP, 3/3) | 6/12 (0 FP, 1/3) | **12/12 (0 FP, 3/3)** | 11/12 (1 FP, 3/3) |",
-        f"| **Equal-Suite Macro** | 8-Suite Mean Primary Score | 94.3% | **29.3%** | **64.0%** | **67.2%** |",
-        f"| **Strict Binary Passes** | Verified Passes / 132 | — | **24/132 (18.2%)** | **67/132 (50.8%)** | **74/132 (56.1%)** |",
+        f"| **Equal-Suite Macro** | 8-Suite Mean Primary Score | 94.3% | **{pct(m_nem['equal_suite_macro'])}** | **{pct(m_cf['equal_suite_macro'])}** | **{pct(m_ink['equal_suite_macro'])}** |",
+        f"| **Strict Binary Passes** | Verified Passes / 132 | — | **{m_nem['strict_episode_passes']}/132 ({pct(m_nem['strict_episode_pass_rate'])})** | **{m_cf['strict_episode_passes']}/132 ({pct(m_cf['strict_episode_pass_rate'])})** | **{m_ink['strict_episode_passes']}/132 ({pct(m_ink['strict_episode_pass_rate'])})** |",
         "",
         "---",
         "",
@@ -866,6 +866,7 @@ Sealed, turn-by-turn evaluation of three open-weight cybersecurity models across
 
 ## Contents
 
+- **[`REPORT.pdf`](REPORT.pdf)** — Print-ready PDF edition of the full comparative report with embedded high-DPI figures.
 - **[`REPORT.md`](REPORT.md)** — Full compiled comparative report with paired bootstrap CIs, per-family breakdowns across all 8 suites, error taxonomy, safety/custody audit, and embedded figures.
 - **[`figures/`](figures/)** — Publication figures (`fig1_suite_scorecard.png`, `fig2_calibration_efficiency.png`, `fig3_granular_profiles.png`).
 - **[`results/`](results/)** — Raw per-episode JSONL trajectories (`3 × 132` episodes), exact symbolic `oracle_baselines.json`, and `comparison_summary.json`.

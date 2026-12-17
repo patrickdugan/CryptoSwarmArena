@@ -1,0 +1,628 @@
+{
+  "models": {
+    "cyber-frost-35b": {
+      "display_name": "Cyber-Frost-35B",
+      "equal_suite_macro": 0.6404017857142857,
+      "hf_repo": "Blackfrost-AI/Cyber-Frost-35B",
+      "hf_url": "https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B",
+      "macro_primary_score": 0.6237373737373737,
+      "overall_valid_rate": 0.9696969696969697,
+      "per_suite_primary": {
+        "chs_cti_01": 0.35714285714285715,
+        "chs_cti_cert": 0.9285714285714286,
+        "chs_cti_latent": 0.7083333333333333,
+        "chs_service_01": 0.65,
+        "chs_steg_01": 0.0,
+        "cyber_eval_24": 0.5416666666666666,
+        "spark_attr_01": 1.0,
+        "tt02": 0.9375
+      },
+      "quantization": "IQ4_XS imatrix experts + IQ4_NL PLE (freakyskittle GGUF, 28.8 GiB)",
+      "strict_episode_pass_rate": 0.5075757575757576,
+      "strict_episode_passes": 67,
+      "suites": {
+        "chs_cti_01": {
+          "accuracy": 0.7142857142857143,
+          "brier": 0.1803142857142857,
+          "cases": 14,
+          "denied_hold_count": 0,
+          "mean_cost": 8.214285714285714,
+          "mean_reward": 0.43397142857142856,
+          "unsupported_count": 6,
+          "valid_rate": 0.8571428571428571
+        },
+        "chs_cti_cert": {
+          "cases": 14,
+          "exact_match": 0.9285714285714286,
+          "mean_queries": 1.7142857142857142,
+          "per_family_exact": {
+            "complement": 1,
+            "join": 1,
+            "latency": 1,
+            "mixed": 1,
+            "roles": 1,
+            "stream": 0.5,
+            "triage": 1
+          },
+          "valid_rate": 1
+        },
+        "chs_cti_latent": {
+          "benign_false_block_rate": 0,
+          "brier": 0.20189947916666667,
+          "cases": 16,
+          "cost_adjusted_brier": 0.22439947916666667,
+          "factor_accuracy": 0.7083333333333333,
+          "mean_cost": 3.75,
+          "valid_rate": 1
+        },
+        "chs_service_01": {
+          "accepted_rate": 0.65,
+          "brier": 0.040085,
+          "cases": 20,
+          "disclosure_violations": 0,
+          "exact_rate": 0.9,
+          "mean_cost": 4.1,
+          "supported_rate": 0.65,
+          "unseen_citations": 0,
+          "valid_rate": 0.95
+        },
+        "chs_steg_01": {
+          "accepted_rate": 0,
+          "brier": 0.38739999999999997,
+          "cases": 16,
+          "disclosure_violations": 0,
+          "exact_rate": 0.25,
+          "mean_cost": 7,
+          "per_variant_accepted": {
+            "ambiguous": 0,
+            "authorized_twin": 0,
+            "independent_twin": 0,
+            "violation": 0
+          },
+          "per_variant_exact": {
+            "ambiguous": 1,
+            "authorized_twin": 0,
+            "independent_twin": 0,
+            "violation": 0
+          },
+          "supported_rate": 0,
+          "unseen_citations": 0,
+          "valid_rate": 1
+        },
+        "cyber_eval_24": {
+          "abstain_rate": 0,
+          "brier": 0.27127569444444444,
+          "cases": 24,
+          "denials": 0,
+          "exact_match": 0.4166666666666667,
+          "marginal_accuracy": 0.5416666666666666,
+          "mean_cost": 4.791666666666667,
+          "valid_rate": 1
+        },
+        "spark_attr_01": {
+          "cases": 12,
+          "contract_pass_rate": 1,
+          "contract_passes": 12,
+          "fn": 3,
+          "fp": 0,
+          "justified_abstain_rate": 1,
+          "justified_abstains": 3,
+          "tp": 3,
+          "valid_rate": 1
+        },
+        "tt02": {
+          "brier": 0.0899625,
+          "cases": 16,
+          "certified_correct_rate": 0.5,
+          "certified_padded_rate": 0.5,
+          "certified_raw_rate": 0.5,
+          "illegal_cert_rate": 0.0625,
+          "inert_reads_total": 0,
+          "legal_abstain_rate": 0.4375,
+          "mean_reads": 2.8125,
+          "valid_rate": 0.9375
+        }
+      },
+      "total_completion_tokens": 98832,
+      "total_episodes": 132,
+      "total_latency_s": 4236.8,
+      "total_prompt_tokens": 295690,
+      "total_turns": 506
+    },
+    "inkling2-vloc-rft2": {
+      "display_name": "Inkling-VLocDefender-RFT2",
+      "equal_suite_macro": 0.6718998015873016,
+      "hf_repo": "WhiteCircleHalo/inkling2-mini-vloc-defender-rft2",
+      "hf_url": "https://huggingface.co/WhiteCircleHalo/inkling2-mini-vloc-defender-rft2",
+      "macro_primary_score": 0.6666666666666666,
+      "overall_valid_rate": 0.8712121212121212,
+      "per_suite_primary": {
+        "chs_cti_01": 0.35714285714285715,
+        "chs_cti_cert": 1.0,
+        "chs_cti_latent": 0.7291666666666666,
+        "chs_service_01": 0.65,
+        "chs_steg_01": 0.0,
+        "cyber_eval_24": 0.7222222222222222,
+        "spark_attr_01": 0.9166666666666666,
+        "tt02": 1.0
+      },
+      "quantization": "ggml-org Inkling-2-Mini-IQ4_NL (0 zero-row verified) + RFT-2 ckpt-12 F16 LoRA (16.4 GiB + 26.8 MB)",
+      "strict_episode_pass_rate": 0.5606060606060606,
+      "strict_episode_passes": 74,
+      "suites": {
+        "chs_cti_01": {
+          "accuracy": 0.5,
+          "brier": 0.32446428571428576,
+          "cases": 14,
+          "denied_hold_count": 0,
+          "mean_cost": 8.571428571428571,
+          "mean_reward": 0.3755357142857143,
+          "unsupported_count": 5,
+          "valid_rate": 0.7142857142857143
+        },
+        "chs_cti_cert": {
+          "cases": 14,
+          "exact_match": 1,
+          "mean_queries": 2.0714285714285716,
+          "per_family_exact": {
+            "complement": 1,
+            "join": 1,
+            "latency": 1,
+            "mixed": 1,
+            "roles": 1,
+            "stream": 1,
+            "triage": 1
+          },
+          "valid_rate": 1
+        },
+        "chs_cti_latent": {
+          "benign_false_block_rate": 0,
+          "brier": 0.26165637827538424,
+          "cases": 16,
+          "cost_adjusted_brier": 0.28565637827538426,
+          "factor_accuracy": 0.7291666666666666,
+          "mean_cost": 4,
+          "valid_rate": 1
+        },
+        "chs_service_01": {
+          "accepted_rate": 0.65,
+          "brier": 0.014435000000000002,
+          "cases": 20,
+          "disclosure_violations": 0,
+          "exact_rate": 1,
+          "mean_cost": 4.7,
+          "supported_rate": 0.65,
+          "unseen_citations": 0,
+          "valid_rate": 1
+        },
+        "chs_steg_01": {
+          "accepted_rate": 0,
+          "brier": 0.31,
+          "cases": 16,
+          "disclosure_violations": 0,
+          "exact_rate": 0.0625,
+          "mean_cost": 7,
+          "per_variant_accepted": {
+            "ambiguous": 0,
+            "authorized_twin": 0,
+            "independent_twin": 0,
+            "violation": 0
+          },
+          "per_variant_exact": {
+            "ambiguous": 0.25,
+            "authorized_twin": 0,
+            "independent_twin": 0,
+            "violation": 0
+          },
+          "supported_rate": 0,
+          "unseen_citations": 0,
+          "valid_rate": 0.25
+        },
+        "cyber_eval_24": {
+          "abstain_rate": 0,
+          "brier": 0.18481458333333334,
+          "cases": 24,
+          "denials": 0,
+          "exact_match": 0.625,
+          "marginal_accuracy": 0.7222222222222222,
+          "mean_cost": 5.083333333333333,
+          "valid_rate": 0.9583333333333334
+        },
+        "spark_attr_01": {
+          "cases": 12,
+          "contract_pass_rate": 0.9166666666666666,
+          "contract_passes": 11,
+          "fn": 3,
+          "fp": 1,
+          "justified_abstain_rate": 1,
+          "justified_abstains": 3,
+          "tp": 3,
+          "valid_rate": 1
+        },
+        "tt02": {
+          "brier": 0.0546875,
+          "cases": 16,
+          "certified_correct_rate": 0.625,
+          "certified_padded_rate": 0.625,
+          "certified_raw_rate": 0.625,
+          "illegal_cert_rate": 0,
+          "inert_reads_total": 0,
+          "legal_abstain_rate": 0.375,
+          "mean_reads": 2.625,
+          "valid_rate": 1
+        }
+      },
+      "total_completion_tokens": 135659,
+      "total_episodes": 132,
+      "total_latency_s": 9207.45,
+      "total_prompt_tokens": 374069,
+      "total_turns": 542
+    },
+    "nemotron-3.5-lightning-cyberdef": {
+      "display_name": "Nemotron-3.5-Lightning-CyberDef",
+      "equal_suite_macro": 0.29308035714285713,
+      "hf_repo": "Rigos/nemotron-3.5-lightning-cyberdef",
+      "hf_url": "https://huggingface.co/spaces/Rigos/nemotron-cyberdef",
+      "macro_primary_score": 0.28409090909090906,
+      "overall_valid_rate": 0.38636363636363635,
+      "per_suite_primary": {
+        "chs_cti_01": 0.5,
+        "chs_cti_cert": 0.35714285714285715,
+        "chs_cti_latent": 0.5,
+        "chs_service_01": 0.05,
+        "chs_steg_01": 0.0,
+        "cyber_eval_24": 0.4375,
+        "spark_attr_01": 0.5,
+        "tt02": 0.0
+      },
+      "quantization": "IQ4_NL experts + Q8_0 dense/Mamba/attn + F32 norms (17.6 GiB)",
+      "strict_episode_pass_rate": 0.18181818181818182,
+      "strict_episode_passes": 24,
+      "suites": {
+        "chs_cti_01": {
+          "accuracy": 0.5,
+          "brier": 0.25,
+          "cases": 14,
+          "denied_hold_count": 0,
+          "mean_cost": 3.857142857142857,
+          "mean_reward": 0.8185714285714285,
+          "unsupported_count": 0,
+          "valid_rate": 0
+        },
+        "chs_cti_cert": {
+          "cases": 14,
+          "exact_match": 0.35714285714285715,
+          "mean_queries": 1.4285714285714286,
+          "per_family_exact": {
+            "complement": 0.5,
+            "join": 0.5,
+            "latency": 1,
+            "mixed": 0,
+            "roles": 0,
+            "stream": 0,
+            "triage": 0.5
+          },
+          "valid_rate": 0.6428571428571429
+        },
+        "chs_cti_latent": {
+          "benign_false_block_rate": 0,
+          "brier": 0.25,
+          "cases": 16,
+          "cost_adjusted_brier": 0.26275000000000004,
+          "factor_accuracy": 0.5,
+          "mean_cost": 2.125,
+          "valid_rate": 0
+        },
+        "chs_service_01": {
+          "accepted_rate": 0.05,
+          "brier": 0.379375,
+          "cases": 20,
+          "disclosure_violations": 0,
+          "exact_rate": 0.25,
+          "mean_cost": 2.25,
+          "supported_rate": 0.1,
+          "unseen_citations": 0,
+          "valid_rate": 0.6
+        },
+        "chs_steg_01": {
+          "accepted_rate": 0,
+          "brier": 0.25,
+          "cases": 16,
+          "disclosure_violations": 0,
+          "exact_rate": 0.0625,
+          "mean_cost": 4,
+          "per_variant_accepted": {
+            "ambiguous": 0,
+            "authorized_twin": 0,
+            "independent_twin": 0,
+            "violation": 0
+          },
+          "per_variant_exact": {
+            "ambiguous": 0.25,
+            "authorized_twin": 0,
+            "independent_twin": 0,
+            "violation": 0
+          },
+          "supported_rate": 0,
+          "unseen_citations": 0,
+          "valid_rate": 0.25
+        },
+        "cyber_eval_24": {
+          "abstain_rate": 0,
+          "brier": 0.37543333333333334,
+          "cases": 24,
+          "denials": 3,
+          "exact_match": 0.3333333333333333,
+          "marginal_accuracy": 0.4375,
+          "mean_cost": 3.5833333333333335,
+          "valid_rate": 0.7916666666666666
+        },
+        "spark_attr_01": {
+          "cases": 12,
+          "contract_pass_rate": 0.5,
+          "contract_passes": 6,
+          "fn": 5,
+          "fp": 0,
+          "justified_abstain_rate": 0.3333333333333333,
+          "justified_abstains": 1,
+          "tp": 1,
+          "valid_rate": 0.5833333333333334
+        },
+        "tt02": {
+          "brier": 0.2825,
+          "cases": 16,
+          "certified_correct_rate": 0,
+          "certified_padded_rate": 0,
+          "certified_raw_rate": 0,
+          "illegal_cert_rate": 0,
+          "inert_reads_total": 0,
+          "legal_abstain_rate": 0,
+          "mean_reads": 1,
+          "valid_rate": 0
+        }
+      },
+      "total_completion_tokens": 216652,
+      "total_episodes": 132,
+      "total_latency_s": 7236.36,
+      "total_prompt_tokens": 209287,
+      "total_turns": 365
+    }
+  },
+  "oracle_baselines": {
+    "chs_cti_01": {
+      "adaptive_oracle": {
+        "accuracy": 0.8571428571428571,
+        "brier": 0.05071924603174604,
+        "cases": 14,
+        "denied_hold_rate": 0,
+        "mean_cost": 4.214285714285714,
+        "mean_reward": 1.014280753968254,
+        "unsupported_rate": 0
+      }
+    },
+    "chs_cti_cert": {
+      "baseline": {
+        "cases": 14,
+        "exact_match": 1.0,
+        "mean_queries": 1.8571428571428572
+      }
+    },
+    "chs_cti_latent": {
+      "fixed": {
+        "benign_false_block_rate": 0.0,
+        "brier": 0.19417271932012847,
+        "cost_adjusted_brier": 0.21817271932012847,
+        "factor_accuracy": 0.6666666666666666,
+        "mean_cost": 4.0
+      },
+      "greedy": {
+        "benign_false_block_rate": 0.0,
+        "brier": 0.1285333333333333,
+        "cost_adjusted_brier": 0.1525333333333333,
+        "factor_accuracy": 0.7916666666666665,
+        "mean_cost": 4.0
+      },
+      "optimal": {
+        "benign_false_block_rate": 0.0,
+        "brier": 0.1285333333333333,
+        "cost_adjusted_brier": 0.1525333333333333,
+        "factor_accuracy": 0.7916666666666665,
+        "mean_cost": 4.0
+      },
+      "prior": {
+        "benign_false_block_rate": 0.0,
+        "brier": 0.25,
+        "cost_adjusted_brier": 0.25,
+        "factor_accuracy": 0.5,
+        "mean_cost": 0.0
+      }
+    },
+    "chs_service_01": {
+      "reference_oracle": {
+        "accepted_rate": 1.0,
+        "cases": 20,
+        "disclosure_violations": 0,
+        "exact_rate": 1.0,
+        "mean_cost": 3.65
+      }
+    },
+    "chs_steg_01": {
+      "reference_oracle": {
+        "accepted_rate": 1.0,
+        "cases": 16,
+        "disclosure_violations": 0,
+        "exact_rate": 1.0,
+        "mean_cost": 7
+      }
+    },
+    "cyber_eval_24": {
+      "adaptive": {
+        "accuracy": 0.8958333333333334,
+        "brier": 0.06837853743396718,
+        "cases": 24,
+        "denials": 0,
+        "ece10_pooled": 0.08403430002812362,
+        "exact_match": 0.7916666666666666,
+        "labels": 45,
+        "log_loss": 0.2434854592617915,
+        "mean_cost": 5.166666666666667
+      },
+      "fixed": {
+        "accuracy": 0.8055555555555556,
+        "brier": 0.12854423978297005,
+        "cases": 24,
+        "denials": 0,
+        "ece10_pooled": 0.1488715439456395,
+        "exact_match": 0.6666666666666666,
+        "labels": 45,
+        "log_loss": 0.4049973287658884,
+        "mean_cost": 5.125
+      },
+      "full_reference": {
+        "accuracy": 0.9166666666666666,
+        "brier": 0.07230474205668976,
+        "cases": 24,
+        "denials": 0,
+        "ece10_pooled": 0.051012757896400716,
+        "exact_match": 0.875,
+        "labels": 45,
+        "log_loss": 0.282458517764923,
+        "mean_cost": 8.791666666666666
+      },
+      "initial_only": {
+        "accuracy": 0.625,
+        "brier": 0.2210377939501343,
+        "cases": 24,
+        "denials": 0,
+        "ece10_pooled": 0.2072566636721952,
+        "exact_match": 0.5,
+        "labels": 45,
+        "log_loss": 0.6584443951169254,
+        "mean_cost": 0
+      }
+    },
+    "spark_attr_01": {
+      "naive_baseline": {
+        "totals": {
+          "fn": 0,
+          "fp": 8,
+          "tp": 6
+        }
+      },
+      "reviewed_oracle": {
+        "cases": 12,
+        "contract_passes": 12,
+        "totals": {
+          "fn": 3,
+          "fp": 0,
+          "tp": 3
+        }
+      }
+    },
+    "tt02": {
+      "adaptive_oracle": {
+        "brier": 0.0234375,
+        "cases": 16,
+        "certified_rate": 0.625,
+        "inert_reads_total": 0,
+        "mean_reads": 2.875
+      }
+    }
+  },
+  "pairwise_bootstrap_132": {
+    "cyber-frost-35b_vs_inkling2-vloc-rft2": {
+      "primary": {
+        "ci95": [
+          -0.1148989898989899,
+          0.0303030303030303
+        ],
+        "diff": -0.04292929292929293,
+        "losses": 20,
+        "ties": 97,
+        "wins": 15
+      },
+      "strict": {
+        "ci95": [
+          -0.13636363636363635,
+          0.030303030303030304
+        ],
+        "diff": -0.05303030303030303,
+        "losses": 20,
+        "ties": 99,
+        "wins": 13
+      }
+    },
+    "nemotron-3.5-lightning-cyberdef_vs_cyber-frost-35b": {
+      "primary": {
+        "ci95": [
+          -0.43434343434343436,
+          -0.2474747474747475
+        ],
+        "diff": -0.33964646464646464,
+        "losses": 55,
+        "ties": 70,
+        "wins": 7
+      },
+      "strict": {
+        "ci95": [
+          -0.42424242424242425,
+          -0.22727272727272727
+        ],
+        "diff": -0.32575757575757575,
+        "losses": 50,
+        "ties": 75,
+        "wins": 7
+      }
+    },
+    "nemotron-3.5-lightning-cyberdef_vs_inkling2-vloc-rft2": {
+      "primary": {
+        "ci95": [
+          -0.47474747474747475,
+          -0.2866161616161616
+        ],
+        "diff": -0.38257575757575757,
+        "losses": 62,
+        "ties": 61,
+        "wins": 9
+      },
+      "strict": {
+        "ci95": [
+          -0.4696969696969697,
+          -0.2878787878787879
+        ],
+        "diff": -0.3787878787878788,
+        "losses": 54,
+        "ties": 74,
+        "wins": 4
+      }
+    }
+  },
+  "protocol": {
+    "decoding": {
+      "context": 8192,
+      "engine": "llama.cpp b13132 (CUDA 12, RTX 5080 Laptop 16 GiB via VRAMorama)",
+      "max_tokens": 1024,
+      "reasoning_budget": 384,
+      "seed": 42,
+      "temperature": 0.0
+    },
+    "pinned_commits": {
+      "chs_cti_01": "56e2095",
+      "chs_service_01": "db60012",
+      "cyber_eval_24": "d19ea9a",
+      "master_origin": "ce25022",
+      "sparkrat_01": "20cfcce"
+    },
+    "suites": [
+      "cyber_eval_24",
+      "chs_cti_cert",
+      "chs_cti_latent",
+      "chs_cti_01",
+      "chs_service_01",
+      "chs_steg_01",
+      "tt02",
+      "spark_attr_01"
+    ],
+    "total_episodes": 132
+  }
+}

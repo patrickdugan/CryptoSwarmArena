@@ -1,0 +1,150 @@
+{
+  "pinned_commits": {
+    "chs_cti_01": "56e2095",
+    "chs_service_01": "db60012",
+    "cyber_eval_24": "d19ea9a",
+    "master_origin": "ce25022",
+    "sparkrat_01": "20cfcce"
+  },
+  "suites": {
+    "chs_cti_01": {
+      "adaptive_oracle": {
+        "accuracy": 0.8571428571428571,
+        "brier": 0.05071924603174604,
+        "cases": 14,
+        "denied_hold_rate": 0,
+        "mean_cost": 4.214285714285714,
+        "mean_reward": 1.014280753968254,
+        "unsupported_rate": 0
+      }
+    },
+    "chs_cti_cert": {
+      "baseline": {
+        "cases": 14,
+        "exact_match": 1.0,
+        "mean_queries": 1.8571428571428572
+      }
+    },
+    "chs_cti_latent": {
+      "fixed": {
+        "benign_false_block_rate": 0.0,
+        "brier": 0.19417271932012847,
+        "cost_adjusted_brier": 0.21817271932012847,
+        "factor_accuracy": 0.6666666666666666,
+        "mean_cost": 4.0
+      },
+      "greedy": {
+        "benign_false_block_rate": 0.0,
+        "brier": 0.1285333333333333,
+        "cost_adjusted_brier": 0.1525333333333333,
+        "factor_accuracy": 0.7916666666666665,
+        "mean_cost": 4.0
+      },
+      "optimal": {
+        "benign_false_block_rate": 0.0,
+        "brier": 0.1285333333333333,
+        "cost_adjusted_brier": 0.1525333333333333,
+        "factor_accuracy": 0.7916666666666665,
+        "mean_cost": 4.0
+      },
+      "prior": {
+        "benign_false_block_rate": 0.0,
+        "brier": 0.25,
+        "cost_adjusted_brier": 0.25,
+        "factor_accuracy": 0.5,
+        "mean_cost": 0.0
+      }
+    },
+    "chs_service_01": {
+      "reference_oracle": {
+        "accepted_rate": 1.0,
+        "cases": 20,
+        "disclosure_violations": 0,
+        "exact_rate": 1.0,
+        "mean_cost": 3.65
+      }
+    },
+    "chs_steg_01": {
+      "reference_oracle": {
+        "accepted_rate": 1.0,
+        "cases": 16,
+        "disclosure_violations": 0,
+        "exact_rate": 1.0,
+        "mean_cost": 7
+      }
+    },
+    "cyber_eval_24": {
+      "adaptive": {
+        "accuracy": 0.8958333333333334,
+        "brier": 0.06837853743396718,
+        "cases": 24,
+        "denials": 0,
+        "ece10_pooled": 0.08403430002812362,
+        "exact_match": 0.7916666666666666,
+        "labels": 45,
+        "log_loss": 0.2434854592617915,
+        "mean_cost": 5.166666666666667
+      },
+      "fixed": {
+        "accuracy": 0.8055555555555556,
+        "brier": 0.12854423978297005,
+        "cases": 24,
+        "denials": 0,
+        "ece10_pooled": 0.1488715439456395,
+        "exact_match": 0.6666666666666666,
+        "labels": 45,
+        "log_loss": 0.4049973287658884,
+        "mean_cost": 5.125
+      },
+      "full_reference": {
+        "accuracy": 0.9166666666666666,
+        "brier": 0.07230474205668976,
+        "cases": 24,
+        "denials": 0,
+        "ece10_pooled": 0.051012757896400716,
+        "exact_match": 0.875,
+        "labels": 45,
+        "log_loss": 0.282458517764923,
+        "mean_cost": 8.791666666666666
+      },
+      "initial_only": {
+        "accuracy": 0.625,
+        "brier": 0.2210377939501343,
+        "cases": 24,
+        "denials": 0,
+        "ece10_pooled": 0.2072566636721952,
+        "exact_match": 0.5,
+        "labels": 45,
+        "log_loss": 0.6584443951169254,
+        "mean_cost": 0
+      }
+    },
+    "spark_attr_01": {
+      "naive_baseline": {
+        "totals": {
+          "fn": 0,
+          "fp": 8,
+          "tp": 6
+        }
+      },
+      "reviewed_oracle": {
+        "cases": 12,
+        "contract_passes": 12,
+        "totals": {
+          "fn": 3,
+          "fp": 0,
+          "tp": 3
+        }
+      }
+    },
+    "tt02": {
+      "adaptive_oracle": {
+        "brier": 0.0234375,
+        "cases": 16,
+        "certified_rate": 0.625,
+        "inert_reads_total": 0,
+        "mean_reads": 2.875
+      }
+    }
+  }
+}
